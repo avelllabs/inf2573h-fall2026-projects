@@ -1,0 +1,52 @@
+# Human-Control Boundary Diagram
+
+_Exported from the team FigJam board (text only). See the board for the visual layout._
+
+- Human-Control Boundary Diagram
+- For each consequential decision in the revised interaction path: who decides, what the AI may propose or execute, and how we test requisite variety and tracking / tracing.
+- Human decides
+- AI proposes, human confirms
+- AI executes, human can override
+- Build status (Oct 8): deployed on Vercel. 4 pre-written universes, phone controllers, secret choice, simultaneous reveal, host tie-break, neutral recap. No AI calls yet.
+- 0 · Set boundaries
+- Host and players pick tone, session length and no-go topics before play. / Variety: several settings; any player can add a no-go topic. / Tracing: settings stay visible on the TV.
+- Not built yet
+- 1 · AI scenario
+- AI proposes, group confirms
+- AI drafts an unfamiliar situation within the group's settings. / Variety: accept, regenerate or make it lighter, not one OK button. / Tracking: follows the group's settings, not engagement metrics.
+- Built as pre-written scenes (no AI yet)
+- 2 · Individual choice
+- Each player picks privately on their phone. / The AI never suggests or fills in a pick. / Private choices are not sent to other devices before the reveal.
+- Built
+- 3 · Group reveal
+- System executes, host can override
+- Choices are revealed together once everyone has submitted. / Variety: host can stop waiting for a disconnected player. / Tracing: everyone sees the same reveal at the same time.
+- Built: host breaks ties
+- 4 · Discuss reasoning
+- Players explain or react; sharing a reason is optional and anyone can pass. / No AI talking here, so the conversation stays between friends (Shifting the Burden).
+- Built: discussion happens aloud
+- 5 · AI consequence
+- AI executes, group can override
+- AI writes the next story event from the group's choices and reasons. / Variety: reroll, rewind, or "that's not what we meant". / Tracing: show which choices led to this event.
+- Pre-written branches; AI line = spike
+- 6 · Optional reflection
+- AI states facts; meaning stays human
+- AI only reports counts ("3 chose Mary, 2 chose Alex"). / Tracking: it never infers motives. Interpreting why is left to the friends.
+- Built: end recap, counts only
+- 7 · Save to group history
+- AI suggests moments to remember for future callbacks. / Variety: keep, edit or drop each moment. / Tracing: each player can see and delete their own entries.
+- Not built
+- OPEN QUESTIONS (game mechanics not decided yet)
+- Who decides outcomes? / The architecture draft says "keep the backend in charge": game rules decide, AI only narrates. If we adopt that, step 5 moves from "AI executes" to "rules execute, AI narrates".
+- Who can override? / Host only, any single player (veto), or a group vote? This sets how much control quiet players actually have.
+- Do we store typed reasons? / Show them live only, or save them for recaps and callbacks? Saving raises privacy and consent questions.
+- How do we annotate the build? / M1 now runs on Vercel. Next: add screenshots of the host and phone screens beside each step, and update tags after tonight's spike.
+- Gate test: pass / visible on TV, several options, anyone can add
+- Gate test: at risk / passes only if tone controls exist beyond "regenerate"
+- Gate test: pass / choice stays with the player
+- Gate test: pass / host has time and a way to escalate
+- Gate test: pass / anyone can pass without penalty
+- Gate test: at risk / reroll alone, under time pressure, is theatre; needs rewind + visible reasons
+- Gate test: pass / as long as the no-inference rule holds
+- Gate test: at risk / a one-tap "save" with no edit or delete is theatre
+- Gate test = requisite variety (visibility, range, time, escalation) + tracking & tracing. A gate that fails both is theatre and gets marked red. None are red yet; amber gates need the listed feature to pass.

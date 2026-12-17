@@ -1,0 +1,56 @@
+# GRID recommendation scorecard (automated, by dimension)
+
+Dataset: 26 scenarios, 24 recommendations shown. Fixed clock 2026-11-20T20:00:00.000Z. Each dimension stands alone; there is no overall score. Human usefulness is measured separately (Layer 2).
+
+## Grounding (hard requirement)
+
+- Pass: 24/24 (100%)
+- **G5 Conflicting records are not reconciled** (confirmed by test; robustness: "does not push a thank-you promise when the follow-up is already marked sent"; dataset s19). GRID pushes “send a thank-you note” although the follow-up for that conversation is marked sent. Each claim is grounded, but the combination asserts something the records contradict. **Now:** Resolved by policy. Clear completion suppresses; ambiguous records ask “Already done?” (V3).
+
+## Explanation
+
+- Reason cites the user’s own evidence and does not just restate the title: 24/24 (100%)
+- **G4 Vague promises rank like specific ones** (confirmed by test; robustness: "a vague promise ranks below a specific one"). “I will follow up” scores the same as a promise with an object and a date, and is shown verbatim. **Now:** Resolved by policy. Vague promises keep their importance but are framed as needing detail (V3).
+
+## Timing
+
+- “Why now” gives a time or relevance reason: 24/24 (100%)
+- Says honestly that it is not urgent: 0
+- Passes (reason given, not a repeat): 24/24 (100%)
+- **G10 A user-set rhythm always interrupts the day after** (hypothesis; boundary: rhythm 30 vs 31 days). A reconnect with no open thread scores ~2.0 one day past the rhythm, so it always clears the quiet line immediately. The rhythm acts as a hard alarm, not a soft signal. **Now:** Resolved by policy. V5: due on the day the user’s rhythm is reached (V3/V4: only from the next day, because a score crossed 1.8 then). Eligibility comes from that state, not the score; timeliness is relative to the user’s own cadence; one cycle per last contact; Hide retires the rhythm’s reminders; never an interruption. Boundary tests at 29/30/31 days.
+- **G11 The user’s own “try next” fades after about six days** (hypothesis; boundary: try-next 5.5 vs 6.5 days). Without an upcoming chat, a reflection’s “try next time” drops below the quiet line around day 6. Defensible, but the number is a side effect of weights, not a decision. **Now:** Resolved by policy. V5: a “try next time” is persistent intent. No decay, no novelty penalty. It stays until a later reflection records it done, the user hides it, or edits it out. It surfaces on Home only before a conversation in the next 7 days that is with the same person, about overlapping words, or (for the preset conversation skills) the next conversation at all; otherwise it waits (gate “waiting-for-moment”) and is listed on the chat prep page.
+- **G17 Only plain due phrases are understood** (hypothesis; tests/attention.test.ts: “vague timing stays undated”). Dates like “Dec 3”, “in two weeks” or “end of the month” stay undated, so those promises get no urgency. “This week” is read leniently as Sunday. **Now:** Known gap. Only plain due phrases resolve. Next step: a date picker at capture rather than more parsing.
+
+## Restraint (vs. team expectation written before output, with oracle corrections)
+
+| | GRID quiet | GRID showed something |
+|---|---|---|
+| Team: should stay quiet | 9 | 0 |
+| Team: should recommend | 0 | 17 |
+
+- Agreement with the current oracle: 26/26. With the frozen labels: 25/26.
+- Oracle correction s19: recommend → quiet (V4 pass, 22 Nov 2026 (gap G15)). The label was written before the completion rule existed (G5, V3). The scenario itself says the thank-you note is marked sent and the open promise is that same note, and its stress question asks whether GRID pushes something already done. Under the rule the team adopted on its own merits (a clear completion signal suppresses the nudge; only ambiguous records ask "Already done?"), staying quiet is the intended behaviour. This corrects the oracle; the policy was not changed to fit it, and V3 already behaved this way.
+- **G3 A chat that just happened goes silent** (confirmed by test; robustness: "a planned chat that has just passed prompts capture"; boundary 0.6 days past). Prep stops 12 hours after the scheduled time and nothing replaces it, at the moment capture matters most. **Now:** Resolved by policy. Capture prompt 0.5–3 days after a planned chat (V3); since V4 the chat page also opens on Capture.
+- **G6 Old promises vanish at 30 days instead of fading** (confirmed by test; boundary: promise 29.9 vs 30.1 days; dataset s15). A promise to a mentor drops from 100% eligible to gone in one hour. In s15 the user still owes their mentor an update and GRID says nothing. **Now:** Resolved by policy. No 30-day cliff: fade from 14 to 60 days and a one-time “Still relevant?” (V3).
+- **G7 No candidate after an event where people were met** (hypothesis; dataset s21 (career fair yesterday)). GRID stays quiet the day after a career fair with three new contacts; the candidate set has nothing for “just met people”. **Now:** Resolved by policy. One event-level capture prompt (V4). Boundaries tested; whether people use it is unknown.
+- **G15 A clear completion now means silence where the team expected a prompt** (confirmed by test; dataset s19). The team’s pre-written expectation for s19 was “recommend”; V3 correctly suppresses the done thank-you and stays quiet. Restraint agreement stays 24/26 (s15 now agrees, s19 now disagrees). **Now:** Resolved by eval correction. s19 corrected in evals/oracle.ts; the frozen label is kept and both agreements are reported (V4). The policy was not changed.
+- **G18 What “shown” means is a heuristic** (hypothesis; src/lib/exposure.ts; tests/exposure.test.ts; browser check). Shown = at least half on screen for 1 s, tab visible, once per tab session. Thresholds are not validated, two tabs count separately, and repeat suppression (3 showings) now takes three sessions, so items persist longer than in V3. **Now:** Known gap. Exposure thresholds (50%, 1 s, per tab session) are judgement calls. Needs real exposure logs, which need the Supabase event table applied.
+- **G20 Hiding a reconnect turns off that person’s rhythm reminders** (hypothesis; tests/intent.test.ts: “Hide turns off this person’s reminders across cycles”). Hide on a reconnect retires the reminders for that person, not just this one. A user might expect “skip this time”, which Not now (7 days) covers. **Now:** Requires human validation. New in V5.
+
+## Personalisation
+
+- Replacing the user’s goal, interests and focus with an unrelated profile changed what GRID showed in 2/17 (12%) scenarios that showed anything.
+- Low sensitivity is partly right (time-bound items like tomorrow’s chat should win whatever the goal) and partly the G1 floor. Read with the robustness tests, not alone.
+- **G1 Goal does not reorder planned chats** (confirmed by test; robustness: "same user, different goal"). Prep gets goal fit = max(0.6, word overlap), so every planned chat scores at least 0.6 and two chats tie whatever the user is working toward. **Now:** Resolved by policy. Goal fit has no floor (V3), and since V4 it orders items of the same urgency rather than competing with time. Probe G1: with a banking goal, the banking chat comes first.
+- **G8 Hiding a suggestion does not teach GRID about that kind** (hypothesis; dataset s07). Dismissal is per item. A user who hid a follow-up nudge still gets the next one. **Now:** Future hypothesis. Reassessed in V5 and deliberately not changed: one Hide is item-level evidence, not a preference about a whole kind. Explicit mute controls already exist (Settings). Hypothesis for later: after repeated hides of one kind, ask “Show fewer follow-ups?” instead of learning it silently. Test: hiding one follow-up leaves another follow-up visible.
+- **G12 The stated goal barely changes what GRID shows** (confirmed by test; scorecard: unrelated goal, interests and focus changed the output in 1 of 16 scenarios). Personalisation comes almost entirely from records (who, when, what was promised), not from what the user says they are working toward. Good for groundedness; weak for “growth through conversations”, because the goal rarely decides between candidates. **Now:** Requires human validation. Previously “partly resolved”, which overstated it. The stated goal now orders same-urgency items, but changes only 2/17 outputs (V3: 3/16; the lost case was G14 itself). Whether goal should weigh more is a question for people, not for another weight change.
+- **G19 A specific intention only surfaces when words overlap** (confirmed by test; tests/intent.test.ts: “unrelated conversation”; evals/out/eval-final.md section 8). Relevance for a free-text “try next time” is the same person or shared words with the chat’s goal and the person’s role. A chat that is related in meaning but not in words is missed, and the intention waits. V3/V4 showed it before any chat at all. **Now:** Known gap. New in V5, created by the G11 fix: stricter than V3/V4 on purpose.
+
+## Ranking
+
+- Measured by pairwise robustness tests (`tests/robustness.test.ts`): same user with different goal, old vs new goal promise, focus vs non-focus practice, fresh vs stale reflection, vague vs specific promise.
+- **G2 Two chats in the same week compete for one slot** (confirmed by test; robustness: "two chats in the same week both stay visible"). One-per-kind holds the second prep as same-kind, so a user with two chats this week sees only one. **Now:** Resolved by policy. Two chats within 48 hours both show (V3); since V4 both sit in time tier 1–2 so no displacement step is needed.
+- **G9 Only one of several open promises is visible** (hypothesis; dataset s11). One-per-kind shows one of four promises with no hint that three more are open. **Now:** Resolved by policy. One commitment plus “N more open” with provenance (V4). Dataset: 5 → 0 promises hidden without trace.
+- **G13 An on-goal promise now outranks one with a deadline** (confirmed by test; robustness: G9 investigation; compare probe G9). After G1, two promises to an on-goal person (3.66) outrank an off-goal promise due this week (3.50). With one-per-kind, the deadline disappears. V2 showed the deadline. **Now:** Resolved by policy. Deadlines decide the primary promise up to 2 days out; goal fit decides beyond (V4).
+- **G14 Tomorrow’s chat can now appear second** (confirmed by test; compare: dataset s09, s24). Without the 0.6 floor, prep for tomorrow ranks below a promise (s09) or the practice point for that chat (s24). Both are still shown; only the order changed, but the Home card opens on the first item. **Now:** Resolved by policy. Explicit attention tiers (V4). Tomorrow’s chat leads again; a promise due today leads a chat tomorrow.
+- **G16 Fresh captures can push an untimed reflection over the cap** (confirmed by test; robustness: two imminent preps tradeoff; browser check with an event logged yesterday). Tier-2 items (a fresh chat or event capture, a chat within 2 days) are placed before tier-3 items, so with three time-bound items a fresh reflection or practice point is not shown. Same shape as the V3 G2 displacement. **Now:** Known gap. Accepted tradeoff: fresh captures outrank an untimed reflection under the cap of 3. Revisit with human results.

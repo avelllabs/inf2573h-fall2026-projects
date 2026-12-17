@@ -1,0 +1,10 @@
+// Settings shared by everyone. Personal ones live in Config.xcconfig (not committed), which overrides these.
+
+// Where Bloom's AI routes and privacy policy live
+BLOOM_SITE = inf2573-group-two.vercel.app
+
+// Supabase project, for Google sign-in and the shared garden. Empty means only the demo garden is offered.
+SUPABASE_HOST =
+SUPABASE_KEY =
+
+#include? "Config.xcconfig"

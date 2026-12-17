@@ -1,0 +1,137 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "fba5da80-791b-4b14-856e-30109d14a73e"
+      }
+    },
+    "name": "FridgePal",
+    "slug": "fridgekeeper",
+    "owner": "lala-vibecodes",
+    "scheme": "fridgepal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "icon": {
+        "light": "./assets/icon.png",
+        "dark": "./assets/icon-dark.png",
+        "tinted": "./assets/icon-tinted.png"
+      },
+      "bundleIdentifier": "com.lalaleung.fridgepal",
+      "appleTeamId": "W4J942U9DK",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "This app connects to your local development server to load JavaScript while building.",
+        "NSBonjourServices": [
+          "_dev._tcp",
+          "_http._tcp"
+        ],
+        "NSSupportsLiveActivities": true
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFD447",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-localization",
+      "expo-web-browser",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FridgePal uses the camera to recognize groceries, read receipts and scan barcodes.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-notifications",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "FridgePal uses your location to find grocery stores near you.",
+          "locationAlwaysAndWhenInUsePermission": "FridgePal turns on shopping mode when you arrive at one of your grocery stores, even when the app is closed. Your location stays on your phone.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      "expo-task-manager",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FridgePal lets you pick a photo of your groceries or a receipt to add items.",
+          "cameraPermission": "FridgePal uses the camera to recognize groceries, read receipts and scan barcodes."
+        }
+      ],
+      "./plugins/withQuotedIosScripts",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "UseToday",
+              "displayName": "Use today",
+              "description": "The food to use first, or a calm note when nothing is due.",
+              "ios": { "supportedFamilies": ["systemSmall"], "contentMarginsDisabled": true }
+            },
+            {
+              "name": "CookTonight",
+              "displayName": "Cook tonight",
+              "description": "A dinner idea that uses food close to its date.",
+              "ios": { "supportedFamilies": ["systemMedium"], "contentMarginsDisabled": true }
+            },
+            {
+              "name": "ThisWeek",
+              "displayName": "This week",
+              "description": "What expires over the next 7 days.",
+              "ios": { "supportedFamilies": ["systemMedium"], "contentMarginsDisabled": true }
+            },
+            {
+              "name": "PastDate",
+              "displayName": "Past their date",
+              "description": "Food in the fridge that is past its date.",
+              "ios": { "supportedFamilies": ["systemMedium"], "contentMarginsDisabled": true }
+            },
+            {
+              "name": "BeforeYouShop",
+              "displayName": "Before you shop",
+              "description": "What to skip and what to get.",
+              "ios": { "supportedFamilies": ["systemLarge"], "contentMarginsDisabled": true }
+            },
+            {
+              "name": "ShoppingMode",
+              "displayName": "Shopping mode",
+              "description": "A switch for when you are at the store.",
+              "ios": { "supportedFamilies": ["systemSmall"], "contentMarginsDisabled": true }
+            },
+            {
+              "name": "UseFirstLock",
+              "displayName": "Use first",
+              "description": "The food to use first, on your Lock Screen.",
+              "ios": { "supportedFamilies": ["accessoryRectangular", "accessoryCircular", "accessoryInline"], "contentMarginsDisabled": true }
+            }
+          ]
+        }
+      ],
+      "expo-asset",
+      "@bacons/apple-targets"
+    ]
+  }
+}

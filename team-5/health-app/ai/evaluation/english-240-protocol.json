@@ -1,0 +1,15 @@
+{
+  "dataset": "forme-english-240-v1",
+  "fixed_local_date": "2026-11-23",
+  "baseline_unique_scenarios": 240,
+  "additional_repetitions_per_scenario": 3,
+  "additional_repetitions_exclude_baseline": true,
+  "repeat_ids": ["en-train-001", "en-train-007", "en-train-071", "en-edit-001", "en-edit-010", "en-edit-011", "en-edit-032", "en-meal-025", "en-support-001", "en-support-041"],
+  "selection_basis": "Preselected before any live English-cohort output: total time, missing injury context, exact rescheduling, rest, targeted five-minute edits, provisional loads, allergy uncertainty, urgent symptoms and actual reminder capability.",
+  "mechanical_grader": "Existing coach-eval/grade.mjs, unchanged; passing does not establish semantic or professional quality.",
+  "professional_feedback": "Blank until the human reviewer completes it; never infer or impersonate professional feedback.",
+  "holdout_status": "Not a held-out set: cases are visible to the development team.",
+  "live_runs_planned": 270,
+  "provider_scope": "Production source provider and normalization only; no Supabase persistence or mobile HTTP path.",
+  "privacy": "Synthetic profiles and plans only. No credential contents, real health records or hidden reasoning in artifacts."
+}

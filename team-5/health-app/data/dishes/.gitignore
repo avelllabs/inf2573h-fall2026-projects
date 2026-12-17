@@ -1,0 +1,9 @@
+# Public source snapshots and reproducible generated artifacts stay local.
+raw/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+exports/
+__pycache__/
+.catalog-tests-*/

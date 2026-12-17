@@ -1,0 +1,12 @@
+# Each person's Supabase settings (see Config.example.xcconfig). Never commit.
+Config.xcconfig
+
+# Build output
+build/
+DerivedData/
+BloomCore/.build/
+BloomCore/.swiftpm/
+
+# Xcode per-person state
+xcuserdata/
+*.xcuserstate

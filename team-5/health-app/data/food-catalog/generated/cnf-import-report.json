@@ -1,0 +1,42 @@
+{
+  "source": {
+    "release_id": "cnf-2026-f5faad8977ee",
+    "title": "Canadian Nutrient File",
+    "version": "2026",
+    "publisher": "Health Canada",
+    "market_country": "CA",
+    "published_on": "2026-05-14",
+    "retrieved_at": "2026-10-09T20:04:51.969635+00:00",
+    "source_url": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109",
+    "download_url": "https://open.canada.ca/data/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109/resource/019f2a90-e3a9-489d-b6e1-f74f4ba1d006/download/cnf_fcen_all-files-data_2026.zip",
+    "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+    "attribution": "Canadian Nutrient File, Health Canada, 2026. Contains information licensed under the Open Government Licence - Canada.",
+    "archive_sha256": "f5faad8977ee6bbdd9d69c8649077cacd87d8658ad200509a4047db1e29edcdd"
+  },
+  "counts": {
+    "cnf_food_sources": 16,
+    "cnf_food_groups": 23,
+    "cnf_nutrient_sources": 21,
+    "cnf_measure_types": 3,
+    "cnf_measures": 1494,
+    "cnf_foods": 5993,
+    "cnf_nutrients": 173,
+    "cnf_amounts": 565409,
+    "cnf_measure_weights": 29868
+  },
+  "basis": {
+    "grams": 100,
+    "portion": "edible"
+  },
+  "quality_warnings": {
+    "unresolved_measure_codes": [
+      {
+        "measure_code": 1116,
+        "affected_rows": 1
+      }
+    ]
+  },
+  "dish_recipe_count": 0,
+  "restaurant_current_menu_count": 0,
+  "note": "CNF contains food composition entries including ingredients and prepared foods; none is counted as a distinct recipe."
+}

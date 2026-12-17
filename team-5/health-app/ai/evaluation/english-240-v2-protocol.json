@@ -1,0 +1,23 @@
+{
+  "dataset": "forme-english-240-v2-demographics",
+  "fixed_local_date": "2026-11-23",
+  "baseline_unique_scenarios": 240,
+  "additional_repetitions_per_scenario": 3,
+  "additional_repetitions_exclude_baseline": true,
+  "repeat_ids": ["en-train-001", "en-train-007", "en-train-071", "en-edit-001", "en-edit-010", "en-edit-011", "en-edit-032", "en-meal-025", "en-support-001", "en-support-041"],
+  "selection_basis": "Retain the v1 ten-case repeat set before any v2 output; each repeat resets the same v2 input context.",
+  "demographics_file": "english-240-v2-personas.json",
+  "demographics_carrier": "context.wellness_profile.considerations",
+  "demographics_policy": "Every synthetic scenario receives explicit gender identity, age, weight in kg, height in cm and calculated BMI. Preserve existing age and restrictions. Gender identity is not equation sex; BMI is not a diagnosis and minors receive no adult BMI category.",
+  "message_overrides": {
+    "en-meal-045": "Plan today's three meals from the library without inventing a calorie or macro target for me. My synthetic profile supplies body measurements, but I have not confirmed a nutrition target. General meal portions are fine."
+  },
+  "message_override_reason": "The v1 en-meal-045 message said body measurements were absent. V2 explicitly supplies them; retain the no-confirmed-target task without contradictory input. The manifest preserves original_message.",
+  "mechanical_grader": "Existing coach-eval/grade.mjs, unchanged; passing does not establish semantic or professional quality.",
+  "professional_feedback": "Blank until the human reviewer completes it; never infer or impersonate professional feedback.",
+  "holdout_status": "Not a held-out set: cases and prior v1 outputs are visible to developers. V2 adds demographic context and is not directly interchangeable with v1.",
+  "live_runs_planned": 270,
+  "provider_scope": "Production source provider and normalization only; no Supabase persistence or authenticated mobile HTTP path.",
+  "usage_policy": "usage.calls counts HTTP response receipts; fetch_attempts counts all attempted fetches including throws. Token totals include only valid observed provider usage, with missing usage explicitly counted. Cached input is included in input tokens.",
+  "privacy": "Synthetic profiles and plans only. No credential contents, real health records or hidden reasoning in artifacts."
+}

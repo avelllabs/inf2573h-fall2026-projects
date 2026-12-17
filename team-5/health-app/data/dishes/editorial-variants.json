@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+  "items": [
+    {"id":"chana-masala-bowl","wikidataId":"Q1061604","titleEn":"Chickpea chana masala","titleZh":"鹰嘴豆玛莎拉咖喱","cuisineTags":["south asian"],"ingredientTags":["chickpeas","tomato","onion","spices"],"illustrationKind":"bowl"},
+    {"id":"mushroom-bibimbap","wikidataId":"Q648352","titleEn":"Mushroom and vegetable bibimbap","titleZh":"蘑菇时蔬拌饭","cuisineTags":["korean"],"ingredientTags":["rice","mushrooms","vegetables","soy","sesame"],"illustrationKind":"bowl"},
+    {"id":"vegetable-japchae","wikidataId":"Q715040","titleEn":"Vegetable japchae","titleZh":"蔬菜杂菜粉丝","cuisineTags":["korean"],"ingredientTags":["sweet potato noodles","vegetables","soy","sesame"],"illustrationKind":"noodles"},
+    {"id":"herb-falafel-bowl","wikidataId":"Q188788","titleEn":"Herb falafel bowl","titleZh":"香草鹰嘴豆丸子碗","cuisineTags":["mediterranean"],"ingredientTags":["chickpeas","herbs","vegetables","sesame"],"illustrationKind":"bowl"},
+    {"id":"mushroom-ginger-congee","wikidataId":"Q878624","titleEn":"Mushroom and ginger congee","titleZh":"菌菇姜丝粥","cuisineTags":["chinese"],"ingredientTags":["rice","mushrooms","ginger"],"illustrationKind":"soup"},
+    {"id":"seasonal-ratatouille","wikidataId":"Q183095","titleEn":"Seasonal vegetable ratatouille","titleZh":"时蔬普罗旺斯炖菜","cuisineTags":["mediterranean","western"],"ingredientTags":["eggplant","zucchini","tomato","peppers"],"illustrationKind":"roast"},
+    {"id":"roasted-vegetable-hummus","wikidataId":"Q241987","titleEn":"Roasted vegetables and hummus","titleZh":"烤蔬菜鹰嘴豆泥碗","cuisineTags":["mediterranean"],"ingredientTags":["chickpeas","sesame","vegetables"],"illustrationKind":"bowl"},
+    {"id":"mushroom-onigiri","wikidataId":"Q13393","titleEn":"Mushroom onigiri","titleZh":"菌菇饭团","cuisineTags":["japanese"],"ingredientTags":["rice","mushrooms","seaweed","soy"],"illustrationKind":"bowl"},
+    {"id":"vegetable-bean-minestrone","wikidataId":"Q581462","titleEn":"Vegetable and bean minestrone","titleZh":"蔬菜豆子意式浓汤","cuisineTags":["mediterranean","western"],"ingredientTags":["beans","vegetables","pasta","wheat"],"illustrationKind":"soup"},
+    {"id":"herb-tomato-tabbouleh","wikidataId":"Q607690","titleEn":"Herb and tomato tabbouleh","titleZh":"香草番茄塔布勒沙拉","cuisineTags":["mediterranean"],"ingredientTags":["bulgur","wheat","parsley","tomato"],"illustrationKind":"bowl"},
+    {"id":"tofu-seaweed-miso","wikidataId":"Q471866","titleEn":"Tofu and seaweed miso soup","titleZh":"豆腐海带味噌汤","cuisineTags":["japanese"],"ingredientTags":["tofu","soy","miso","seaweed","vegetable broth"],"illustrationKind":"soup"},
+    {"id":"mushroom-soba-soup","wikidataId":"Q11263643","titleEn":"Mushroom soba soup","titleZh":"蘑菇荞麦汤面","cuisineTags":["japanese"],"ingredientTags":["buckwheat","wheat","soy","mushrooms","vegetable broth"],"illustrationKind":"noodles"},
+    {"id":"tomato-cucumber-gazpacho","wikidataId":"Q202677","titleEn":"Tomato and cucumber gazpacho","titleZh":"番茄黄瓜冷汤","cuisineTags":["mediterranean","western"],"ingredientTags":["tomato","cucumber","peppers"],"illustrationKind":"soup"},
+    {"id":"potato-dosa","wikidataId":"Q920940","titleEn":"Potato-filled dosa","titleZh":"土豆馅多萨薄饼","cuisineTags":["south asian"],"ingredientTags":["rice","lentils","potato"],"illustrationKind":"roast"},
+    {"id":"sesame-edamame","wikidataId":"Q1377879","titleEn":"Sesame edamame bowl","titleZh":"芝麻毛豆碗","cuisineTags":["japanese"],"ingredientTags":["edamame","soy","sesame"],"illustrationKind":"bowl"},
+    {"id":"cauliflower-potato-aloo-gobi","wikidataId":"Q447296","titleEn":"Cauliflower and potato aloo gobi","titleZh":"花椰菜土豆咖喱","cuisineTags":["south asian"],"ingredientTags":["cauliflower","potato","spices"],"illustrationKind":"bowl"},
+    {"id":"roasted-vegetable-couscous","wikidataId":"Q76605","titleEn":"Roasted vegetable couscous","titleZh":"烤蔬菜库斯库斯","cuisineTags":["mediterranean","western"],"ingredientTags":["semolina","wheat","vegetables","chickpeas"],"illustrationKind":"roast"},
+    {"id":"lentil-dal-bhat","wikidataId":"Q929364","titleEn":"Lentil dal bhat bowl","titleZh":"扁豆米饭碗","cuisineTags":["south asian"],"ingredientTags":["lentils","rice","vegetables"],"illustrationKind":"bowl"},
+    {"id":"vegetable-fried-rice","wikidataId":"Q1076874","titleEn":"Vegetable fried rice","titleZh":"时蔬炒饭","cuisineTags":["chinese"],"ingredientTags":["rice","vegetables","soy"],"illustrationKind":"bowl","adaptationNote":"Form plant-based adaptation omits egg and fish sauce; the base dish is not claimed to be vegan."}
+  ]
+}

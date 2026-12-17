@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "source": "OpenAI built-in image generation tool",
+  "generatedOn": "2026-10-22",
+  "catalogVersion": "forme-meals-v1",
+  "reviewScope": "Original generated illustrative food appearance; not evidence of measured ingredients, portions, allergens or nutrition. Images remain unmodified; runtime clips cells.",
+  "columns": 4,
+  "rows": 4,
+  "prompts": [
+    "Use case: photorealistic-natural. Asset type: food photo sprite atlas 1, for a mobile meal catalog. Generate ONE SQUARE 2048x2048 image, exact FOUR rows and FOUR columns of equal512x512 cells, no gaps/borders/lines. Each cell is a separate top-down professional food photograph on the same warm pale porcelain tabletop, soft natural daylight, realistic appetizing food, simple ivory plate or bowl wholly contained and centered with12%margin in its tile. No utensils, text, numbers, labels, watermarks, brand names, people or overlapping objects. Camera90degrees straight overhead. Each dish fills its own plate. Keep every object entirely inside its own cell; cell divisions are at exact25%,50%,75%. Reading left-to-right then top-to-bottom, show these EXACT16subjects: Row1: banana peanut butter oatmeal; apple cinnamon oatmeal; cocoa banana oatmeal; mango yogurt bowl. Row2: peach almond yogurt; cottage cheese with pineapple; cottage cheese berry toast; avocado egg toast. Row3: spinach mushroom scrambled eggs; tomato pepper omelette; egg black bean breakfast wrap cut in half; banana oat pancakes. Row4: berry chia pudding; peanut butter banana toast; smoked salmon toast; savoury oats topped with egg. Do not reorder or substitute dishes. Final image is a functional4x4texture atlas, not a collage of unequal panels.",
+    "Use case: photorealistic-natural. Asset type: food photo sprite atlas 2, for a mobile meal catalog. Generate ONE SQUARE 2048x2048 image, exact FOUR rows and FOUR columns of equal512x512 cells, no gaps/borders/lines. Each cell is a separate top-down professional food photograph on the same warm pale porcelain tabletop, soft natural daylight, realistic appetizing food, simple ivory plate or bowl wholly contained and centered with12%margin in its tile. No utensils, text, numbers, labels, watermarks, brand names, people or overlapping objects. Camera90degrees straight overhead. Each dish fills its own plate. Keep every object entirely inside its own cell; cell divisions are at exact25%,50%,75%. Reading left-to-right then top-to-bottom, show these EXACT16subjects: Row1: quinoa berry breakfast bowl; apple walnut yogurt; chickpea cucumber salad; Greek chickpea salad with feta. Row2: lentil feta salad; tuna white bean salad; chicken avocado salad; salmon quinoa salad. Row3: roasted beet lentil salad; black bean corn salad; peanut tofu cabbage salad; egg potato salad. Row4: turkey hummus wrap; Greek chicken wrap; tuna cucumber sandwich; egg salad sandwich. Do not reorder or substitute dishes. Final image is a functional4x4texture atlas, not a collage of unequal panels.",
+    "Use case: photorealistic-natural. Asset type: food photo sprite atlas 3, for a mobile meal catalog. Generate ONE SQUARE 2048x2048 image, exact FOUR rows and FOUR columns of equal512x512 cells, no gaps/borders/lines. Each cell is a separate top-down professional food photograph on the same warm pale porcelain tabletop, soft natural daylight, realistic appetizing food, simple ivory plate or bowl wholly contained and centered with12%margin in its tile. No utensils, text, numbers, labels, watermarks, brand names, people or overlapping objects. Camera90degrees straight overhead. Each dish fills its own plate. Keep every object entirely inside its own cell; cell divisions are at exact25%,50%,75%. Reading left-to-right then top-to-bottom, show these EXACT16subjects: Row1: tofu avocado wrap; chickpea pita pocket; chicken pesto pasta; tuna tomato pasta. Row2: lentil tomato pasta; spinach ricotta pasta; shrimp lemon pasta; chicken broccoli pasta. Row3: mushroom pea risotto; black bean burrito rice bowl; turkey taco rice bowl; beef broccoli rice. Row4: shrimp vegetable rice; salmon edamame rice; ginger chicken noodles; peanut tofu noodles. Do not reorder or substitute dishes. Final image is a functional4x4texture atlas, not a collage of unequal panels.",
+    "Use case: photorealistic-natural. Asset type: food photo sprite atlas 4, for a mobile meal catalog. Generate ONE SQUARE 2048x2048 image, exact FOUR rows and FOUR columns of equal512x512 cells, no gaps/borders/lines. Each cell is a separate top-down professional food photograph on the same warm pale porcelain tabletop, soft natural daylight, realistic appetizing food, simple ivory plate or bowl wholly contained and centered with12%margin in its tile. No utensils, text, numbers, labels, watermarks, brand names, people or overlapping objects. Camera90degrees straight overhead. Each dish fills its own plate. Keep every object entirely inside its own cell; cell divisions are at exact25%,50%,75%. Reading left-to-right then top-to-bottom, show these EXACT16subjects: Row1: sesame chicken soba noodles; chickpea spinach curry; red lentil coconut curry; tofu green pea curry. Row2: chicken lentil stew; white bean kale soup; chicken vegetable soup; tomato lentil soup. Row3: turkey bean chili; black bean sweet potato chili; baked potato with cottage cheese; sweet potato black bean bowl. Row4: chicken couscous vegetables; lemon cod with potatoes; herb salmon quinoa; turkey meatballs pasta. Do not reorder or substitute dishes. Final image is a functional4x4texture atlas, not a collage of unequal panels.",
+    "Use case: photorealistic-natural. Asset type: food photo sprite atlas 5, for a mobile meal catalog. Generate ONE SQUARE 2048x2048 image, exact FOUR rows and FOUR columns of equal512x512 cells, no gaps/borders/lines. Each cell is a separate top-down professional food photograph on the same warm pale porcelain tabletop, soft natural daylight, realistic appetizing food, simple ivory plate or bowl wholly contained and centered with12%margin in its tile. No utensils, text, numbers, labels, watermarks, brand names, people or overlapping objects. Camera90degrees straight overhead. Each dish fills its own plate. Keep every object entirely inside its own cell; cell divisions are at exact25%,50%,75%. Reading left-to-right then top-to-bottom, show these EXACT16subjects: Row1: tofu mushroom stir-fry; eggplant chickpea stew; rice black bean stuffed bell peppers; chicken fajita rice bowl. Row2: Mediterranean sardine tomato toast; apple wedges with peanut butter; yogurt seed berry parfait; hummus with carrot sticks and pita triangles. Row3: cottage cheese with pear and walnuts; banana milk smoothie in a clear glass seen from directly above; empty neutral beige tile; empty neutral beige tile. Row4: four empty neutral beige tiles. Do not reorder or substitute dishes. Final image is a functional4x4texture atlas, not a collage of unequal panels."
+  ],
+  "atlases": [
+    {
+      "atlas": 1,
+      "file": "meals-atlas-01.png",
+      "bytes": 2960360,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "cff6c1c38c69e71ddb11a30be8cac576185ec02bcfb208e182d1a5e75a1c7688",
+      "reviewed": true,
+      "promptIndex": 0
+    },
+    {
+      "atlas": 2,
+      "file": "meals-atlas-02.png",
+      "bytes": 3032544,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f2ce2e5f3632a1621715b65023b86db7c91079b4dbef6ada7920355dfb9d6361",
+      "reviewed": true,
+      "promptIndex": 1
+    },
+    {
+      "atlas": 3,
+      "file": "meals-atlas-03.png",
+      "bytes": 3034468,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4db090110d023fc4ead642a40f6f79ea6d5a7272c34de0bfa708bcbf6f1b9fee",
+      "reviewed": true,
+      "promptIndex": 2
+    },
+    {
+      "atlas": 4,
+      "file": "meals-atlas-04.png",
+      "bytes": 3291057,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5062bddf34adf79a3d003f73f35b4a1235e55a000b7fa3e896aa6a46f89c9319",
+      "reviewed": true,
+      "promptIndex": 3
+    },
+    {
+      "atlas": 5,
+      "file": "meals-atlas-05.png",
+      "bytes": 2520424,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b0bf0f662d69425c0d1abf06f03ae103affae60a3da89c44477a0b4c7efa1c69",
+      "reviewed": true,
+      "promptIndex": 4
+    }
+  ],
+  "images": [
+    {
+      "id": "banana-peanut-oats",
+      "name": "Banana and peanut butter oats",
+      "atlas": 1,
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "apple-cinnamon-oats",
+      "name": "Apple cinnamon oats",
+      "atlas": 1,
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "cocoa-banana-oats",
+      "name": "Cocoa banana oats",
+      "atlas": 1,
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "mango-yogurt-bowl",
+      "name": "Mango yogurt bowl",
+      "atlas": 1,
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "peach-almond-yogurt",
+      "name": "Peach almond yogurt",
+      "atlas": 1,
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "cottage-cheese-pineapple",
+      "name": "Cottage cheese and pineapple",
+      "atlas": 1,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "cottage-cheese-berry-toast",
+      "name": "Cottage cheese berry toast",
+      "atlas": 1,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "avocado-egg-toast",
+      "name": "Avocado egg toast",
+      "atlas": 1,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "spinach-mushroom-scramble",
+      "name": "Spinach mushroom scramble",
+      "atlas": 1,
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "tomato-pepper-omelette",
+      "name": "Tomato pepper omelette",
+      "atlas": 1,
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "breakfast-egg-bean-wrap",
+      "name": "Egg and bean breakfast wrap",
+      "atlas": 1,
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "banana-oat-pancakes",
+      "name": "Banana oat pancakes",
+      "atlas": 1,
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "berry-chia-pudding",
+      "name": "Berry chia pudding",
+      "atlas": 1,
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "peanut-banana-toast",
+      "name": "Peanut butter banana toast",
+      "atlas": 1,
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "smoked-salmon-toast",
+      "name": "Smoked salmon toast",
+      "atlas": 1,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "savory-oat-egg-bowl",
+      "name": "Savoury oats with egg",
+      "atlas": 1,
+      "row": 3,
+      "column": 3
+    },
+    {
+      "id": "quinoa-berry-breakfast",
+      "name": "Quinoa berry breakfast bowl",
+      "atlas": 2,
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "apple-walnut-yogurt",
+      "name": "Apple walnut yogurt",
+      "atlas": 2,
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "chickpea-cucumber-salad",
+      "name": "Chickpea cucumber salad",
+      "atlas": 2,
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "greek-chickpea-salad",
+      "name": "Greek chickpea salad",
+      "atlas": 2,
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "lentil-feta-salad",
+      "name": "Lentil feta salad",
+      "atlas": 2,
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "tuna-white-bean-salad",
+      "name": "Tuna white bean salad",
+      "atlas": 2,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "chicken-avocado-salad",
+      "name": "Chicken avocado salad",
+      "atlas": 2,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "salmon-quinoa-salad",
+      "name": "Salmon quinoa salad",
+      "atlas": 2,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "roasted-beet-lentil-salad",
+      "name": "Roasted beet lentil salad",
+      "atlas": 2,
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "black-bean-corn-salad",
+      "name": "Black bean corn salad",
+      "atlas": 2,
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "peanut-tofu-cabbage-salad",
+      "name": "Peanut tofu cabbage salad",
+      "atlas": 2,
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "egg-potato-salad",
+      "name": "Egg potato salad",
+      "atlas": 2,
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "turkey-hummus-wrap",
+      "name": "Turkey hummus wrap",
+      "atlas": 2,
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "chicken-greek-wrap",
+      "name": "Greek chicken wrap",
+      "atlas": 2,
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "tuna-cucumber-sandwich",
+      "name": "Tuna cucumber sandwich",
+      "atlas": 2,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "egg-salad-sandwich",
+      "name": "Egg salad sandwich",
+      "atlas": 2,
+      "row": 3,
+      "column": 3
+    },
+    {
+      "id": "tofu-avocado-wrap",
+      "name": "Tofu avocado wrap",
+      "atlas": 3,
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "chickpea-pita",
+      "name": "Chickpea pita",
+      "atlas": 3,
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "chicken-pesto-pasta",
+      "name": "Chicken pesto pasta",
+      "atlas": 3,
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "tuna-tomato-pasta",
+      "name": "Tuna tomato pasta",
+      "atlas": 3,
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "lentil-tomato-pasta",
+      "name": "Lentil tomato pasta",
+      "atlas": 3,
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "spinach-ricotta-pasta",
+      "name": "Spinach ricotta pasta",
+      "atlas": 3,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "shrimp-lemon-pasta",
+      "name": "Shrimp lemon pasta",
+      "atlas": 3,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "chicken-broccoli-pasta",
+      "name": "Chicken broccoli pasta",
+      "atlas": 3,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "mushroom-pea-risotto",
+      "name": "Mushroom pea risotto",
+      "atlas": 3,
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "black-bean-burrito-bowl",
+      "name": "Black bean burrito bowl",
+      "atlas": 3,
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "turkey-taco-rice-bowl",
+      "name": "Turkey taco rice bowl",
+      "atlas": 3,
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "beef-broccoli-rice",
+      "name": "Beef and broccoli rice",
+      "atlas": 3,
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "shrimp-vegetable-rice",
+      "name": "Shrimp vegetable rice",
+      "atlas": 3,
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "salmon-edamame-rice",
+      "name": "Salmon edamame rice",
+      "atlas": 3,
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "ginger-chicken-noodles",
+      "name": "Ginger chicken noodles",
+      "atlas": 3,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "peanut-tofu-noodles",
+      "name": "Peanut tofu noodles",
+      "atlas": 3,
+      "row": 3,
+      "column": 3
+    },
+    {
+      "id": "sesame-chicken-soba",
+      "name": "Sesame chicken soba",
+      "atlas": 4,
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "chickpea-spinach-curry",
+      "name": "Chickpea spinach curry",
+      "atlas": 4,
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "red-lentil-coconut-curry",
+      "name": "Red lentil coconut curry",
+      "atlas": 4,
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "tofu-green-pea-curry",
+      "name": "Tofu green pea curry",
+      "atlas": 4,
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "chicken-lentil-stew",
+      "name": "Chicken lentil stew",
+      "atlas": 4,
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "white-bean-kale-soup",
+      "name": "White bean kale soup",
+      "atlas": 4,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "chicken-vegetable-soup",
+      "name": "Chicken vegetable soup",
+      "atlas": 4,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "tomato-lentil-soup",
+      "name": "Tomato lentil soup",
+      "atlas": 4,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "turkey-bean-chili",
+      "name": "Turkey bean chili",
+      "atlas": 4,
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "black-bean-sweet-potato-chili",
+      "name": "Black bean sweet potato chili",
+      "atlas": 4,
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "baked-potato-cottage-cheese",
+      "name": "Baked potato with cottage cheese",
+      "atlas": 4,
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "sweet-potato-black-bean-bowl",
+      "name": "Sweet potato black bean bowl",
+      "atlas": 4,
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "chicken-couscous-vegetables",
+      "name": "Chicken couscous and vegetables",
+      "atlas": 4,
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "lemon-cod-potato",
+      "name": "Lemon cod and potatoes",
+      "atlas": 4,
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "herb-salmon-quinoa",
+      "name": "Herb salmon and quinoa",
+      "atlas": 4,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "turkey-meatballs-pasta",
+      "name": "Turkey meatballs and pasta",
+      "atlas": 4,
+      "row": 3,
+      "column": 3
+    },
+    {
+      "id": "tofu-mushroom-stir-fry",
+      "name": "Tofu mushroom stir-fry",
+      "atlas": 5,
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "eggplant-chickpea-stew",
+      "name": "Eggplant chickpea stew",
+      "atlas": 5,
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "stuffed-peppers-rice-beans",
+      "name": "Rice and bean stuffed peppers",
+      "atlas": 5,
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "chicken-fajita-bowl",
+      "name": "Chicken fajita bowl",
+      "atlas": 5,
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "mediterranean-sardine-toast",
+      "name": "Mediterranean sardine toast",
+      "atlas": 5,
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "apple-peanut-snack",
+      "name": "Apple and peanut butter",
+      "atlas": 5,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "yogurt-seed-parfait",
+      "name": "Yogurt seed parfait",
+      "atlas": 5,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "hummus-carrot-pita",
+      "name": "Hummus carrot pita",
+      "atlas": 5,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "pear-walnut-cottage-cheese",
+      "name": "Pear walnut cottage cheese",
+      "atlas": 5,
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "banana-milk-smoothie",
+      "name": "Banana milk smoothie",
+      "atlas": 5,
+      "row": 2,
+      "column": 1
+    }
+  ]
+}

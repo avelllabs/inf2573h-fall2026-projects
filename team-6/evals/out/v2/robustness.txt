@@ -1,0 +1,21 @@
+ ✓ tests/robustness.test.ts > personalisation: changing meaningful context changes the output > same user, different goal: the chat that serves the goal comes first
+ ✓ tests/robustness.test.ts > personalisation: changing meaningful context changes the output > two chats in the same week both stay visible
+ ✓ tests/robustness.test.ts > personalisation: changing meaningful context changes the output > after a goal change, the promise tied to the old goal loses priority
+ ✓ tests/robustness.test.ts > evidence strength > practice tied to a chosen growth focus outranks the same point without that link
+ ✓ tests/robustness.test.ts > evidence strength > a generic skill with only interests behind it never fills an otherwise empty screen
+ ✓ tests/robustness.test.ts > evidence strength > several eligible but low-value items: stays quiet
+ ✓ tests/robustness.test.ts > recency and completion > a fresh conversation to reflect on scores higher than a stale one
+ ✓ tests/robustness.test.ts > recency and completion > marking a promise done removes it and changes nothing else
+ ✓ tests/robustness.test.ts > recency and completion > a planned chat that has just passed prompts capture
+ ✓ tests/robustness.test.ts > messy, vague and conflicting input > sparse notes: offers a reflection, invents no promise
+ ✓ tests/robustness.test.ts > messy, vague and conflicting input > a vague promise ranks below a specific one made the same day
+ ✓ tests/robustness.test.ts > messy, vague and conflicting input > does not push a thank-you promise when the follow-up is already marked sent
+ ✓ tests/robustness.test.ts > messy, vague and conflicting input > duplicate promises never appear twice
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > upcoming window: a chat 6.9 days away gets prep; 7.1 days away does not
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > a chat 0.4 days in the past still shows prep; 0.6 days past shows nothing
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > promise age: 29.9 days still shown; 30.1 days dropped entirely (not faded)
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > repetition: shown 2 times without a response stays; 3 times is held
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > acted on: 6.9 days ago is held; 7.1 days ago can return
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > snooze: hidden until the moment it ends, back right after
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > quiet line (1.8): the user's own "try next" shows at 5.5 days and falls below the line by 6.5
+ ✓ tests/robustness.test.ts > boundaries (current behaviour, not validated values) > user-set rhythm: on the day it is reached nothing shows; one day past, a reminder clears the quiet line

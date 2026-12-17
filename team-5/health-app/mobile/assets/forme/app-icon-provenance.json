@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "name": "Forme Fold launcher icon",
+  "createdOn": "2026-10-21",
+  "authorship": "Original project vector; rasterized from the existing FormMark FoldGlyph paths. No third-party image, font or generative image supplied.",
+  "source": "app-icon-source.svg",
+  "glyphSource": "../../src/components/FormMark.tsx",
+  "palette": {
+    "background": "#081923",
+    "backgroundLight": "#183540",
+    "mark": "#EDD4AF",
+    "markLight": "#F8ECD7",
+    "markShade": "#CAA47C"
+  },
+  "generation": {
+    "engine": "sharp 0.35.5 / librsvg 2.63.2",
+    "sourceCanvas": 1024,
+    "ios": "Opaque RGB full square, unmasked; existing universal app-icon catalog.",
+    "android": "Separate full-bleed opaque background, transparent foreground and white alpha-only monochrome; 108 dp density layers. Legacy square and circle variants are 48 dp.",
+    "favicon": "64 px opaque PNG.",
+    "splash": "Same Fold paths at scale13 on transparent1024px canvas, with Android288dp density canvases. Visible mark is about100dp tall; native layer-list centers it on navy."
+  },
+  "platformReferences": [
+    "https://developer.android.com/develop/ui/compose/system/icon_design_adaptive",
+    "https://developer.apple.com/documentation/xcode/configuring-your-app-icon",
+    "https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/"
+  ],
+  "validation": {
+    "androidAlphaBoundsAt1024": {
+      "left": 299,
+      "top": 262,
+      "right": 724,
+      "bottom": 768
+    },
+    "androidMaximumInkRadiusDp": 32.756,
+    "androidSafeRadiusDp": 33,
+    "androidSafeZonePassed": true
+  },
+  "limits": [
+    "Raster catalog icon; not an Icon Composer Liquid Glass asset.",
+    "Source/bitmap checks do not prove signed-binary or physical-launcher acceptance."
+  ],
+  "files": [
+    {
+      "file": "assets/icon.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "png",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 91721,
+      "sha256": "cbed3fbc70568df9f644009fa81ba0027084f1aa49a36606bbefcba82c43c108"
+    },
+    {
+      "file": "assets/android-icon-foreground.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 24433,
+      "sha256": "be0432ecda74b9a10751436e797a0ae0c1d18037ae492af94225eddd90ec67a3"
+    },
+    {
+      "file": "assets/android-icon-background.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "png",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 71809,
+      "sha256": "30afef394f9c9b40a025628ea8b7610c39c50b9047f43d7ef6ffe218653c50d0"
+    },
+    {
+      "file": "assets/android-icon-monochrome.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 11987,
+      "sha256": "47a2fc778c01847e2641faf40c55ab61b5029ee850e7c51ea8bd2764a316866e"
+    },
+    {
+      "file": "assets/favicon.png",
+      "width": 64,
+      "height": 64,
+      "format": "png",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 5324,
+      "sha256": "925b62b97c18fff81f4054d3be4af61cbc3f65be67313f876b9bac29c385c8cc"
+    },
+    {
+      "file": "assets/splash-icon.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 18502,
+      "sha256": "40c85fc52cb805141fe88527568e3031a70e5eda3d56b0b73662d7bfd9236437"
+    },
+    {
+      "file": "ios/Form/Images.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "png",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 91721,
+      "sha256": "cbed3fbc70568df9f644009fa81ba0027084f1aa49a36606bbefcba82c43c108"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "width": 48,
+      "height": 48,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 2048,
+      "sha256": "2353e47bc344d83a7ac0dd37014740d18cbdda36bfdb6b75545407e6bf8f02ef"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "width": 48,
+      "height": 48,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 2346,
+      "sha256": "1b3c61d849697099d0094373db65bc8bc8e8d6d94d7c68f66614abcf34ef999a"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp",
+      "width": 108,
+      "height": 108,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 2370,
+      "sha256": "13157c410ceb1617ee4c114b7725d7289927bd00663e2185d42d9fedaefa8935"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher_background.webp",
+      "width": 108,
+      "height": 108,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 2786,
+      "sha256": "273edd6b5e1ae807a6435cf14595322dc213be2a01713e28543574862dd18324"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.webp",
+      "width": 108,
+      "height": 108,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 854,
+      "sha256": "4df1fc81de97db2b971331c1bdd809fe800649e0f050bab547be69b7c32432a1"
+    },
+    {
+      "file": "android/app/src/main/res/drawable-mdpi/splashscreen_logo.png",
+      "width": 288,
+      "height": 288,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 4453,
+      "sha256": "bcc973791f7aafbf1dbabc2511dd6660e6a0bb2f65462ca9acb0cfb6cf5b0ade"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "width": 72,
+      "height": 72,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 3416,
+      "sha256": "495ffd11bd3f5a1d7fe8ce2d9ae69c36e8ceb1da0245238f5181ce7eb77a817e"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "width": 72,
+      "height": 72,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 3968,
+      "sha256": "172c6cb35d6b7cba4b87844e9dc1250ed2d02b6523c9f2e25cc52fac8187953a"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp",
+      "width": 162,
+      "height": 162,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 4070,
+      "sha256": "9919b1bdff4ad4c2763ffce49ee11efc0fb777facb47ab2a01c2147240264816"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher_background.webp",
+      "width": 162,
+      "height": 162,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 4054,
+      "sha256": "35579df8dd51a33703c8395369c5851c54924ac8821f29b725fbcee41c26e36c"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.webp",
+      "width": 162,
+      "height": 162,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 1312,
+      "sha256": "a06e0486922fba7eab3a734c7d50db157b9eda1e510fe1c80627ac4bd3e1ff20"
+    },
+    {
+      "file": "android/app/src/main/res/drawable-hdpi/splashscreen_logo.png",
+      "width": 432,
+      "height": 432,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 6897,
+      "sha256": "79746c993428648e08912f3656625122fb2a3063cd559f81b3967349cb48ee61"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "width": 96,
+      "height": 96,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 4734,
+      "sha256": "9150974b243bd8f7eca3f28bb9c33c215c316aae06b068ee52f3a0ba8d5a110f"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "width": 96,
+      "height": 96,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 5784,
+      "sha256": "05c8dded8c58b78513bd0fd48739d8c3cc96c45f6d214669a86c11a10e5e8570"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp",
+      "width": 216,
+      "height": 216,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 5680,
+      "sha256": "b194868c9302c377f24c5026a713d6b757148cdf21a5238bc56907d72b694aa8"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_background.webp",
+      "width": 216,
+      "height": 216,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 6726,
+      "sha256": "bdc2c91b8d82ab0ac32a43e7a79dbe266a493dcfa103baa540499a13ee8140b2"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.webp",
+      "width": 216,
+      "height": 216,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 1700,
+      "sha256": "b29a8b429e559c893397710ab6dbe517665cdec6aa775c9e777da63afde69136"
+    },
+    {
+      "file": "android/app/src/main/res/drawable-xhdpi/splashscreen_logo.png",
+      "width": 576,
+      "height": 576,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 9393,
+      "sha256": "719b3ed92c4067565eb2f7684b4720464cf1a8d1bf63d5b5ec04296b8649d35b"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "width": 144,
+      "height": 144,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 8228,
+      "sha256": "e8a2ed419ba0a6ec8b4328f1e654af8f54ecd6d063e9420a4e14c28a43acc5ae"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "width": 144,
+      "height": 144,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 8836,
+      "sha256": "e81ab4a751b5c85f46ceb8459872a139fc9e356ede2089847d62e7ac8776cb3e"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp",
+      "width": 324,
+      "height": 324,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 8862,
+      "sha256": "687d4b94752e9b58921241cd5da0aaf9905c6f1e233d5d1e416731e7f696e442"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_background.webp",
+      "width": 324,
+      "height": 324,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 8710,
+      "sha256": "775c80ab8819b4e6f52a89066b4cfe1f9410ee4f631b47c2191004eae076dc78"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.webp",
+      "width": 324,
+      "height": 324,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 2580,
+      "sha256": "9c9a122ce359957af730b7430c7958a626edc9b7902e1421fef095e058fcb72d"
+    },
+    {
+      "file": "android/app/src/main/res/drawable-xxhdpi/splashscreen_logo.png",
+      "width": 864,
+      "height": 864,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 14880,
+      "sha256": "baf6bf03443faaefbc08a1bc6dc5dc7ee3ea03a6ca467bb2896dae9298522788"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "width": 192,
+      "height": 192,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 11056,
+      "sha256": "bbe7e6a97fc3e23a13ccddd9baf3af64a6dd826163fa9813c54112c6bbc594b4"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "width": 192,
+      "height": 192,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 12052,
+      "sha256": "77de6d826a08f72b16c8a18c804cf67143ad201c03ef4e263a446604adc6fb15"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp",
+      "width": 432,
+      "height": 432,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 12808,
+      "sha256": "e317305abe5f96c38d0fb6d1c049af3bd6fcf770af352cf3ff1607cff000a677"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.webp",
+      "width": 432,
+      "height": 432,
+      "format": "webp",
+      "channels": 3,
+      "hasAlpha": false,
+      "bytes": 13734,
+      "sha256": "15aa660abbfa8aceb05592ce7dfcd58f7a7103e5f56031f0102d30339d375041"
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.webp",
+      "width": 432,
+      "height": 432,
+      "format": "webp",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 3420,
+      "sha256": "2073911ccbe9ba68db8eef5d8427e21f2cc8a6587078d133989655968bf4d455"
+    },
+    {
+      "file": "android/app/src/main/res/drawable-xxxhdpi/splashscreen_logo.png",
+      "width": 1152,
+      "height": 1152,
+      "format": "png",
+      "channels": 4,
+      "hasAlpha": true,
+      "bytes": 21512,
+      "sha256": "761acdf54ece717631e16b8047ac6d4b5cb975bfb9853147bc4d9f3a5f0874d9"
+    }
+  ]
+}

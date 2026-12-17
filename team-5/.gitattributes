@@ -1,0 +1,14 @@
+* text=auto
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+# These native shell entrypoints have no .sh extension and run on EAS macOS/Linux.
+/health-app/mobile/ios/.xcode.env text eol=lf
+/health-app/mobile/android/gradlew text eol=lf

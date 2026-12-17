@@ -1,0 +1,36 @@
+{
+  "cli": {
+    "version": ">= 16.0.1",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "base": {
+      "node": "24.10.0",
+      "env": {
+        "EXPO_PUBLIC_EAS_PROJECT_ID": "fba5da80-791b-4b14-856e-30109d14a73e"
+      }
+    },
+    "development": {
+      "extends": "base",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "production": {
+      "extends": "base",
+      "environment": "production",
+      "autoIncrement": true,
+      "ios": {
+        "env": {
+          "FRIDGEPAL_MLKIT_RECEIPTS": "1"
+        }
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6837030928"
+      }
+    }
+  }
+}

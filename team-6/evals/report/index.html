@@ -1,0 +1,560 @@
+<title>GRID, Before and After</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (72ch) for prose; screenshot pairs and tables break out to a wider 1120px track. */
+:root{
+  --bg:#F6F7FA; --surface:#FFFFFF; --ink:#151922; --muted:#596173; --line:#E1E4EB; --accent:#2747D3; --accent-soft:#E9EDFC;
+  --s-impl-bg:#EDEFF4; --s-impl-fg:#3B4356;
+  --s-eval-bg:#E3F4EA; --s-eval-fg:#1C6B3E;
+  --s-policy-bg:#E7ECFD; --s-policy-fg:#2340B8;
+  --s-proto-bg:#FCF1DC; --s-proto-fg:#8A5A07;
+  --s-gap-bg:#FBE6E4; --s-gap-fg:#A1312A;
+  --s-hyp-bg:#F0E9FB; --s-hyp-fg:#6235A8;
+  --s-human-bg:#E1F3F4; --s-human-fg:#14646B; --s-ext-bg:#F1EFEA; --s-ext-fg:#5A5245;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1218; --surface:#171B23; --ink:#E7EAF1; --muted:#9AA3B5; --line:#2A303C; --accent:#8EA3FF; --accent-soft:#1D2440;
+  --s-impl-bg:#262B36; --s-impl-fg:#C3CAD8;
+  --s-eval-bg:#14301F; --s-eval-fg:#7FD7A2;
+  --s-policy-bg:#1D2649; --s-policy-fg:#A9B8FF;
+  --s-proto-bg:#33270F; --s-proto-fg:#F0C36B;
+  --s-gap-bg:#3A1A18; --s-gap-fg:#F2A39C;
+  --s-hyp-bg:#2A1D40; --s-hyp-fg:#C9AEF5;
+  --s-human-bg:#123437; --s-human-fg:#8ED8DE; --s-ext-bg:#2D2A24; --s-ext-fg:#D6CDBD;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1218; --surface:#171B23; --ink:#E7EAF1; --muted:#9AA3B5; --line:#2A303C; --accent:#8EA3FF; --accent-soft:#1D2440;
+  --s-impl-bg:#262B36; --s-impl-fg:#C3CAD8;
+  --s-eval-bg:#14301F; --s-eval-fg:#7FD7A2;
+  --s-policy-bg:#1D2649; --s-policy-fg:#A9B8FF;
+  --s-proto-bg:#33270F; --s-proto-fg:#F0C36B;
+  --s-gap-bg:#3A1A18; --s-gap-fg:#F2A39C;
+  --s-hyp-bg:#2A1D40; --s-hyp-fg:#C9AEF5;
+  --s-human-bg:#123437; --s-human-fg:#8ED8DE; --s-ext-bg:#2D2A24; --s-ext-fg:#D6CDBD;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.prose{max-width:72ch}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.75rem;font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+code,.mono{font-family:var(--f-mono);font-size:.85em}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{display:flex;flex-direction:column;gap:18px;border-bottom:1px solid var(--line);padding-bottom:32px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.875rem;color:var(--muted)}
+nav.toc ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:.875rem;background:var(--surface)}
+nav.toc a:hover{border-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.02em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.impl{background:var(--s-impl-bg);color:var(--s-impl-fg)}
+.eval{background:var(--s-eval-bg);color:var(--s-eval-fg)}
+.policy{background:var(--s-policy-bg);color:var(--s-policy-fg)}
+.proto{background:var(--s-proto-bg);color:var(--s-proto-fg)}
+.gap{background:var(--s-gap-bg);color:var(--s-gap-fg)}
+.hyp{background:var(--s-hyp-bg);color:var(--s-hyp-fg)}
+.human{background:var(--s-human-bg);color:var(--s-human-fg)}
+.ext{background:var(--s-ext-bg);color:var(--s-ext-fg)}
+.was{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font-family:var(--f-display);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.85rem;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.85rem}
+.loop span{padding:6px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.loop i{font-style:normal;color:var(--muted)}
+article.cmp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:20px}
+.cmp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:baseline}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair.single{grid-template-columns:minmax(0,560px)}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+figure img.card{max-width:260px}
+figcaption{font-size:.82rem;color:var(--muted)}
+figcaption b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.facts div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.facts dt{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font-size:.92rem}
+dl{margin:0}
+.note{border-left:3px solid var(--line);padding:4px 0 4px 14px;font-size:.88rem;color:var(--muted)}
+.finding{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.finding .n{font-family:var(--f-display);font-size:1.5rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.finding .body{display:flex;flex-direction:column;gap:6px}
+ul.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kind{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:500;margin:0}
+.k-product{color:var(--s-eval-fg)}
+.k-ux{color:var(--accent)}
+.ux{border-top:1px dashed var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;max-width:80ch}
+.principles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.principles li{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:.92rem;color:var(--muted)}
+.principles b{color:var(--ink);font-weight:600}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:760px){
+  .pair,.two,.facts,.principles{grid-template-columns:1fr}
+  article.cmp{padding:16px}
+  .finding{grid-template-columns:2.4rem minmax(0,1fr)}
+}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">INF2573 · Team 6 · Final product evaluation</p>
+  <h1>GRID, before and after</h1>
+  <p class="prose muted">How GRID moved from a networking workspace with growth mechanics to a conversation loop whose recommendations are tested, revised on evidence and allowed to stay quiet. Every screenshot below was taken from running code: the original team build and the latest build (eval-driven policy, now V5, plus the UX/UI redesign), same demo account, same seeded data, same 1280×800 viewport.</p>
+  <div class="meta">
+    <span>Before: team commit <code>7d7810e</code></span>
+    <span>After: grid-evals, policy V5 on top of the UX/UI pass (<code>07ce537</code>)</span>
+    <span>Captured 21–22 Nov 2026</span>
+  </div>
+  <div class="stack">
+    <p class="small muted">Status labels used throughout</p>
+    <div class="legend">
+      <span class="chip impl">Implemented</span>
+      <span class="chip eval">Eval-tested</span>
+      <span class="chip policy">Policy changed</span>
+      <span class="chip proto">Prototype / simulated</span>
+      <span class="chip gap">Known gap</span>
+      <span class="chip hyp">Future hypothesis</span>
+      <span class="chip human">Requires human validation</span>
+      <span class="chip ext">External technical constraint</span>
+    </div>
+    <p class="small muted">Eval-tested means automated tests or scenario evals. No change on this page has been tested with people yet. Each comparison separates two kinds of improvement: <b class="k-product">Product / AI change</b> (what the evals or product review changed) and <b class="k-ux">UX/UI improvement</b> (a design revision, checked by walking the product at desktop, tablet and phone widths, not user-validated).</p>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#summary">A. Summary</a></li>
+      <li><a href="#strategy">B. Strategy</a></li>
+      <li><a href="#ux-strategy">B2. UX/UI strategy</a></li>
+      <li><a href="#compare">C. Before / after</a></li>
+      <li><a href="#evals">D. Eval layers</a></li>
+      <li><a href="#findings">E. Findings</a></li>
+      <li><a href="#changes">F. Changes from evidence</a></li>
+      <li><a href="#open">G. Unresolved</a></li>
+      <li><a href="#present">H. For the presentation</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- A -->
+<section id="summary" class="stack">
+  <p class="eyebrow">A · Executive summary</p>
+  <h2>What changed, in one page</h2>
+  <div class="prose stack">
+    <p>The original GRID described itself as “relationship management for your professional network”. Its Home mixed a Skills score that promised “2.5× reach on your profile”, a follow-up-rate stat, weekly challenges and a Discover tab for meeting new people. Suggestions appeared without a stated reason and could not be dismissed.</p>
+    <p>The current GRID is built around one loop, and recommendations are the mechanism that moves a user through it. Each suggestion cites the user’s own records, says why now, can be put off or hidden, and GRID shows nothing when nothing qualifies. Growth and reach claims, Discover, the public profile and people-matching are switched off.</p>
+    <p>The recommender was evaluated in layers, from correctness to robustness to a V2 → V3 revision driven by what the evals found. V3 fixed six documented gaps fully or partly. It also introduced three new ones, which are reported here alongside the fixes. Human review is prepared but has not run, so usefulness to real users is unmeasured.</p>
+    <p>A UX/UI pass then made the revised product easier to read and use without changing the policy: recommendations lead Home instead of rotating in a sidebar card, a chat that has happened opens on capture, navigation is named after the user’s tasks, and prep, settings and the LinkedIn import were reorganised. These are design revisions. They have been walked through at three widths, not tested with users.</p>
+    <p>Two further passes turned behaviour that had emerged from scoring weights into deliberate policy. V4 made time explicit: promises with a date the user gave are read as deadlines, an overdue or due-today item comes first, and other open promises are listed instead of silently hidden; events get one capture prompt; and a recommendation now counts as “shown” only when it was actually seen. V5 made user intent explicit: a reconnect rhythm the user set is due on the day they asked for, and a “try next time” persists until done or hidden and surfaces before a conversation it fits. Of 20 recorded gaps, 12 are resolved by policy and 1 by correcting a stale eval label; the rest are open for stated reasons.</p>
+  </div>
+  <div class="loop" aria-label="The GRID loop">
+    <span>prepare</span><i>→</i><span>conversation</span><i>→</i><span>capture</span><i>→</i><span>reflect</span><i>→</i><span>follow through</span><i>→</i><span>learn</span><i>→</i><span>improve</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>26 / 26</b><span>scenarios where every shown item’s evidence resolves, V2 and V3</span></div>
+    <div class="kpi"><b>1 → 3 → 2</b><span>scenarios where swapping the user’s goal changes what GRID shows (V2 1/16, V3 3/16, V4–V5 2/17; the drop is intended, see E10)</span></div>
+    <div class="kpi"><b>4 of 26</b><span>scenarios whose output changed from V2 to V3</span></div>
+    <div class="kpi"><b>409 / 409</b><span>recommender, robustness, attention, intent, exposure, engagement and import tests passing</span></div>
+    <div class="kpi"><b>0</b><span>human results. Blinded review packet v1 is frozen, not yet run</span></div>
+  </div>
+</section>
+
+<!-- B -->
+<section id="strategy" class="stack">
+  <p class="eyebrow">B · Strategy evolution</p>
+  <h2>From a network manager to a conversation loop</h2>
+  <p class="prose muted">GRID was readable as several products at once. Each row is a reading we moved away from, what replaced it, and what pushed the change.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Read as</th><th>Signal in the original</th><th>Now</th><th>Why</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Networking tool / CRM</td><td>Page title “Relationship management for your professional network”; hero “keeps track of the people you meet”</td><td>Title “Get better at the conversations that build your career”; hero leads with prepare, capture, follow through</td><td>The value users get is from conversations, and tracking contacts alone does not differentiate GRID from a spreadsheet or LinkedIn</td><td><span class="chip impl">Implemented</span></td></tr>
+      <tr><td>LinkedIn-like profile</td><td>Public profile card; tiers “shown to more people, and matched first”; “2.5× reach”</td><td>Profile is private context for suggestions. Public profile, reach and matching are behind flags set to off</td><td>No audience exists to deliver reach, and visibility as a reward pulls against private, honest notes</td><td><span class="chip impl">Implemented</span></td></tr>
+      <tr><td>AI coach</td><td>Insight slides and challenges with no stated reason</td><td>A recommender that cites the user’s own notes, promises and plans, states why now, and may show nothing</td><td>Advice that cannot point to evidence is hard to trust and hard to evaluate</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Growth dashboard</td><td>“Follow-up rate 67%”, “This week 0 / 3”, Skills score as the Home hero</td><td>Home leads with Next up: at most three actionable items, the strongest one first; Skills is a small progress line that explains what was practised, not visibility</td><td>A rate does not say what to do next; a goal-gradient score rewards activity rather than learning</td><td><span class="chip impl">Implemented</span></td></tr>
+      <tr><td>Several tools side by side</td><td>Nav “Engage” and “Connect”; board stages To plan / Prepared / Follow up / Closed; capture called Debrief, Reflect and “Find what matters”</td><td>Nav Home, Conversations, People, Learn; board and chat pages follow the loop’s stages, with one word for capture</td><td>Names that describe the user’s task make one system out of separate features</td><td><span class="chip impl">Implemented</span></td></tr>
+      <tr><td>Engagement product</td><td>Nudges implied wherever useful</td><td>Recommendation is separate from notification: push off by default, prep only, within 24h, once a day, quiet hours; digest opt-in and skipped when empty</td><td>Interrupting for low-urgency items trains people to ignore the app</td><td><span class="chip eval">Eval-tested</span> <span class="chip proto">Prototype / simulated</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Differentiation, stated plainly: LinkedIn holds the network, a notes app holds the words. GRID’s claim is the link between a specific conversation and the next step that came out of it, with the reason shown. That claim is what the evals test.</p>
+</section>
+
+<!-- B2 -->
+<section id="ux-strategy" class="stack">
+  <p class="eyebrow">B2 · UX/UI redesign strategy</p>
+  <h2>A design-quality layer on top of the eval story</h2>
+  <p class="prose muted">The redesign kept the product concept, policy and evals as they were. It changed how the revised product reads and behaves.</p>
+  <ol class="principles">
+    <li><b>1. Comprehension first</b>The purpose of each screen should be clear within seconds.</li>
+    <li><b>2. Clear action hierarchy</b>One obvious primary action per screen; secondary actions stop competing with it.</li>
+    <li><b>3. Task-based architecture</b>Navigation and page stages follow prepare → conversation → capture → reflect → follow through → learn → improve.</li>
+    <li><b>4. Progressive disclosure</b>Show what matters now; reasons and optional detail open on request.</li>
+    <li><b>5. Less container dependency</b>Rows, rules and grouping instead of a card for every block.</li>
+    <li><b>6. Calm professional visual system</b>Neutral surfaces, one brand blue for primary actions, colour kept to small meaningful marks.</li>
+    <li><b>7. Consistent interaction patterns</b>Dismiss, snooze and undo, buttons, forms and settings behave the same everywhere.</li>
+    <li><b>8. Responsive and accessible by default</b>Information priority holds at phone width; semantic structure, labelled controls, visible actions on touch, shorter motion.</li>
+  </ol>
+</section>
+
+<!-- C -->
+<section id="compare" class="stack">
+  <p class="eyebrow">C · Before / after comparisons</p>
+  <h2>Eight comparisons, same account, same data</h2>
+  <p class="prose muted">Both builds ran side by side with the same demo workspace. Where a state had to be set up (a chat that happened yesterday), the same edit was applied to both. Before is always the original team build; After is the latest build.</p>
+
+  <!-- C1 -->
+  <article class="cmp" id="c-insights">
+    <div class="cmp-head"><h3>1. Home: from rotating stats to Next up</h3>
+      <div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span><span class="chip impl">Implemented</span></div></div>
+    <div class="pair">
+      <figure><img src="screens/01-home-before.jpg" alt="Original Home: Skills card with reach claims, Insights carousel"><figcaption><b>Before</b>Insights rotates a follow-up rate, a weekly challenge, “How did it go with Sam?” and an intro idea.</figcaption></figure>
+      <figure><img src="screens/01-home-after.jpg" alt="Current Home: Next up leads the page with one full suggestion and two rows"><figcaption><b>After</b>Next up leads the page: the strongest suggestion in full, two quieter rows, then In motion. With V4 the lead promise is the one due today, with “2 more open” listed under it. (Captured 22 Nov.)</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><img class="card" src="screens/02-insights-card-before.png" alt="Original Insights card: Follow-up rate 67%"><figcaption><b>Before</b>“67% of conversations followed up within a week.” True, but no next step.</figcaption></figure>
+      <figure><img class="card" src="screens/02-insights-card-after.png" alt="Current Next up: lead suggestion with Why and Why now, two rows with Why toggles"><figcaption><b>After</b>Quotes the user’s own promise and the date they gave under “Why”, says it is due today under “Why now”, lists the 2 other open promises on request, then Open notes, Not now, Hide.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>Suggestions had no visible reason, no timing, and no way to say “not now”. A metric sat in the slot meant for action.</dd></div>
+      <div><dt>Evidence</dt><dd>Scorecard on 26 scenarios: every shown item cites the user’s evidence (23/23), gives a timing reason (23/23), and evidence resolves to real records (23/23).</dd></div>
+      <div><dt>Why</dt><dd>A reason the user can check is what makes a suggestion trustworthy, and it is what makes it testable.</dd></div>
+      <div><dt>Limit</dt><dd>These are machine checks of necessary conditions. Whether the items are useful is a human question and is not yet answered.</dd></div>
+    </dl>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>In the original, a rotating card in the sidebar showed one item every four seconds, so the user could not see what mattered most or read a full reason before it moved, and the Skills score was the largest thing on the page. Next up is now the first section of the main column: one dominant item with its reason and timing labelled <i>Why</i> and <i>Why now</i>, one primary button, and two text-weight ways out. The other items sit below as rows whose reason opens on request. Not now and Hide confirm with a toast and Undo. The page reads top-down in priority order, and nothing moves while you read it.</p></div>
+  </article>
+
+  <!-- C2 -->
+  <article class="cmp" id="c-capture">
+    <div class="cmp-head"><h3>2. After a conversation: silence becomes a capture prompt</h3>
+      <div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span><span class="chip impl">Implemented</span></div></div>
+    <div class="pair">
+      <figure><img src="screens/07-after-chat-home-before.jpg" alt="Original Home a day after the Jordan chat: Insights shows an intro idea; Jordan gone from Upcoming"><figcaption><b>Before</b>Jordan’s planned chat was 26 hours ago with no notes. It drops off Upcoming, and none of the four Insights slides mention it.</figcaption></figure>
+      <figure><img src="screens/07-after-chat-home-after.jpg" alt="Current Home: Next up asks Did your chat with Jordan happen?; In motion lists it under Needs notes"><figcaption><b>After</b>“Did your chat with Jordan happen?” in Next up, with Capture notes. (Captured 22 Nov, so it reads “2 days ago”; the original was captured at 26 hours.)</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><img src="screens/09-past-chat-before.jpg" alt="Original chat page for Jordan a day after: opens on Prepare"><figcaption><b>Before</b>Opening the chat a day later lands on Prepare, with Rehearse as the next step.</figcaption></figure>
+      <figure><img src="screens/09-past-chat-after.jpg" alt="Current chat page for Jordan: opens on Capture with a notes field"><figcaption><b>After</b>The same chat opens on Capture: “How did it go?” and one notes field, with Summarise my notes as the action.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>Prep stops 12 hours after the scheduled time and nothing replaces it, at the moment capture matters most (gap G3).</dd></div>
+      <div><dt>Evidence</dt><dd>Boundary test: 0.4 days past shows prep, 0.6 days past shows nothing. Probe G3: V2 quiet, V3 asks.</dd></div>
+      <div><dt>Why</dt><dd>Capture is the step the rest of the loop depends on. Without notes there is nothing to reflect on or follow up.</dd></div>
+      <div><dt>Fairness note</dt><dd>The original’s activity feed, further down the page, does show “Had a chat · Yesterday · How did it go?”. The gap is that the recommender, the part that picks what matters, said nothing.</dd></div>
+    </dl>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>The policy fix gave the capture prompt a place on Home, but the rest of the interface still treated a past chat as upcoming: the board kept it under Prepared and its page opened on prep. Now “Needs notes” is a stage on Home and on the board, and a chat page opens on the step the chat is at: prep before it, capture after it, follow-up once notes exist. Capture has one name everywhere (Capture, Capture notes, Capture a chat). The user lands on the right step without having to work out where they are in the loop.</p></div>
+  </article>
+
+  <!-- C3 -->
+  <article class="cmp" id="c-prep">
+    <div class="cmp-head"><h3>3. Prep: from a grid of boxes to one brief</h3>
+      <div class="chips"><span class="chip impl">Implemented</span></div></div>
+    <div class="pair">
+      <figure><img src="screens/10-prep-before.jpg" alt="Original prep for Grace: separate cards for goal, why this person, opener, questions"><figcaption><b>Before</b>Each part of the prep brief is its own card.</figcaption></figure>
+      <figure><img src="screens/10-prep-after.jpg" alt="Current prep for Grace: one sheet with labelled sections"><figcaption><b>After</b>One sheet: goal and why this person side by side, then opener, questions, what to avoid and how to close.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Content</dt><dd>Unchanged. Prep generation is the same and still labelled as AI-generated, to be reviewed before use.</dd></div>
+      <div><dt>Status</dt><dd>No eval change. This comparison is about presentation only.</dd></div>
+    </dl>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>Prep is something you read once and take into a conversation, but the original laid it out as eight equal cards, so it scanned like a dashboard and the questions sat at the same weight as the metadata. It is now one sheet with section labels and rules between parts, copy buttons appear on hover, and the footer’s primary action follows timing: Rehearse before the chat, Capture notes after it.</p></div>
+  </article>
+
+  <!-- C4 -->
+  <article class="cmp" id="c-nav">
+    <div class="cmp-head"><h3>4. Conversations and navigation: stages that follow the loop</h3>
+      <div class="chips"><span class="chip impl">Implemented</span></div></div>
+    <div class="pair">
+      <figure><img src="screens/11-conversations-before.jpg" alt="Original Engage board with pastel columns and progress bars"><figcaption><b>Before</b>“Engage”: To plan, Prepared, Follow up, Closed in four pastel columns, each card with a progress percentage. Jordan’s past chat sits under Prepared.</figcaption></figure>
+      <figure><img src="screens/11-conversations-after.jpg" alt="Current Conversations board with neutral columns: Coming up, Needs notes, Follow up, Done"><figcaption><b>After</b>“Conversations”: Coming up, Needs notes, Follow up, Done. Each card says its next step.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Link to evals</dt><dd>The Needs notes stage surfaces the same situation the capture policy (G3) addresses, so the board and the recommender agree.</dd></div>
+      <div><dt>Status</dt><dd>Navigation and stage changes are UI only; routes and data are unchanged.</dd></div>
+    </dl>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>Engage and Connect named actions, not places, and the board stages did not match the loop, so a chat that had happened still looked “Prepared”. The sidebar is now Home, Conversations, People, Learn. Board columns follow the loop with neutral surfaces and colour only on each stage dot, and the progress bars, which counted completed fields rather than anything the user acts on, are replaced by a one-line next step. The duplicate “Board” tab and toggle became In progress / Past plus a Board / Timeline toggle.</p></div>
+  </article>
+
+  <!-- C5 -->
+  <article class="cmp" id="c-skills">
+    <div class="cmp-head"><h3>5. Skills: from reach to learning</h3>
+      <div class="chips"><span class="chip impl">Implemented</span></div></div>
+    <div class="pair">
+      <figure><img src="screens/06-learn-skills-before.jpg" alt="Original Learn: 2.5× reach on your profile, Recommended to 4× more people"><figcaption><b>Before</b>“Practise, earn Skills, reach further.” Tier shows “2.5× reach on your profile” and “Recommended to 4× more people”.</figcaption></figure>
+      <figure><img src="screens/06-learn-skills-after.jpg" alt="Current Learn, Skills tab: same score, no reach claims; tabs Practice, Growth, Skills"><figcaption><b>After</b>“Practise the conversations ahead, and see what your past ones taught you.” Same score and tiers, no reach claims. Skills is now the last tab.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>The product promised visibility to other people. No public audience or matching system exists to deliver it.</dd></div>
+      <div><dt>Evidence</dt><dd>Product review, not an eval. <code>PRODUCT.publicProfile</code> and <code>profileReach</code> are off; the copy now matches what the code does.</dd></div>
+      <div><dt>Why</dt><dd>Claims we cannot keep undermine the claims we can. Reach as a reward also pulls toward performing for others instead of learning.</dd></div>
+      <div><dt>Not changed</dt><dd>The Skills score and tiers remain. Whether a score helps learning at all is untested.</dd></div>
+    </dl>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>The score used to appear three times (Home’s largest card, a header badge and a sidebar badge), each nudging toward earning more rather than toward the next conversation. Home now shows one progress line, the badges are gone, and Learn opens on Practice, the step that feeds the next chat, with the score on the last tab.</p></div>
+  </article>
+
+  <!-- C6 -->
+  <article class="cmp" id="c-settings">
+    <div class="cmp-head"><h3>6. Settings: public profile out, control over suggestions in</h3>
+      <div class="chips"><span class="chip impl">Implemented</span><span class="chip eval">Eval-tested</span><span class="chip proto">Prototype / simulated</span></div></div>
+    <div class="pair">
+      <figure><img src="screens/03-settings-before.jpg" alt="Original Settings: Public profile card with 2.5× reach"><figcaption><b>Before</b>Settings opens on a public profile card: “Builder · 2.5× reach”.</figcaption></figure>
+      <figure><img src="screens/03-settings-after.jpg" alt="Current Settings: Suggestions and reminders first, with a section list"><figcaption><b>After</b>Settings opens on Suggestions and reminders: what Grid may suggest, when it may reach you, and a note that sending is not switched on yet.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><img src="screens/04-people-matching-before.jpg" alt="Original Settings: Show me people I might click with switch on"><figcaption><b>Before</b>“Show me people I might click with”, on, feeding Home and Discover.</figcaption></figure>
+      <figure><img src="screens/04-about-you-after.jpg" alt="Current Settings, About you: interests, optional details collapsed, no matching switch"><figcaption><b>After</b>The same part of the profile: no matching switch, and the optional “help with” and “how you meet” details are collapsed. Professional background is a row below.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>Users had no say over what GRID suggests or when it may interrupt. People-matching had no data behind it.</dd></div>
+      <div><dt>Evidence</dt><dd>Engagement policy suite, 14 tests: push only for prep within 24h, never in quiet hours, once a day, never after the item was opened; digest opt-in, at most three items, skipped when empty; muted kinds disappear everywhere.</dd></div>
+      <div><dt>Why</dt><dd>A recommendation earns a place on Home. Interrupting needs a higher bar, and the user sets it.</dd></div>
+      <div><dt>Limit</dt><dd>The policy decides what would be sent. Nothing sends a push or an email yet, so delivery is simulated.</dd></div>
+    </dl>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>The original two-column layout put a long profile form first and the suggestion controls in a side column, mixed instant toggles with a Save button without saying which was which, and asked “What you’re here for” twice. Settings now follows the user’s questions in order: what Grid may suggest and when it may reach you (saves as you go), about you (one Save), your data. A section list jumps between them. The reminder switches say plainly that delivery is not on yet, so the UI no longer promises something the product does not do. Delete account is a two-step danger action at the end.</p></div>
+  </article>
+
+  <!-- C7 -->
+  <article class="cmp" id="c-connect">
+    <div class="cmp-head"><h3>7. People (was Connect): Discover removed</h3>
+      <div class="chips"><span class="chip impl">Implemented</span></div></div>
+    <div class="pair">
+      <figure><img src="screens/05-connect-before.jpg" alt="Original Connect with My Connections and Discover tabs"><figcaption><b>Before</b>Two tabs: My Connections and Discover.</figcaption></figure>
+      <figure><img src="screens/05-connect-after.jpg" alt="Current People page: count and Map/List toggle in one row"><figcaption><b>After</b>“People”: Discover is gone, and with one section left there is no tab bar, only the count and Map / List. The map and recency groups are unchanged.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>Discover suggested strangers. That is a different product (matching) with its own privacy and cold-start problems.</dd></div>
+      <div><dt>Why</dt><dd>Scope. The loop starts from people the user already plans to talk to. Recommendations never name anyone who is not in the user’s own records (grounding check).</dd></div>
+    </dl>
+    <p class="note">Small visual difference, large scope decision. Hidden by <code>PRODUCT.discover = false</code>; the code is kept.</p>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>With Discover hidden, the page still showed a tab bar with a single tab, which implied there was somewhere else to go. The page is now named for what it holds, describes itself in one line, and uses one row for the count and the view switch.</p></div>
+  </article>
+
+  <!-- C8 -->
+  <article class="cmp" id="c-linkedin">
+    <div class="cmp-head"><h3>8. Professional background from LinkedIn (no before)</h3>
+      <div class="chips"><span class="chip impl">Implemented</span><span class="chip eval">Eval-tested</span><span class="chip gap">Known gap</span></div></div>
+    <div class="pair single">
+      <figure><img src="screens/08-linkedin-import-after.jpg" alt="Import page: three steps, the LinkedIn data export as the main path, paste as an alternative, how Grid uses it beside"><figcaption><b>After only</b>Three steps. The data export is the main path and paste the alternative; both are read in the browser and the user picks each item. Sign-in is a one-line note on why it is not offered.</figcaption></figure>
+    </div>
+    <p class="kind k-product">Product / AI change</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>Prep and practice started from a blank profile. The obvious source, LinkedIn, does not share positions, education or skills with ordinary apps.</dd></div>
+      <div><dt>Evidence</dt><dd>Self-serve LinkedIn sign-in returns name, photo, email and locale only; profile data is partner-only. 7 tests cover the export parser and two guard rails: imported skills never change recommendations, and imported connections create no relationship signal.</dd></div>
+      <div><dt>Why</dt><dd>Background helps prep ask better questions. It must not turn into “skill gap” nagging or fake relationships.</dd></div>
+      <div><dt>Gap</dt><dd>LinkedIn sign-in needs a registered app and is not offered. Imported background is stored, but prep does not read it yet; the page now says so.</dd></div>
+    </dl>
+    <div class="ux"><p class="kind k-ux">UX/UI improvement · design revision</p><p>The first version of this page led with a disabled sign-in card at equal weight to the working options and explained how the data is used only after the decision. Now three numbered steps show where the user is (choose a source, pick what to bring in, added), the export is the one primary action, and “How Grid uses it” sits beside the choice, including what it is never used for. Review is a single list grouped by field with labelled Select all buttons, editable values and the source file shown, and the confirm button states the count (“Add 2 to Grid”). The technical limit appears once, where it affects the choice.</p></div>
+  </article>
+
+  <div class="box">
+    <h3>Copy-only change: landing page</h3>
+    <p class="small muted">The hero headline and layout are identical in both builds, and the landing page was not part of the UX/UI pass, so a screenshot pair would show near-identical images. The text change, quoted from source:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Where</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>Page title</td><td>Relationship management for your professional network</td><td>Get better at the conversations that build your career</td></tr>
+        <tr><td>Hero body</td><td>…turns every skill you practise into reach: more Skills, better connections.</td><td>…helps you prepare for, learn from and build on the professional conversations that shape your career: plan what to ask, capture what you learned, and follow through.</td></tr>
+        <tr><td>Skills section</td><td>Learn more. Reach further. “Higher tiers are shown to more people, and matched first.”</td><td>Every conversation teaches you something. “Skills show what you have practised and learned, not how visible you are.”</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- D -->
+<section id="evals" class="stack">
+  <p class="eyebrow">D · Eval evolution</p>
+  <h2>Correctness, then robustness, then revision</h2>
+  <p class="prose muted">Each layer asks a harder question than the last. The recommendation pipeline under test: candidate → eligibility gates → weighted ranking → explanation (why, why now) → user response.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Layer</th><th>Question</th><th>Where</th><th>Size</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>L1 Correctness</td><td>Do gates, caps, repeats, snoozes and evidence work as specified?</td><td><code>tests/recommend.test.ts</code></td><td class="num">301 tests</td><td>All pass</td></tr>
+      <tr><td>L1b Robustness</td><td>Does output change sensibly with goal, recency, messy and conflicting input? Where are the cliffs?</td><td><code>tests/robustness.test.ts</code></td><td class="num">32 tests</td><td>All pass on V3. V2 run saved; it exposed G1–G6</td></tr>
+      <tr><td>L1c Scorecard</td><td>Grounding, explanation, timing, restraint, personalisation, each reported alone</td><td><code>evals/dimensions.ts</code></td><td class="num">26 scenarios</td><td>No overall score by design</td></tr>
+      <tr><td>L1d Engagement</td><td>Where should an item appear, and should it ever interrupt?</td><td><code>tests/engagement.test.ts</code></td><td class="num">14 tests</td><td>All pass</td></tr>
+      <tr><td>Import</td><td>Is LinkedIn data parsed with provenance and kept out of ranking?</td><td><code>tests/professional.test.ts</code></td><td class="num">7 tests</td><td>All pass</td></tr>
+      <tr><td>V2 → V3</td><td>Same inputs, frozen V2 against V3: what changed, what got worse?</td><td><code>evals/compare.ts</code></td><td class="num">26 + 11 probes</td><td>4 scenarios changed; 3 new gaps</td></tr>
+      <tr><td>V4 temporal priority</td><td>Do deadlines, open promises and recent events get the attention they deserve?</td><td><code>tests/attention.test.ts</code>, <code>evals/compare-v4.ts</code></td><td class="num">22 tests + 7 probes</td><td>G7, G9, G13, G14 resolved; G15 corrected; 3 new gaps</td></tr>
+      <tr><td>Impression accuracy</td><td>Does “shown” mean the person could see it?</td><td><code>tests/exposure.test.ts</code> + browser check</td><td class="num">11 tests</td><td>Below-fold, reload and re-render no longer count</td></tr>
+      <tr><td>V5 user intent</td><td>Do the user’s own rhythms and intentions behave as intended, not as weights happen to allow?</td><td><code>tests/intent.test.ts</code></td><td class="num">21 tests</td><td>G10, G11 resolved; G8 kept as hypothesis; 2 new gaps</td></tr>
+      <tr><td>Final pass</td><td>V3, V4, V5 on identical inputs, nine dimensions reported separately</td><td><code>evals/final.ts</code> → <code>evals/out/eval-final.md</code></td><td class="num">26 + 20 probes</td><td>No overall score</td></tr>
+      <tr><td>L2 Human review</td><td>Is it useful, well timed, trustworthy, to someone who did not build it?</td><td>Packet v1 (frozen, hash <code>c2d59a3c18ac79b3</code>)</td><td class="num">Not run</td><td><span class="chip human">Requires human validation</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The scenario expectations (“GRID should stay quiet here”) were written by the team before seeing output. Restraint is scored against those, so it can disagree with us, and in one case it did (G15). That label was later corrected in <code>evals/oracle.ts</code>, outside the frozen dataset, with the reason recorded; reports show agreement with both.</p>
+</section>
+
+<!-- E -->
+<section id="findings" class="stack">
+  <p class="eyebrow">E · Key findings</p>
+  <h2>What the evals showed</h2>
+  <div class="prose">
+    <div class="finding"><div class="n">1</div><div class="body"><h3>The user’s goal barely mattered</h3><p>Swapping a UX student’s goal, interests and focus for “become a nurse practitioner” changed what GRID showed in 1 of 16 scenarios. Planned chats got a goal-fit floor of 0.6, so any two chats tied. After the fix: 3 of 16. Personalisation still comes mostly from records (who, when, what was promised). That is good for grounding, and weaker than “growth” framing implies.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span><span class="chip gap">Partly resolved</span></div></div></div>
+    <div class="finding"><div class="n">2</div><div class="body"><h3>GRID went silent right after a conversation</h3><p>Prep disappeared 12 hours after the chat time and no candidate replaced it. V3 adds one capture prompt for planned chats 0.5 to 3 days past with no notes.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span></div></div></div>
+    <div class="finding"><div class="n">3</div><div class="body"><h3>“I will follow up” ranked like a real promise</h3><p>A promise with no object or date scored the same as a specific one and was shown verbatim. V3 recognises vague promises and frames them as “You left yourself a follow-up”, inviting the user to make it specific without inventing detail.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span></div></div></div>
+    <div class="finding"><div class="n">4</div><div class="body"><h3>Records contradicted each other, and GRID nudged anyway</h3><p>An open “send a thank-you” promise was pushed although the follow-up for that conversation was marked sent. V3 suppresses it when the match is clear and asks “Already done?” when it is ambiguous. Fixing this surfaced a second problem: the test builder treated a missing draft as sent; V3 requires a real draft.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span></div></div></div>
+    <div class="finding"><div class="n">5</div><div class="body"><h3>Promises fell off a 30-day cliff</h3><p>A promise to a mentor was fully eligible at 29.9 days and gone at 30.1. In V3 relevance fades from 14 to 60 days, and an old promise gets one “Still relevant?” check, measured from the last time the user acted on it.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span></div></div></div>
+    <div class="finding"><div class="n">6</div><div class="body"><h3>Every threshold is an assumption</h3><p>The quiet line (score 1.8), three items, three ignored showings, seven quiet days after acting, a “try next” that fades around day 6, a rhythm reminder the day after it lapses. Each is pinned by a boundary test that records current behaviour. None has been validated with users.</p><div class="chips"><span class="chip hyp">Future hypothesis</span></div></div></div>
+    <div class="finding"><div class="n">7</div><div class="body"><h3>Fixes created new problems</h3><p>After removing the goal floor, an on-goal promise (score 3.66) outranks an off-goal promise due this week (3.50), and one-per-kind hides the deadline (G13). Tomorrow’s chat can now appear second (G14, scenarios s09 and s24). In s19 GRID now correctly stays quiet where the team label said “recommend” (G15). Restraint agreement stayed at 24 of 26.</p><div class="chips"><span class="chip gap">Known gap at V3</span><span class="chip policy">Resolved in V4</span></div></div></div>
+    <div class="finding"><div class="n">8</div><div class="body"><h3>Order on Home was an accident of the score</h3><p>V3 ranked everything on one weighted sum, so time and goal traded off implicitly: a promise due tomorrow could lose to an on-goal promise with no date, and one-per-kind then hid it with no trace (5 promises across the dataset). V4 separates them: time decides urgency in explicit tiers, goal fit orders items of the same urgency, and other open promises are listed as “N more open” with their evidence. Dataset: 5 → 0 hidden.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span></div></div></div>
+    <div class="finding"><div class="n">9</div><div class="body"><h3>“Shown” did not mean seen</h3><p>Home logged every render as an impression, including items below the fold. Repeat suppression (hold after 3 showings) and novelty both read that count, so items disappeared because a page loaded, not because anyone ignored them. V4 defines shown as at least half on screen for one second, tab visible, once per tab session; browser-checked. Instrumentation turned out to be policy.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span><span class="chip gap">Thresholds unvalidated (G18)</span></div></div></div>
+    <div class="finding"><div class="n">10</div><div class="body"><h3>A fix that lowered a metric</h3><p>Goal sensitivity fell from 3/16 to 2/17 in V4. The case lost (s24) was the G14 problem itself: V3 let goal fit push tomorrow’s chat below a practice point. Reported separately, this is clearly right; folded into one score, it would have looked like a regression.</p><div class="chips"><span class="chip human">Goal weight requires human validation (G12)</span></div></div></div>
+    <div class="finding"><div class="n">11</div><div class="body"><h3>The user’s own intent was treated like generic content</h3><p>A reconnect rhythm the user set fired the day after it was due, because that is when its score crossed 1.8 (G10). A “try next time” the user wrote faded after about six days, or after being shown once, because of the novelty term (G11). V5 makes both deliberate: the rhythm is due on the day the user asked for and never interrupts; an intention persists until done, hidden or edited, and surfaces before a conversation it fits, otherwise it waits.</p><div class="chips"><span class="chip policy">Policy changed</span><span class="chip eval">Eval-tested</span></div></div></div>
+    <div class="finding"><div class="n">12</div><div class="body"><h3>The checks caught our own mistakes</h3><p>The quoting check failed V4’s first copy, which quoted the user’s “this week” without listing it as evidence; fixed by adding the date as evidence, not by loosening the check. In V5 the new intention title read “tell <i>my</i> story” back to the user, the same defect fixed before packet v1; the second-person readback was restored and the guard widened. A scorecard word list also missed “due” and “yesterday” as time reasons; the measurement was fixed, not the recommender.</p><div class="chips"><span class="chip eval">Eval-tested</span></div></div></div>
+  </div>
+</section>
+
+<!-- F -->
+<section id="changes" class="stack">
+  <p class="eyebrow">F · Evidence-driven changes</p>
+  <h2>Each change, what triggered it, and how it was re-measured</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Triggered by</th><th>Re-measured</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Capture prompt after a planned chat</td><td>G3, boundary 0.6 days</td><td>Probe: quiet → “Did your chat with Priya happen?”</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Goal fit from context, no 0.6 floor; stemmed matching; interests count</td><td>G1, G12</td><td>1/16 → 3/16; banking-goal probe now puts the banking chat first</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Second prep allowed when two chats fall within 48h</td><td>G2</td><td>Probe shows both preps; displaced item is logged</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Vague promises reworded</td><td>G4</td><td>Probe: “Follow up” → “You left yourself a follow-up”</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Already-done gate and “Already done?”</td><td>G5, scenario s19</td><td>Probes G5 and G5b</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Fade plus one “Still relevant?” instead of a 30-day cut</td><td>G6, scenario s15</td><td>29 / 31 / 45 / 90-day probes</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Same-thread dedupe (richer evidence wins)</td><td>Found while building V3 (s14)</td><td>Regression test</td><td><span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Push and digest policy, user controls</td><td>Recommendation ≠ notification</td><td>14 engagement tests</td><td><span class="chip eval">Eval-tested</span> <span class="chip proto">Prototype / simulated</span></td></tr>
+      <tr><td>LinkedIn export and paste import</td><td>LinkedIn API limits</td><td>7 tests, incl. “never read as a gap”</td><td><span class="chip impl">Implemented</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Event log with policy version, factors and feedback reason</td><td>Needed to compare policies with real use</td><td>Schema only</td><td><span class="chip impl">Implemented</span> <span class="chip proto">Not yet collecting</span></td></tr>
+      <tr><td>Reach, Discover, public profile, matching hidden</td><td>Positioning review</td><td>n/a</td><td><span class="chip impl">Implemented</span></td></tr>
+      <tr><td>Deadlines from dates the user gave; one primary promise plus “N more open”</td><td>G13 (due promise hidden), G9 (3 of 4 promises invisible)</td><td>Due-tomorrow and overdue promises now lead; dataset hidden promises 5 → 0</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Explicit attention tiers for Home order and the cap</td><td>G14 (tomorrow’s chat second)</td><td>Due today → chat tomorrow; overdue → chat in 3 days; tomorrow’s chat leads s09 and s24</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>One capture prompt per recent event</td><td>G7 (silent after a career fair)</td><td>s21 quiet → “What stood out at Fall career fair?”; window 0–3 days tested</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>s19 expected outcome corrected outside the frozen dataset</td><td>G15 (label predates the G5 rule)</td><td>Restraint vs corrected oracle 26/26; vs frozen labels 25/26</td><td><span class="chip eval">Eval correction</span></td></tr>
+      <tr><td>“Shown” = seen (50% for 1 s, tab visible, once per session)</td><td>UX pass finding: every render counted</td><td>11 unit tests; browser: below-fold, reload, re-render not counted</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Rhythm due on the day the user set; eligibility from that state</td><td>G10 (fired a day late, by score)</td><td>Day 29 none, day 30 due, day 31 due; never an interruption</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>“Try next time” as persistent intent, surfaced at a fitting conversation</td><td>G11 (faded after ~6 days or one showing)</td><td>Waits at 2, 6.5, 40, 90 days without a fitting chat; shows before one; completed, hidden, edited all retire it</td><td><span class="chip policy">Policy changed</span> <span class="chip eval">Eval-tested</span></td></tr>
+      <tr><td>Hide stays item-level; kinds only muted explicitly</td><td>G8 reassessed</td><td>Hiding one follow-up leaves another visible; mute removes the kind</td><td><span class="chip hyp">Kept as hypothesis</span></td></tr>
+      <tr><td>UX/UI pass: Next up, Needs notes stage, capture-first chat pages, task-named navigation</td><td>G3 plus a design review of the V3 build</td><td>Walkthrough at 1280, 768 and 375 wide; recommender suites still 354/354</td><td><span class="chip impl">Implemented</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Weights were not tuned to improve these numbers. Frozen copies of V2, V3 and V4 live in <code>evals/baselines/</code>, so every comparison runs the policies on identical inputs; the V2 → V3 and V3 → V4 reports still regenerate byte for byte, and review packet v1 is unchanged.</p>
+</section>
+
+<!-- G -->
+<section id="open" class="stack">
+  <p class="eyebrow">G · Unresolved: full audit after the final pass</p>
+  <h2>What is still open, and what is not</h2>
+  <p class="prose muted">Every item that was listed as open, with its earlier label struck through and the evidence that changed it. Nothing was removed. The goal is not zero open items: several should stay open until people use GRID.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Was</th><th>Now</th><th>Why (problem → evidence → decision → result, or why it stays open)</th></tr></thead>
+    <tbody>
+      <tr><td>Human usefulness</td><td><span class="was">Known gap</span></td><td><span class="chip human">Requires human validation</span></td><td>Packet v1 is frozen and ready; no reviewer has seen it. No internal check can answer whether suggestions are useful.</td></tr>
+      <tr><td>UX/UI ease of use</td><td><span class="was">Known gap</span></td><td><span class="chip human">Requires human validation</span></td><td>An internal walkthrough at three widths is not user validation.</td></tr>
+      <tr><td>G13 Deadline vs goal</td><td><span class="was">Known gap</span></td><td><span class="chip policy">Resolved by policy</span></td><td>Due promise hidden behind an on-goal one → probe G13 → deadlines decide up to 2 days out, score beyond → due-tomorrow and overdue promises now lead.</td></tr>
+      <tr><td>G9 One of several promises</td><td><span class="was">Known gap</span></td><td><span class="chip policy">Resolved by policy</span></td><td>3 of 4 promises invisible → s11 and probe → one primary plus “N more open” with provenance → dataset hidden promises 5 → 0.</td></tr>
+      <tr><td>G14 Tomorrow’s chat second</td><td><span class="was">Known gap</span></td><td><span class="chip policy">Resolved by policy</span></td><td>Order was a score side effect → s09, s24 → explicit attention tiers → tomorrow’s chat leads; a promise due today leads a chat tomorrow.</td></tr>
+      <tr><td>G15 s19 label disagreement</td><td><span class="was">Known gap</span></td><td><span class="chip eval">Resolved by eval correction</span></td><td>Label predates the G5 completion rule → scenario text says the note was sent → corrected in <code>evals/oracle.ts</code> with the reason; frozen label kept → 26/26 vs oracle, 25/26 vs frozen. Policy unchanged.</td></tr>
+      <tr><td>G7 Nothing after an event</td><td><span class="was">Future hypothesis</span></td><td><span class="chip policy">Resolved by policy</span></td><td>Silent after a career fair → s21 → one event-level capture prompt, 0–3 days, nothing invented → s21 now prompts. Whether people want it is untested.</td></tr>
+      <tr><td>G8 Hiding does not teach</td><td><span class="was">Future hypothesis</span></td><td><span class="chip hyp">Future hypothesis</span></td><td>Reassessed and unchanged on purpose: one Hide is weak evidence about a whole kind; explicit mute exists. Idea for later: ask “Show fewer follow-ups?” after repeated hides, never learn it silently.</td></tr>
+      <tr><td>G10 Reconnect rhythm timing</td><td><span class="was">Future hypothesis</span></td><td><span class="chip policy">Resolved by policy</span></td><td>Fired a day late because a score crossed 1.8 → boundary test → due on the day the user set, eligibility from that state, relative timeliness, one cycle per contact → day 29 none, 30 due; never interrupts.</td></tr>
+      <tr><td>G11 “Try next time” fading</td><td><span class="was">Future hypothesis</span></td><td><span class="chip policy">Resolved by policy</span></td><td>Faded after ~6 days or one showing → robustness tests → persistent intent shown before a fitting conversation, otherwise waiting → persists at 90 days; done, hidden, edited all retire it.</td></tr>
+      <tr><td>“Shown” counted on every Home visit</td><td><span class="was">Known gap</span></td><td><span class="chip policy">Resolved by policy</span></td><td>Render ≠ impression → UX pass + browser → seen for 1 s at 50%, once per session → browser-checked. Thresholds stay a known gap (G18).</td></tr>
+      <tr><td>Notification delivery</td><td><span class="was">Prototype / simulated</span></td><td><span class="chip proto">Prototype / simulated</span></td><td>Correct label. The policy decides what would be sent; nothing sends a push or email, and the UI says so.</td></tr>
+      <tr><td>LinkedIn sign-in</td><td><span class="was">Known gap</span></td><td><span class="chip ext">External technical constraint</span></td><td>The earlier label was misleading: this is not something we could fix in code. Self-serve sign-in returns only name, photo, email and locale; profile data is partner-only. The export and paste routes work.</td></tr>
+      <tr><td>Imported background not used in prep</td><td><span class="was">Known gap</span></td><td><span class="chip gap">Known gap</span></td><td>Stored with provenance; prep does not read it yet, and the page says so.</td></tr>
+      <tr><td>Event log not collecting</td><td><span class="was">Prototype</span></td><td><span class="chip gap">Known gap</span></td><td>Migration written (now includes <code>event_capture</code> and policy <code>v5</code>), not applied; exposure is logged in the browser only.</td></tr>
+      <tr><td>Remaining weak screens</td><td><span class="was">Known gap</span></td><td><span class="chip gap">Known gap</span></td><td>Activity feed overlaps In motion; Learn’s Growth and Skills tabs are tile-heavy; landing, login, onboarding and rehearsal not reworked; dark mode not re-checked.</td></tr>
+      <tr><td>4 older tests failing</td><td><span class="was">Known gap</span></td><td><span class="chip gap">Known gap (pre-existing)</span></td><td><code>circle</code>, <code>grow</code> (2), <code>entitlements</code> fail identically on the original commit. They are not eval results; not investigated in these passes.</td></tr>
+      <tr><td>G12 Goal is a weak signal</td><td><span class="was">Partly resolved</span></td><td><span class="chip human">Requires human validation</span></td><td>“Partly resolved” overstated it. Goal orders same-urgency items (2/17 outputs change). Whether it should weigh more is a question for people, not another weight change.</td></tr>
+      <tr><td>G16 Fresh captures crowd out a reflection</td><td>new (V4)</td><td><span class="chip gap">Known gap</span></td><td>Tradeoff accepted under the cap of 3; seen in the browser. Revisit with human results.</td></tr>
+      <tr><td>G17 Only plain due phrases understood</td><td>new (V4)</td><td><span class="chip gap">Known gap</span></td><td>“Dec 3” or “in two weeks” stay undated. Next step is a date picker, not more parsing.</td></tr>
+      <tr><td>G18 “Shown” thresholds</td><td>new (V4)</td><td><span class="chip gap">Known gap</span></td><td>50% / 1 s / per session are judgement calls; two tabs count separately. Needs real exposure logs.</td></tr>
+      <tr><td>G19 Specific intentions need shared words</td><td>new (V5)</td><td><span class="chip gap">Known gap</span></td><td>Created by the G11 fix: relevance is same person or shared words, so a chat related in meaning only is missed and the intention waits. Strict on purpose; the prep page lists all open intentions.</td></tr>
+      <tr><td>G20 Hide on a reconnect stops that person’s reminders</td><td>new (V5)</td><td><span class="chip human">Requires human validation</span></td><td>Hide retires the rhythm’s reminders; Not now skips 7 days. Whether “Hide” reads that way needs people.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Gap register totals (G1–G20): 12 resolved by policy, 1 by eval correction, 4 known gaps, 2 requiring human validation, 1 future hypothesis. Full register: <code>evals/gaps.ts</code>.</p>
+</section>
+
+<!-- H -->
+<section id="present" class="stack">
+  <p class="eyebrow">H · Presentation takeaways</p>
+  <h2>What to show, and what not to claim</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Strongest pairs</h3>
+      <ul class="plain">
+        <li><a href="#c-capture">After a conversation</a>: silence vs “Did your chat with Jordan happen?”, and the chat page opening on Capture. A measured gap, a policy fix and a UX fix in one story.</li>
+        <li><a href="#c-insights">Next up after V4</a>: the promise due today leads, with “2 more open”, where V3 would have shown an on-goal promise and hidden the rest.</li>
+        <li><a href="#c-insights">Home / Next up</a>: a rotating “67%” card vs one dominant suggestion with Why, Why now and Not now.</li>
+        <li><a href="#c-nav">Conversations board</a>: pastel “Prepared” columns vs loop stages, with Jordan’s chat moving to Needs notes.</li>
+        <li><a href="#c-skills">Skills</a>: “2.5× reach” removed. The clearest positioning change.</li>
+        <li><a href="#c-settings">Settings</a>: public profile first vs suggestion and interruption controls first, push off by default.</li>
+        <li><a href="#c-prep">Prep</a>: eight cards vs one brief. The clearest pure UX change.</li>
+        <li><a href="#c-connect">People</a>: Discover gone. One scope decision.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Story in four beats</h3>
+      <ul class="plain">
+        <li>GRID read as a CRM with growth mechanics.</li>
+        <li>We narrowed it to the conversation loop and made recommendations the engine.</li>
+        <li>Evals found real failures: goal ignored, silence after chats, stale cliffs, contradictions.</li>
+        <li>V3 fixed most of them and created three new tradeoffs; a UX/UI pass made the loop readable at a glance.</li>
+        <li>V4 and V5 turned what weights happened to do into decisions: time, deadlines, what “shown” means, and the user’s own rhythms and intentions. What remains open is open for stated reasons, mostly because it needs people.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Say</h3>
+      <ul class="plain">
+        <li>“Every shown suggestion traces to the user’s own records in all 26 scenarios.”</li>
+        <li>“Goal changed output in 1 of 16 scenarios; we fixed that (3/16), and then a later fix lowered it again (2/17) on purpose, because tomorrow’s chat should come first whatever the goal.”</li>
+        <li>“The checks caught our own mistakes: an unquoted date, a ‘my’ read back to the user, a word list that missed ‘due’.”</li>
+        <li>“Our fixes introduced three regressions, and here they are.”</li>
+        <li>“Product changes are backed by evals; UX changes are design revisions we have not tested with users.”</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Do not say</h3>
+      <ul class="plain">
+        <li>That users find the suggestions useful. Untested.</li>
+        <li>That the thresholds are right. They are documented assumptions.</li>
+        <li>That GRID sends reminders. The policy exists; delivery does not.</li>
+        <li>That LinkedIn sign-in imports a profile. It cannot.</li>
+        <li>That the redesign is easier for users. It is a design judgement until tested.</li>
+        <li>That every gap is closed. 7 of 20 are open, by design.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="small muted">
+  Screenshots: <code>evals/report/screens/</code> in the grid-evals repo. Eval outputs: <code>evals/out/eval-final.md</code>, <code>evals/out/compare-v3-v4.md</code>, <code>evals/out/compare-v2-v3.md</code>, <code>evals/out/dimensions.md</code>, <code>evals/out/v2/</code>. Gap register: <code>evals/gaps.ts</code>.
+</footer>
+
+</div>

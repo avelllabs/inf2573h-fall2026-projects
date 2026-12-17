@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "catalog": "Form local dish identity catalog",
+    "identities": {
+      "name": "Wikidata",
+      "homepage": "https://www.wikidata.org/",
+      "datasetUrl": "https://query.wikidata.org/sparql",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "attribution": "Wikidata contributors; structured entity data under CC0."
+    },
+    "editorial": "Form-authored plant-based inspiration concepts; not source recipes",
+    "scope": "No dietary/allergy or nutritional suitability has been verified."
+  },
+  "items": [
+    {
+      "id": "chana-masala-bowl",
+      "wikidataId": "Q1061604",
+      "titleEn": "Chickpea chana masala",
+      "titleZh": "鹰嘴豆玛莎拉咖喱",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "ingredientTags": [
+        "chickpeas",
+        "tomato",
+        "onion",
+        "spices"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_bec967e51633b31dbddc",
+      "baseName": "chana masala",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q1061604",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1061604",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "mushroom-bibimbap",
+      "wikidataId": "Q648352",
+      "titleEn": "Mushroom and vegetable bibimbap",
+      "titleZh": "蘑菇时蔬拌饭",
+      "cuisineTags": [
+        "korean"
+      ],
+      "ingredientTags": [
+        "rice",
+        "mushrooms",
+        "vegetables",
+        "soy",
+        "sesame"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_3e76aa1234a76c87334d",
+      "baseName": "bibimbap",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q648352",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q648352",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "vegetable-japchae",
+      "wikidataId": "Q715040",
+      "titleEn": "Vegetable japchae",
+      "titleZh": "蔬菜杂菜粉丝",
+      "cuisineTags": [
+        "korean"
+      ],
+      "ingredientTags": [
+        "sweet potato noodles",
+        "vegetables",
+        "soy",
+        "sesame"
+      ],
+      "illustrationKind": "noodles",
+      "baseDishId": "dish_9c5d7bbbe588d0219fb8",
+      "baseName": "japchae",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q715040",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q715040",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "herb-falafel-bowl",
+      "wikidataId": "Q188788",
+      "titleEn": "Herb falafel bowl",
+      "titleZh": "香草鹰嘴豆丸子碗",
+      "cuisineTags": [
+        "mediterranean"
+      ],
+      "ingredientTags": [
+        "chickpeas",
+        "herbs",
+        "vegetables",
+        "sesame"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_b0a1499eaed4edb2b489",
+      "baseName": "falafel",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q188788",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q188788",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "mushroom-ginger-congee",
+      "wikidataId": "Q878624",
+      "titleEn": "Mushroom and ginger congee",
+      "titleZh": "菌菇姜丝粥",
+      "cuisineTags": [
+        "chinese"
+      ],
+      "ingredientTags": [
+        "rice",
+        "mushrooms",
+        "ginger"
+      ],
+      "illustrationKind": "soup",
+      "baseDishId": "dish_b38411087ae99d0c019a",
+      "baseName": "congee",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q878624",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q878624",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "seasonal-ratatouille",
+      "wikidataId": "Q183095",
+      "titleEn": "Seasonal vegetable ratatouille",
+      "titleZh": "时蔬普罗旺斯炖菜",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "ingredientTags": [
+        "eggplant",
+        "zucchini",
+        "tomato",
+        "peppers"
+      ],
+      "illustrationKind": "roast",
+      "baseDishId": "dish_7011b12039b74a2748da",
+      "baseName": "ratatouille",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q183095",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q183095",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "roasted-vegetable-hummus",
+      "wikidataId": "Q241987",
+      "titleEn": "Roasted vegetables and hummus",
+      "titleZh": "烤蔬菜鹰嘴豆泥碗",
+      "cuisineTags": [
+        "mediterranean"
+      ],
+      "ingredientTags": [
+        "chickpeas",
+        "sesame",
+        "vegetables"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_709ba8ad8107bcc4f7ee",
+      "baseName": "hummus",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q241987",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q241987",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "mushroom-onigiri",
+      "wikidataId": "Q13393",
+      "titleEn": "Mushroom onigiri",
+      "titleZh": "菌菇饭团",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "ingredientTags": [
+        "rice",
+        "mushrooms",
+        "seaweed",
+        "soy"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_4de4d4bce94a27a18ed9",
+      "baseName": "onigiri",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q13393",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q13393",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "vegetable-bean-minestrone",
+      "wikidataId": "Q581462",
+      "titleEn": "Vegetable and bean minestrone",
+      "titleZh": "蔬菜豆子意式浓汤",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "ingredientTags": [
+        "beans",
+        "vegetables",
+        "pasta",
+        "wheat"
+      ],
+      "illustrationKind": "soup",
+      "baseDishId": "dish_40b75f7dcb163382f9e8",
+      "baseName": "minestrone",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q581462",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q581462",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "herb-tomato-tabbouleh",
+      "wikidataId": "Q607690",
+      "titleEn": "Herb and tomato tabbouleh",
+      "titleZh": "香草番茄塔布勒沙拉",
+      "cuisineTags": [
+        "mediterranean"
+      ],
+      "ingredientTags": [
+        "bulgur",
+        "wheat",
+        "parsley",
+        "tomato"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_f885876b081bc09150e9",
+      "baseName": "Tabbouleh",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q607690",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q607690",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "tofu-seaweed-miso",
+      "wikidataId": "Q471866",
+      "titleEn": "Tofu and seaweed miso soup",
+      "titleZh": "豆腐海带味噌汤",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "ingredientTags": [
+        "tofu",
+        "soy",
+        "miso",
+        "seaweed",
+        "vegetable broth"
+      ],
+      "illustrationKind": "soup",
+      "baseDishId": "dish_3f78afbdd6ca076c534a",
+      "baseName": "miso soup",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q471866",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q471866",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "mushroom-soba-soup",
+      "wikidataId": "Q11263643",
+      "titleEn": "Mushroom soba soup",
+      "titleZh": "蘑菇荞麦汤面",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "ingredientTags": [
+        "buckwheat",
+        "wheat",
+        "soy",
+        "mushrooms",
+        "vegetable broth"
+      ],
+      "illustrationKind": "noodles",
+      "baseDishId": "dish_c95459c8b3de0f6c0d73",
+      "baseName": "kake soba",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q11263643",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q11263643",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "tomato-cucumber-gazpacho",
+      "wikidataId": "Q202677",
+      "titleEn": "Tomato and cucumber gazpacho",
+      "titleZh": "番茄黄瓜冷汤",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "ingredientTags": [
+        "tomato",
+        "cucumber",
+        "peppers"
+      ],
+      "illustrationKind": "soup",
+      "baseDishId": "dish_6e2ccdbd2b5d5dcb6a85",
+      "baseName": "gazpacho",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q202677",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q202677",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "potato-dosa",
+      "wikidataId": "Q920940",
+      "titleEn": "Potato-filled dosa",
+      "titleZh": "土豆馅多萨薄饼",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "ingredientTags": [
+        "rice",
+        "lentils",
+        "potato"
+      ],
+      "illustrationKind": "roast",
+      "baseDishId": "dish_88c334926ca8b6e5eda9",
+      "baseName": "dosa",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q920940",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q920940",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "sesame-edamame",
+      "wikidataId": "Q1377879",
+      "titleEn": "Sesame edamame bowl",
+      "titleZh": "芝麻毛豆碗",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "ingredientTags": [
+        "edamame",
+        "soy",
+        "sesame"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_291f2becff276964254e",
+      "baseName": "edamame",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q1377879",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1377879",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "cauliflower-potato-aloo-gobi",
+      "wikidataId": "Q447296",
+      "titleEn": "Cauliflower and potato aloo gobi",
+      "titleZh": "花椰菜土豆咖喱",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "ingredientTags": [
+        "cauliflower",
+        "potato",
+        "spices"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_1f97db314d50dece45d2",
+      "baseName": "aloo gobi",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q447296",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q447296",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "roasted-vegetable-couscous",
+      "wikidataId": "Q76605",
+      "titleEn": "Roasted vegetable couscous",
+      "titleZh": "烤蔬菜库斯库斯",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "ingredientTags": [
+        "semolina",
+        "wheat",
+        "vegetables",
+        "chickpeas"
+      ],
+      "illustrationKind": "roast",
+      "baseDishId": "dish_438292433b9c125743d8",
+      "baseName": "couscous",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q76605",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q76605",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "lentil-dal-bhat",
+      "wikidataId": "Q929364",
+      "titleEn": "Lentil dal bhat bowl",
+      "titleZh": "扁豆米饭碗",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "ingredientTags": [
+        "lentils",
+        "rice",
+        "vegetables"
+      ],
+      "illustrationKind": "bowl",
+      "baseDishId": "dish_f600d2406497083b83d9",
+      "baseName": "Dal bhat",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q929364",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q929364",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    },
+    {
+      "id": "vegetable-fried-rice",
+      "wikidataId": "Q1076874",
+      "titleEn": "Vegetable fried rice",
+      "titleZh": "时蔬炒饭",
+      "cuisineTags": [
+        "chinese"
+      ],
+      "ingredientTags": [
+        "rice",
+        "vegetables",
+        "soy"
+      ],
+      "illustrationKind": "bowl",
+      "adaptationNote": "Form plant-based adaptation omits egg and fish sauce; the base dish is not claimed to be vegan.",
+      "baseDishId": "dish_aaa4ea1d4beefffc83e3",
+      "baseName": "fried rice",
+      "sourceId": "wikidata",
+      "sourceRecordId": "Q1076874",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1076874",
+      "sourceLicense": "CC0-1.0",
+      "reviewStatus": "editorial_reviewed",
+      "reviewScope": "Wikidata base identity and Form-authored plant-based inspiration concept only. Not a verified recipe, dietary match, allergy assessment or nutritional recommendation.",
+      "note": "Form editorial plant-based suggestion; ingredients to confirm"
+    }
+  ]
+}

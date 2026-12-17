@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.log
+.playwright/
+playwright-report/
+test-results/
+.preview.pid
+.reports/
+.vercel
+
+# Eval answer key and unblinded outputs: local only, never shared with reviewers.
+# key.json regenerates identically with `npm run eval:packet` (seeded, fixed clock).
+evals/out/key.json
+evals/out/summary.md
+evals/out/responses.csv
+evals/private/

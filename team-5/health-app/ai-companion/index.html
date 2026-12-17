@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gym Buddy · Live Coach</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<div class="app-shell">
+  <aside class="intro">
+    <a class="brand" href="https://www.figma.com/design/j0q0MZCixFHEMoc53MNssG" target="_blank" rel="noopener">gb<span>Gym Buddy</span><span class="external">↗</span></a>
+    <span class="eyebrow">SKETCH 1 · REAL AI LAB</span>
+    <h1>A plan that fits<br><em>your actual day.</em></h1>
+    <p class="lead">Tell your coach what is possible today. Make a draft, question it, and reshape it together.</p>
+    <div class="principle"><span>01</span><div><strong>You bring the context.</strong><p>Your time, equipment and food preferences.</p></div></div>
+    <div class="principle"><span>02</span><div><strong>AI proposes. You decide.</strong><p>Every plan is a draft you can challenge.</p></div></div>
+    <div class="critique-note"><strong>What are we testing?</strong><p>Can a conversation reduce planning effort while keeping you in control?</p><a href="https://www.figma.com/design/j0q0MZCixFHEMoc53MNssG" target="_blank" rel="noopener">Open the Figma critique board ↗</a></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="eyebrow">YOUR COACH</span><h2>Let’s make it doable.</h2></div><button class="text-btn" id="reset" type="button">Start over</button></header>
+    <section class="connection" aria-label="AI connection"><span class="dot" id="status-dot"></span><div><strong id="account-status">Checking connection…</strong><small id="account-detail">ChatGPT sign-in is managed by Codex on this computer.</small></div><button id="connect" class="small-btn" hidden>Connect</button><button id="recheck" class="small-btn" hidden>Recheck</button></section>
+    <a id="auth-link" class="auth-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Continue on the official ChatGPT sign-in page ↗</a>
+    <details class="context" open><summary>Your starting point <span>Optional · change anytime</span></summary><div class="context-grid">
+      <label>What matters to you?<input id="goal" maxlength="500" placeholder="e.g. build a routine"></label>
+      <label>Your experience<select id="experience"><option>Beginner</option><option>Some experience</option><option>Regularly active</option><option>Not sure yet</option></select></label>
+      <label>Time today<select id="minutes"><option>20 minutes</option><option selected>30 minutes</option><option>45 minutes</option><option>Not sure yet</option></select></label>
+      <label>Available equipment<input id="equipment" maxlength="500" placeholder="Chair, wall, weights…"></label>
+      <label class="full">Food preferences, allergies or restrictions<input id="food" maxlength="500" placeholder="Leave blank if you want to discuss first"></label>
+    </div></details>
+    <section class="chat" id="chat" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
+      <article class="bubble coach intro-message"><span class="avatar">gb</span><div><span class="speaker">GYM BUDDY</span><p>What would make today feel like a small win?</p><p class="muted">Ask in English or 中文. Your message will go to a real AI model when you press Send.</p></div></article>
+    </section>
+    <div class="suggestions" aria-label="Conversation starters"><button data-prompt="Help me draft a simple workout using only the equipment I listed.">Draft a workout</button><button data-prompt="Help me plan an easy meal. Ask me about allergies and food preferences first.">Plan a meal</button><button data-prompt="I have less time today. Help me change my plan and explain what changes.">Adjust my day</button></div>
+    <form id="chat-form"><label class="sr-only" for="message">Message your coach</label><textarea id="message" maxlength="4000" rows="2" placeholder="Tell me what you need today… / 说说你今天的想法" required></textarea><div class="compose-footer"><span>Drafts only · nothing is logged automatically</span><button id="send" class="primary" type="submit">Send <span aria-hidden="true">↗</span></button></div></form>
+    <p id="feedback" class="feedback" role="status"></p>
+    <footer>Local critique session · Uses the host’s Codex access and usage limits. Messages are sent to OpenAI. Refreshing clears this page; Start over starts a new conversation. No saved plans, nutrition records, workout logs or form assessment.</footer>
+  </main>
+</div>
+</body></html>

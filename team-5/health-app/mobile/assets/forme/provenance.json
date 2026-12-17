@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-10-21",
+  "source": "OpenAI image generation tool",
+  "referenceImages": [],
+  "notes": [
+    "Original generated assets; no third-party photographs or marks supplied.",
+    "Prompt summaries describe the requests; they are not verbatim prompt transcripts.",
+    "Meal pictures are illustrations, not proof of recipe ingredients, portions or allergen suitability.",
+    "Exercise sheets contain static key poses, not video, motion capture or certified technique instruction.",
+    "Presenter is an explicit visual preference, independent of gender and health information.",
+    "Floor-press cell is retained in the source sheet but is not mapped to a different catalog exercise."
+  ],
+  "images": [
+    {
+      "id": "lemon-chicken",
+      "file": "lemon-chicken.png",
+      "originalToolFilename": "exec-25ea87f3-46e7-436f-b5f3-33a44320aecc.png",
+      "bytes": 3064921,
+      "sha256": "3ba2288332db983735b34a1b1fb0475bcd3ebd81eca85686af9f1f8eb4750746",
+      "promptSummary": "Editorial chicken, pasta, lemon and vegetables in stoneware on linen, soft window light."
+    },
+    {
+      "id": "yogurt-berries",
+      "file": "yogurt-berries.png",
+      "originalToolFilename": "exec-650659a1-6094-40b2-8118-df5c4ca8242a.png",
+      "bytes": 2990458,
+      "sha256": "b44c75dc58d06e0eb15b828b655ece383ed0d01bd1c5ef9e692858023d89e76c",
+      "promptSummary": "Yogurt, berries and granola in stoneware, soft morning light."
+    },
+    {
+      "id": "salmon-greens",
+      "file": "salmon-greens.png",
+      "originalToolFilename": "exec-f588bbf0-f1b8-4a23-8928-42c116a80975.png",
+      "bytes": 3191528,
+      "sha256": "5a2db96a45aca2fb7b91112c0bb6d01c14b96e426860b3aea8bf432599edf1c2",
+      "promptSummary": "Salmon, mixed greens and lemon in stoneware on linen."
+    },
+    {
+      "id": "training",
+      "file": "training.png",
+      "originalToolFilename": "exec-a7550e34-31c3-4515-ae02-c95c9fb1baf9.png",
+      "bytes": 2463153,
+      "sha256": "bbab556e385bd6abe2ac986e941897620aa57d290471b95b017ea7e0dc244192",
+      "promptSummary": "Two charcoal hex dumbbells on a matte studio floor with natural window light."
+    },
+    {
+      "id": "presenter-woman",
+      "file": "presenter-woman.png",
+      "originalToolFilename": "exec-8f8f4811-3707-4cc7-9001-99bb8434c43d.png",
+      "bytes": 1924218,
+      "sha256": "9bcf1dd08e9120533330e111e486c8f011842e2208066e3700926d00f3ea13cc",
+      "promptSummary": "Original adult woman, natural build, blue shirt and taupe trousers. Six studio key poses in a two-column three-row sheet: squat, row, floor press, bridge, dead bug, standing."
+    },
+    {
+      "id": "presenter-man",
+      "file": "presenter-man.png",
+      "originalToolFilename": "exec-7d8b5349-98c4-4c47-a99f-c5cb011e0fe2.png",
+      "bytes": 1960193,
+      "sha256": "3f66e5deef3dbeaa5daa61d383d5dbe5b26e1f0a2c17582d5aa0bc33aa0ede9b",
+      "promptSummary": "Original adult man, natural build, blue shirt and taupe trousers. Six studio key poses in a two-column three-row sheet: squat, row, floor press, bridge, dead bug, standing."
+    }
+  ]
+}

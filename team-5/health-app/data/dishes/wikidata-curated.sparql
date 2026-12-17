@@ -1,0 +1,9 @@
+SELECT DISTINCT ?dish ?dishLabel ?dishDescription ?labelZh ?country ?countryLabel ?cuisine ?cuisineLabel ?type ?typeLabel ?parent ?parentLabel WHERE {
+  VALUES ?dish { wd:Q1061604 wd:Q648352 wd:Q715040 wd:Q188788 wd:Q878624 wd:Q183095 wd:Q241987 wd:Q13393 wd:Q581462 wd:Q607690 wd:Q471866 wd:Q11263643 wd:Q202677 wd:Q920940 wd:Q1377879 wd:Q447296 wd:Q76605 wd:Q929364 wd:Q1076874 }
+  OPTIONAL { ?dish rdfs:label ?labelZh . FILTER(LANG(?labelZh) = "zh") }
+  OPTIONAL { ?dish wdt:P495 ?country . }
+  OPTIONAL { ?dish wdt:P2012 ?cuisine . }
+  OPTIONAL { ?dish wdt:P31 ?type . }
+  OPTIONAL { ?dish wdt:P279 ?parent . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,zh". }
+}

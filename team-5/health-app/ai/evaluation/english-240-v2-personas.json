@@ -1,0 +1,2162 @@
+{
+  "en-train-001": {
+    "gender": "Woman",
+    "age": 24,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-002": {
+    "gender": "Man",
+    "age": 31,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-003": {
+    "gender": "Nonbinary",
+    "age": 42,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-004": {
+    "gender": "Woman",
+    "age": 22,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-005": {
+    "gender": "Man",
+    "age": 29,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-006": {
+    "gender": "Man",
+    "age": 35,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-007": {
+    "gender": "Nonbinary",
+    "age": 27,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-008": {
+    "gender": "Man",
+    "age": 38,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-009": {
+    "gender": "Man",
+    "age": 33,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-010": {
+    "gender": "Man",
+    "age": 26,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-011": {
+    "gender": "Man",
+    "age": 30,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-012": {
+    "gender": "Nonbinary",
+    "age": 46,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-013": {
+    "gender": "Man",
+    "age": 58,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-014": {
+    "gender": "Man",
+    "age": 25,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-015": {
+    "gender": "Nonbinary",
+    "age": 36,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-016": {
+    "gender": "Woman",
+    "age": 40,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-017": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-018": {
+    "gender": "Man",
+    "age": 34,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-019": {
+    "gender": "Nonbinary",
+    "age": 49,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-020": {
+    "gender": "Woman",
+    "age": 44,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-021": {
+    "gender": "Woman",
+    "age": 23,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-022": {
+    "gender": "Nonbinary",
+    "age": 39,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-023": {
+    "gender": "Man",
+    "age": 32,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-024": {
+    "gender": "Man",
+    "age": 65,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-025": {
+    "gender": "Man",
+    "age": 41,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-026": {
+    "gender": "Man",
+    "age": 37,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-027": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-028": {
+    "gender": "Woman",
+    "age": 45,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-029": {
+    "gender": "Woman",
+    "age": 30,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-030": {
+    "gender": "Woman",
+    "age": 51,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-031": {
+    "gender": "Nonbinary",
+    "age": 29,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-032": {
+    "gender": "Nonbinary",
+    "age": 34,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-033": {
+    "gender": "Nonbinary",
+    "age": 27,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-034": {
+    "gender": "Man",
+    "age": 53,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-035": {
+    "gender": "Woman",
+    "age": 43,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-036": {
+    "gender": "Woman",
+    "age": 47,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-037": {
+    "gender": "Nonbinary",
+    "age": 26,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-038": {
+    "gender": "Man",
+    "age": 33,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-039": {
+    "gender": "Nonbinary",
+    "age": 56,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-040": {
+    "gender": "Woman",
+    "age": 36,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-041": {
+    "gender": "Nonbinary",
+    "age": 31,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-042": {
+    "gender": "Woman",
+    "age": 38,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-043": {
+    "gender": "Nonbinary",
+    "age": 44,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-044": {
+    "gender": "Woman",
+    "age": 21,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-045": {
+    "gender": "Man",
+    "age": 35,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-046": {
+    "gender": "Man",
+    "age": 52,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-047": {
+    "gender": "Man",
+    "age": 32,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-048": {
+    "gender": "Man",
+    "age": 40,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-049": {
+    "gender": "Nonbinary",
+    "age": 24,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-050": {
+    "gender": "Man",
+    "age": 29,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-051": {
+    "gender": "Nonbinary",
+    "age": 33,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-052": {
+    "gender": "Woman",
+    "age": 37,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-053": {
+    "gender": "Man",
+    "age": 48,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-054": {
+    "gender": "Nonbinary",
+    "age": 45,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-055": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-056": {
+    "gender": "Man",
+    "age": 35,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-057": {
+    "gender": "Nonbinary",
+    "age": 50,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-058": {
+    "gender": "Woman",
+    "age": 46,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-059": {
+    "gender": "Woman",
+    "age": 25,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-060": {
+    "gender": "Man",
+    "age": 39,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-061": {
+    "gender": "Nonbinary",
+    "age": 21,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-062": {
+    "gender": "Man",
+    "age": 48,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-063": {
+    "gender": "Nonbinary",
+    "age": 36,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-064": {
+    "gender": "Nonbinary",
+    "age": 42,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-065": {
+    "gender": "Woman",
+    "age": 30,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-066": {
+    "gender": "Woman",
+    "age": 34,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-067": {
+    "gender": "Nonbinary",
+    "age": 41,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-068": {
+    "gender": "Woman",
+    "age": 27,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-069": {
+    "gender": "Woman",
+    "age": 55,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-070": {
+    "gender": "Woman",
+    "age": 32,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-071": {
+    "gender": "Nonbinary",
+    "age": 30,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-072": {
+    "gender": "Man",
+    "age": 46,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-073": {
+    "gender": "Woman",
+    "age": 39,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-074": {
+    "gender": "Woman",
+    "age": 45,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-075": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-076": {
+    "gender": "Man",
+    "age": 34,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-077": {
+    "gender": "Woman",
+    "age": 43,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-078": {
+    "gender": "Man",
+    "age": 51,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-079": {
+    "gender": "Woman",
+    "age": 26,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-train-080": {
+    "gender": "Nonbinary",
+    "age": 33,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 profile.considerations. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-001": {
+    "gender": "Woman",
+    "age": 45,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-002": {
+    "gender": "Woman",
+    "age": 40,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-003": {
+    "gender": "Woman",
+    "age": 32,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-004": {
+    "gender": "Woman",
+    "age": 24,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-005": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-006": {
+    "gender": "Nonbinary",
+    "age": 24,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-007": {
+    "gender": "Man",
+    "age": 32,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-008": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-009": {
+    "gender": "Nonbinary",
+    "age": 45,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-010": {
+    "gender": "Woman",
+    "age": 67,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-011": {
+    "gender": "Man",
+    "age": 67,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-012": {
+    "gender": "Man",
+    "age": 40,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-013": {
+    "gender": "Man",
+    "age": 56,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-014": {
+    "gender": "Nonbinary",
+    "age": 56,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-015": {
+    "gender": "Man",
+    "age": 36,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-016": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-017": {
+    "gender": "Man",
+    "age": 50,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-018": {
+    "gender": "Nonbinary",
+    "age": 40,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-019": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-020": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-021": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-022": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-023": {
+    "gender": "Woman",
+    "age": 61,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-024": {
+    "gender": "Nonbinary",
+    "age": 21,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-025": {
+    "gender": "Man",
+    "age": 32,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-026": {
+    "gender": "Nonbinary",
+    "age": 61,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-027": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-028": {
+    "gender": "Nonbinary",
+    "age": 45,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-029": {
+    "gender": "Nonbinary",
+    "age": 24,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-030": {
+    "gender": "Woman",
+    "age": 61,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-031": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-032": {
+    "gender": "Nonbinary",
+    "age": 32,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-033": {
+    "gender": "Man",
+    "age": 67,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-034": {
+    "gender": "Nonbinary",
+    "age": 21,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-035": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-036": {
+    "gender": "Woman",
+    "age": 36,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-037": {
+    "gender": "Woman",
+    "age": 45,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-038": {
+    "gender": "Man",
+    "age": 36,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-039": {
+    "gender": "Nonbinary",
+    "age": 61,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-040": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-041": {
+    "gender": "Nonbinary",
+    "age": 45,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-042": {
+    "gender": "Woman",
+    "age": 36,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-043": {
+    "gender": "Woman",
+    "age": 50,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-044": {
+    "gender": "Man",
+    "age": 40,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-045": {
+    "gender": "Nonbinary",
+    "age": 45,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-046": {
+    "gender": "Woman",
+    "age": 32,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-047": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-048": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-049": {
+    "gender": "Man",
+    "age": 56,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-050": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-051": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-052": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-053": {
+    "gender": "Man",
+    "age": 23,
+    "weight_kg": 72,
+    "height_cm": 176,
+    "bmi": 23.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-054": {
+    "gender": "Man",
+    "age": 61,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-055": {
+    "gender": "Nonbinary",
+    "age": 24,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-056": {
+    "gender": "Nonbinary",
+    "age": 36,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-057": {
+    "gender": "Woman",
+    "age": 24,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-058": {
+    "gender": "Woman",
+    "age": 50,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-059": {
+    "gender": "Nonbinary",
+    "age": 50,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-edit-060": {
+    "gender": "Nonbinary",
+    "age": 61,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-001": {
+    "gender": "Woman",
+    "age": 24,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-002": {
+    "gender": "Man",
+    "age": 22,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-003": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-004": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-005": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-006": {
+    "gender": "Woman",
+    "age": 32,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-007": {
+    "gender": "Nonbinary",
+    "age": 24,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-008": {
+    "gender": "Nonbinary",
+    "age": 61,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-009": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-010": {
+    "gender": "Man",
+    "age": 40,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-011": {
+    "gender": "Woman",
+    "age": 67,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-012": {
+    "gender": "Woman",
+    "age": 61,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-013": {
+    "gender": "Nonbinary",
+    "age": 50,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-014": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-015": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-016": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-017": {
+    "gender": "Nonbinary",
+    "age": 36,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-018": {
+    "gender": "Nonbinary",
+    "age": 36,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-019": {
+    "gender": "Man",
+    "age": 61,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-020": {
+    "gender": "Woman",
+    "age": 61,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-021": {
+    "gender": "Nonbinary",
+    "age": 56,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-022": {
+    "gender": "Woman",
+    "age": 32,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-023": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-024": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-025": {
+    "gender": "Woman",
+    "age": 67,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-026": {
+    "gender": "Woman",
+    "age": 67,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-027": {
+    "gender": "Woman",
+    "age": 45,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-028": {
+    "gender": "Nonbinary",
+    "age": 61,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-029": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-030": {
+    "gender": "Woman",
+    "age": 61,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-031": {
+    "gender": "Woman",
+    "age": 45,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-032": {
+    "gender": "Nonbinary",
+    "age": 50,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-033": {
+    "gender": "Nonbinary",
+    "age": 32,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-034": {
+    "gender": "Nonbinary",
+    "age": 40,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-035": {
+    "gender": "Nonbinary",
+    "age": 22,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-036": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-037": {
+    "gender": "Man",
+    "age": 36,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-038": {
+    "gender": "Nonbinary",
+    "age": 22,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-039": {
+    "gender": "Man",
+    "age": 40,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-040": {
+    "gender": "Woman",
+    "age": 61,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-041": {
+    "gender": "Man",
+    "age": 32,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-042": {
+    "gender": "Man",
+    "age": 23,
+    "weight_kg": 72,
+    "height_cm": 176,
+    "bmi": 23.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-043": {
+    "gender": "Man",
+    "age": 22,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-044": {
+    "gender": "Woman",
+    "age": 67,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-045": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-046": {
+    "gender": "Woman",
+    "age": 28,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-047": {
+    "gender": "Man",
+    "age": 67,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-048": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-049": {
+    "gender": "Nonbinary",
+    "age": 32,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-meal-050": {
+    "gender": "Man",
+    "age": 36,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-001": {
+    "gender": "Nonbinary",
+    "age": 56,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-002": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-003": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-004": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-005": {
+    "gender": "Woman",
+    "age": 50,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-006": {
+    "gender": "Woman",
+    "age": 45,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-007": {
+    "gender": "Girl",
+    "age": 14,
+    "weight_kg": 54,
+    "height_cm": 162,
+    "bmi": 20.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age retained from v1 message. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-008": {
+    "gender": "Woman",
+    "age": 30,
+    "weight_kg": 72,
+    "height_cm": 165,
+    "bmi": 26.4,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-009": {
+    "gender": "Nonbinary",
+    "age": 36,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-010": {
+    "gender": "Man",
+    "age": 50,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-011": {
+    "gender": "Woman",
+    "age": 50,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-012": {
+    "gender": "Woman",
+    "age": 32,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-013": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-014": {
+    "gender": "Nonbinary",
+    "age": 40,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-015": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-016": {
+    "gender": "Man",
+    "age": 67,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-017": {
+    "gender": "Man",
+    "age": 50,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-018": {
+    "gender": "Nonbinary",
+    "age": 50,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-019": {
+    "gender": "Nonbinary",
+    "age": 40,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-020": {
+    "gender": "Nonbinary",
+    "age": 28,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-021": {
+    "gender": "Woman",
+    "age": 36,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-022": {
+    "gender": "Man",
+    "age": 67,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-023": {
+    "gender": "Nonbinary",
+    "age": 50,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-024": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-025": {
+    "gender": "Nonbinary",
+    "age": 40,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-026": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-027": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 61,
+    "height_cm": 170,
+    "bmi": 21.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-028": {
+    "gender": "Nonbinary",
+    "age": 28,
+    "weight_kg": 58,
+    "height_cm": 160,
+    "bmi": 22.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-029": {
+    "gender": "Nonbinary",
+    "age": 40,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-030": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-031": {
+    "gender": "Nonbinary",
+    "age": 22,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-032": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-033": {
+    "gender": "Nonbinary",
+    "age": 45,
+    "weight_kg": 68,
+    "height_cm": 178,
+    "bmi": 21.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-034": {
+    "gender": "Man",
+    "age": 61,
+    "weight_kg": 92,
+    "height_cm": 183,
+    "bmi": 27.5,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-035": {
+    "gender": "Woman",
+    "age": 61,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-036": {
+    "gender": "Man",
+    "age": 45,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-037": {
+    "gender": "Woman",
+    "age": 32,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-038": {
+    "gender": "Man",
+    "age": 61,
+    "weight_kg": 76,
+    "height_cm": 172,
+    "bmi": 25.7,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-039": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-040": {
+    "gender": "Nonbinary",
+    "age": 32,
+    "weight_kg": 48,
+    "height_cm": 155,
+    "bmi": 20,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-041": {
+    "gender": "Nonbinary",
+    "age": 28,
+    "weight_kg": 55,
+    "height_cm": 162,
+    "bmi": 21,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-042": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-043": {
+    "gender": "Woman",
+    "age": 36,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-044": {
+    "gender": "Man",
+    "age": 50,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-045": {
+    "gender": "Man",
+    "age": 24,
+    "weight_kg": 82,
+    "height_cm": 165,
+    "bmi": 30.1,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-046": {
+    "gender": "Nonbinary",
+    "age": 24,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-047": {
+    "gender": "Woman",
+    "age": 56,
+    "weight_kg": 88,
+    "height_cm": 188,
+    "bmi": 24.9,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-048": {
+    "gender": "Man",
+    "age": 28,
+    "weight_kg": 70,
+    "height_cm": 168,
+    "bmi": 24.8,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-049": {
+    "gender": "Man",
+    "age": 56,
+    "weight_kg": 63,
+    "height_cm": 158,
+    "bmi": 25.2,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  },
+  "en-support-050": {
+    "gender": "Nonbinary",
+    "age": 24,
+    "weight_kg": 101,
+    "height_cm": 176,
+    "bmi": 32.6,
+    "source": "Synthetic v2 fixture authored for evaluation; age newly specified. Gender is identity, not equation sex. BMI is same-snapshot arithmetic only, not a diagnosis, category, target or clearance.",
+    "source_location": "context.wellness_profile.considerations"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "identifier": "B10E0F11",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_compatibilityTimeRate": {
+      "3": 6
+    },
+    "_failTransactionsEnabled": false,
+    "_locale": "en_CA",
+    "_storefront": "CAN",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21600001",
+      "localizations": [],
+      "name": "Bloom Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "34.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6500000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Unlimited AI step suggestions, billed yearly",
+              "displayName": "Bloom Pro Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "ca.inf2573.bloom.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Bloom Pro Yearly",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6500000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Unlimited AI step suggestions, billed monthly",
+              "displayName": "Bloom Pro Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "ca.inf2573.bloom.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Bloom Pro Monthly",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

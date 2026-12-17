@@ -1,0 +1,153 @@
+{
+ "debrief": {
+  "D01": {
+   "promises": [
+    {
+     "has": "hiring manager",
+     "owner": "them"
+    },
+    {
+     "has": "case study",
+     "owner": "me"
+    }
+   ]
+  },
+  "D02": {
+   "promises": [
+    {
+     "has": "review my research plan",
+     "owner": "them"
+    },
+    {
+     "has": "diary studies",
+     "owner": "me"
+    }
+   ]
+  },
+  "D03": {
+   "promises": [
+    {
+     "has": "introduce me",
+     "owner": "them"
+    },
+    {
+     "has": "portfolio link",
+     "owner": "me"
+    }
+   ]
+  },
+  "D04": {
+   "promises": [
+    {
+     "has": "forward the posting",
+     "owner": "them"
+    },
+    {
+     "has": "findings presentation",
+     "owner": "me"
+    }
+   ]
+  },
+  "D05": {
+   "promises": [
+    {
+     "has": "thank you note",
+     "owner": "me"
+    }
+   ]
+  },
+  "D06": {
+   "promises": []
+  },
+  "D07": {
+   "promises": [
+    {
+     "has": "interview prep doc",
+     "owner": "them"
+    },
+    {
+     "has": "mock interviews",
+     "owner": "me"
+    }
+   ]
+  },
+  "D08": {
+   "promises": [
+    {
+     "has": "resume",
+     "owner": "me"
+    }
+   ]
+  },
+  "D09": {
+   "promises": [
+    {
+     "has": "thank-you",
+     "owner": "me"
+    }
+   ]
+  },
+  "D10": {
+   "promises": [
+    {
+     "has": "list of courses",
+     "owner": "them"
+    },
+    {
+     "has": "learning plan",
+     "owner": "me"
+    }
+   ]
+  }
+ },
+ "practice": {
+  "F02": "question|turn(ing)? it back|hand",
+  "F03": "seventy|shorter|two or three sentences|turn(ing)? it back",
+  "F04": "how or why|follow|ask about something",
+  "F05": "pause|say it again|one gentle question",
+  "F07": "why them|easy way to say no|homework"
+ },
+ "practice_label": {
+  "F02": "asking no questions",
+  "F03": "the monologue",
+  "F04": "one-word answers",
+  "F05": "the stumble",
+  "F07": "asking for a job straight away"
+ },
+ "home": {
+  "H01": {
+   "first": "add your first"
+  },
+  "H02": {
+   "first": "priya"
+  },
+  "H03": {
+   "include": [
+    "case study"
+   ]
+  },
+  "H04": {
+   "include": [
+    "priya",
+    "case study"
+   ]
+  },
+  "H05": {
+   "first": "daniel",
+   "first_not": "prep"
+  },
+  "H06": {
+   "exclude": [
+    "onboarding post"
+   ]
+  },
+  "H07": {
+   "exclude": [
+    "omar has gone quiet",
+    "since you talked with omar",
+    "omar.*drifting"
+   ]
+  },
+  "H08": {}
+ }
+}

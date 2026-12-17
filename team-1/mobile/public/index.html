@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Use your food before it goes bad." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="FridgePal" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // The browser can offer installing before the app has loaded, so keep the offer for later.
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        window.__fridgepalInstall = event;
+        window.dispatchEvent(new Event('fridgepal-install-ready'));
+      });
+    </script>
+    <title>%WEB_TITLE%</title>
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; height: 100dvh; flex: 1; }
+      /* Popups open outside the app's column, so keep them the same width. */
+      [aria-modal="true"] { max-width: 430px; margin-left: auto; margin-right: auto; }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to turn on JavaScript to use FridgePal.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

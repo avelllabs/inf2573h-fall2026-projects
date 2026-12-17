@@ -1,0 +1,7 @@
+# Complement the instances snapshot. Together the two sets implement the union
+# of P31/P279* and P279+ without an expensive multiplicative metadata join.
+SELECT DISTINCT ?dish ?dishLabel ?dishDescription ?labelZh WHERE {
+  ?dish wdt:P279+ wd:Q746549 .
+  OPTIONAL { ?dish rdfs:label ?labelZh . FILTER(LANG(?labelZh) = "zh") }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,zh". }
+}

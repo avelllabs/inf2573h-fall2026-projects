@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+const source=readFileSync(new URL('../src/lib/locale.ts',import.meta.url),'utf8');
+const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
+const {resolveLanguage}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+test('every device language renders English copy and dates',()=>{for(const locale of ['zh-CN','zh-Hans-CN','zh-TW','fr-CA','en-CA'])assert.deepEqual(resolveLanguage([locale]),{language:'en',locale:'en-CA'});});
+test('absent device languages use the same English locale',()=>{assert.deepEqual(resolveLanguage([]),{language:'en',locale:'en-CA'});});
+test('legacy Chinese and system preferences cannot reactivate a removed UI language',()=>{for(const preference of ['en','zh','system'])assert.deepEqual(resolveLanguage(['zh-CN'],preference),{language:'en',locale:'en-CA'});});

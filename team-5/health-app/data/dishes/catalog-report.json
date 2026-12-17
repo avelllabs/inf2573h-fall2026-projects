@@ -1,0 +1,61 @@
+{
+  "acceptedSourceRecords": 16305,
+  "candidateEntries": 16017,
+  "distinctNamedEntries": 16036,
+  "editorialReviewedBaseIdentities": 19,
+  "editorialVariants": 19,
+  "excludedSourceRecords": 4648,
+  "exclusionReasons": {
+    "generic_category_or_ingredient": 28,
+    "ingredient_or_flavor_variant": 161,
+    "missing_human_readable_label": 3426,
+    "non_dish_or_fictional_or_brand": 1032,
+    "title_too_long_for_dish_identity": 1
+  },
+  "mergedSourceRecords": 269,
+  "qualityStatus": "Bulk entries are source-derived candidates, not 10,000 individually verified dishes. Editorial review covers identity and illustration concepts only, never diet/allergy safety.",
+  "recipeBookmarks": 1038,
+  "retrievedOn": "2026-10-09",
+  "schemaVersion": 1,
+  "sourceRecordsBeforeDedupe": 21947,
+  "sourceSnapshots": [
+    {
+      "file": "wikidata-dishes.json",
+      "source": "wikidata",
+      "sha256": "40ae27dcaf043fe46ae96d3f161916dffd4c0fe52d27628316d2acca7e1affac",
+      "rawRows": 9960,
+      "bytes": 5233216,
+      "retrievedAt": "2026-10-09T20:04:07.460191+00:00"
+    },
+    {
+      "file": "wikidata-classes.json",
+      "source": "wikidata",
+      "sha256": "847af46052749a8cf7597a55dfb754e68b55c37c6651132ccc1b4d6330c1395e",
+      "rawRows": 13246,
+      "bytes": 4802292,
+      "retrievedAt": "2026-10-09T20:09:18.855362+00:00"
+    },
+    {
+      "file": "wikidata-curated.json",
+      "source": "wikidata",
+      "sha256": "aacab52b319d87caa070738f2d66b38638027f51d24544fc9d9a450cb607edc6",
+      "rawRows": 130,
+      "bytes": 156014,
+      "retrievedAt": "2026-10-09T20:10:40.826342+00:00"
+    },
+    {
+      "file": "openrecipes-example.json",
+      "source": "openrecipes",
+      "sha256": "b264bff5898dde0985e1e5a90a15aaf81e9a66bf15f51ef5de2c9684fcfc24b9",
+      "rawRows": 1042,
+      "bytes": 898016,
+      "retrievedAt": "2026-10-09T20:06:19.208594+00:00"
+    }
+  ],
+  "unmatchedRecipeBookmarksNotCountedAsDishes": 994,
+  "unusedDownloads": [
+    "openrecipes.json.gz: official latest endpoint returned an empty 20-byte gzip archive",
+    "wikidata-dishes-expanded.json: combined metadata query timed out mid-stream; invalid JSON, never ingested"
+  ],
+  "wikidataSourceIdentities": 20905
+}

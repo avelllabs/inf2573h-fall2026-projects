@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Grid, said and kept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#0b1526; --muted:#5b6577; --line:#e4e7ee; --bg:#f4f5f8; --surface:#fff; --blue:#1552d0; --sky:#7fb0ff; --red:#ff4d6d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Figtree,system-ui,sans-serif; }
+  .page { max-width:1320px; margin:0 auto; padding:48px 40px 80px; }
+  h1 { font-size:42px; letter-spacing:-.035em; margin:0; }
+  h2 { font-size:24px; letter-spacing:-.025em; margin:0; }
+  .lede { color:var(--muted); font-size:16px; line-height:1.6; max-width:80ch; margin:12px 0 0; }
+  .lede b { color:var(--ink); }
+  .hero { margin-top:24px; border-radius:28px; min-height:440px; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border:1px solid var(--line); }
+  .hero > div { display:grid; place-items:center; position:relative; }
+  .hero .cap { position:absolute; left:24px; top:20px; font-size:12px; color:rgba(255,255,255,.8); }
+  .sec { margin-top:44px; }
+  .sec > p { color:var(--muted); font-size:15px; line-height:1.6; max-width:80ch; margin:8px 0 0; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:24px; overflow:hidden; margin-top:16px; }
+  .row { display:grid; gap:1px; background:var(--line); }
+  .c2 { grid-template-columns:1fr 1fr; } .c3 { grid-template-columns:repeat(3,1fr); } .c4 { grid-template-columns:repeat(4,1fr); }
+  .cell { background:var(--surface); padding:24px; min-height:230px; display:flex; flex-direction:column; gap:12px; }
+  .cell .label { font-size:12px; color:var(--muted); display:flex; justify-content:space-between; gap:10px; }
+  .cell .label b { color:var(--ink); font-weight:600; }
+  .center { flex:1; display:grid; place-items:center; }
+  .note { font-size:13.5px; color:var(--muted); line-height:1.55; margin:0; }
+  .note b { color:var(--ink); }
+  .ink { background:var(--ink) !important; } .ink .label, .ink .label b { color:rgba(255,255,255,.7); }
+  .blue { background:var(--blue) !important; } .blue .label, .blue .label b { color:rgba(255,255,255,.8); }
+  .wall { background: radial-gradient(60% 70% at 15% 10%, #9cc2ff 0%, transparent 60%), radial-gradient(70% 60% at 95% 95%, #0a2c7c 0%, transparent 60%), linear-gradient(160deg,#3a6fe0,#123f9e) !important; }
+  .wall .label, .wall .label b { color:rgba(255,255,255,.85); }
+  .px { image-rendering: pixelated; display:block; border-radius:6px; }
+  .glassnav { width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:9px 10px 9px 12px; border-radius:999px; background:rgba(255,255,255,.58); backdrop-filter:blur(18px) saturate(1.8); -webkit-backdrop-filter:blur(18px) saturate(1.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.45), 0 16px 40px -18px rgba(11,21,38,.45); font-size:13px; white-space:nowrap; color:#0b1526; }
+  .glassnav .cta { background:var(--blue); color:#fff; padding:7px 14px; border-radius:999px; font-weight:600; }
+  .ui { display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px 5px 8px; border-radius:999px; font-size:13px; font-weight:600; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-size:14px; font-weight:600; border:1px solid #b4bdcc; background:#fff; }
+  .toolbar { display:flex; gap:4px; padding:4px; border-radius:12px; background:#f1f3f7; }
+  .toolbar span { width:36px; height:36px; display:grid; place-items:center; border-radius:9px; color:#475467; }
+  .toolbar span.on { background:#fff; color:#0b1526; box-shadow:0 1px 2px rgba(11,21,38,.12); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 14px; border-top:1px solid var(--line); }
+  th { font-size:12px; color:var(--muted); font-weight:600; border-top:0; }
+  .ok { color:#11704a; font-weight:700; } .no { color:#b42318; font-weight:700; }
+  .verdict { margin-top:44px; padding:26px 30px; border-radius:20px; background:var(--ink); color:#f5f7fb; font-size:16px; line-height:1.6; }
+  .verdict b { color:#fff; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Said and kept</h1>
+  <p class="lede">The quote now lives inside a message. The bubble is the conversation, the quote is what you keep from it. The key detail: <b>the bubble’s tail is cut from the same compass arcs as the quote’s tails</b>, so three tails rhyme and the two shapes read as one mark, not an icon with a symbol pasted in. Below: the mark, the system around it, and every pixel at 16 px.</p>
+
+  <div class="hero">
+    <div class="wall"><span class="cap">App icon</span><div id="hero-icon"></div></div>
+    <div style="background:#fff"><span class="cap" style="color:var(--muted)">Lockup</span><div id="hero-lock"></div></div>
+  </div>
+
+  <div class="sec"><h2>Construction</h2>
+    <p>Every curve comes from one rule: a circle of radius r and arcs of 2r. The bubble’s tail uses the quote’s tail construction at 1.5× scale, pointing the same way.</p>
+    <div class="card"><div class="row c3">
+      <div class="cell"><span class="label"><b>Three tails, one curve</b><span>quote r 10.2 · bubble tail r 14</span></span><div class="center" id="build"></div></div>
+      <div class="cell"><span class="label"><b>Keylines</b><span>App icon grid</span></span><div class="center" id="keylines"></div><p class="note"><b>Content sits inside the 84% circle.</b> The bubble body spans 67% of the tile, the same visual weight as system icons.</p></div>
+      <div class="cell"><span class="label"><b>Optical centring</b></span><div class="center" id="optical"></div><p class="note"><b>Moved down 3 and right 1.</b> The tail pulls the eye down-left and the heads carry the quote’s weight, so true centre looks high. Red is the geometric centre; blue is where it sits.</p></div>
+    </div></div>
+  </div>
+
+  <div class="sec"><h2>Icon family</h2>
+    <div class="card"><div class="row c4">
+      <div class="cell blue"><span class="label"><b>Primary</b><span>White bubble, blue quote</span></span><div class="center" id="i-primary"></div></div>
+      <div class="cell"><span class="label"><b>Reversed</b><span>For light surfaces</span></span><div class="center" id="i-reversed"></div></div>
+      <div class="cell ink"><span class="label"><b>Ink</b><span>Dark mode</span></span><div class="center" id="i-ink"></div></div>
+      <div class="cell wall"><span class="label"><b>Glass</b><span>Frosted bubble, solid quote</span></span><div class="center" id="i-glass"></div></div>
+    </div><div class="row c2">
+      <div class="cell"><span class="label"><b>Platform masks</b><span>iOS squircle · Android adaptive · round</span></span><div class="center"><div id="masks" style="display:flex;gap:26px;align-items:center"></div></div><p class="note"><b>Android crops adaptive icons to a 66% safe zone.</b> The foreground is scaled to 82% there so the tail tip never gets clipped (dashed circle).</p></div>
+      <div class="cell"><span class="label"><b>Sizes</b><span>Actual pixels</span></span><div class="center"><div id="sizes" style="display:flex;gap:18px;align-items:end"></div></div></div>
+    </div></div>
+  </div>
+
+  <div class="sec"><h2>Pixels at 16</h2>
+    <p>Scaled down automatically, the mark turns to mush at favicon size: soft edges, a quote that blurs into the bubble. So the 16 px version is placed by hand, pixel by pixel: whole-pixel edges, 2×2 quote heads with 1-pixel tails, a 1-pixel gap between them, and one half-tone pixel on each corner to round the bubble.</p>
+    <div class="card"><div class="row c3">
+      <div class="cell"><span class="label"><b>Auto-scaled vector</b><span>16 × 16, magnified 12×</span></span><div class="center" id="px-auto"></div></div>
+      <div class="cell"><span class="label"><b>Hand-placed</b><span>16 × 16, magnified 12×</span></span><div class="center" id="px-hand"></div></div>
+      <div class="cell"><span class="label"><b>At real size</b><span>1× and 2× (retina)</span></span><div class="center" id="px-real"></div><p class="note"><b>Look at the browser tab.</b> The hand-placed version keeps a readable quote; the auto one is a blue smudge.</p></div>
+    </div></div>
+  </div>
+
+  <div class="sec"><h2>In the product</h2>
+    <p>A line version for the interface, drawn on a 24 px grid with a 1.75 stroke to sit beside the app’s other icons. It marks anything that came from your own words.</p>
+    <div class="card"><div class="row c3">
+      <div class="cell"><span class="label"><b>Line icon</b><span>24 grid · stroke 1.75</span></span><div class="center" id="line-build"></div></div>
+      <div class="cell"><span class="label"><b>In use</b></span><div class="center"><div class="ui" id="ui"></div></div></div>
+      <div class="cell wall"><span class="label"><b>Website nav</b></span><div class="center" style="width:100%"><div class="glassnav"><span id="nav"></span><span>How it works&nbsp;&nbsp; Your people</span><span class="cta">Start free</span></div></div></div>
+    </div></div>
+  </div>
+
+  <div class="sec"><h2>Accessibility</h2>
+    <p>Calculated live. Marks need 3:1 against what touches them (WCAG 1.4.11), letters 4.5:1. In this mark the quote touches the bubble, and the bubble touches the tile, so both edges are checked.</p>
+    <div class="card" style="padding:6px 10px 10px"><table id="a11y"><thead><tr><th>Edge</th><th>Ratio</th><th>Needs</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="verdict"><b>Why this works:</b> a bare quote says “something was said”; the bubble says where: in a conversation. Because the bubble’s tail is built from the quote’s own geometry, it reads as one designed object, and it scales from an app icon to a 24 px interface icon to 256 hand-placed pixels without losing the idea.</div>
+</div>
+<script>
+const INK = '#0b1526', BLUE = '#1552d0', SKY = '#7fb0ff', RED = '#ff4d6d';
+/* ---------- Wordmark (from the identity) ---------- */
+const S = 17, XH = 62, BASE = 88, TOP = BASE - XH, ASC = -2, DESC = 120;
+const RC = XH / 2 - S / 2, OV = 0.9, CY = BASE - XH / 2, H = S / 2;
+const GX = 31, SG = GX + RC, SR = SG + S + 13, RA = 13, ARM = SR + RA + 11, SI = ARM + 10 + H, DX = SI + H + 11 + XH / 2, SD = DX + RC, W = SD + H;
+const ring = (cx) => `<circle cx="${cx}" cy="${CY}" r="${RC + OV / 2}"/>`;
+function letters(ink) {
+  return `<g fill="none" stroke="${ink}" stroke-width="${S}" stroke-linecap="butt" stroke-linejoin="round">${ring(GX)}<path d="M${SG} ${TOP} V${BASE + 3} A20 20 0 0 1 ${SG - 20} ${BASE + 23} H${GX - 6}"/><path d="M${SR} ${BASE} V${TOP}"/><path d="M${SR} ${TOP + H + RA} A${RA} ${RA} 0 0 1 ${SR + RA} ${TOP + H} H${ARM}"/><path d="M${SI} ${BASE} V${TOP}"/>${ring(DX)}<path d="M${SD} ${BASE} V${ASC}"/></g>`;
+}
+/* ---------- The compass quote ---------- */
+const tail = (cx, cy, r) => `M${cx + r} ${cy} A${2 * r} ${2 * r} 0 0 1 ${cx - r * 0.95} ${cy + r * 2.05} A${2.3 * r} ${2.3 * r} 0 0 0 ${cx - r * 0.05} ${cy + r * 0.99} Z`;
+const half = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}"/><path d="${tail(cx, cy, r)}"/>`;
+function quote(color, cx, top, r, gap = r * 0.55) {
+  const cy = top + r;
+  return `<g fill="${color}">${half(cx - r - gap / 2, cy, r)}${half(cx + r + gap / 2, cy, r)}</g>`;
+}
+function word(h, ink = INK, accent = BLUE) {
+  const vbW = W + 8;
+  return `<svg role="img" aria-label="Grid" width="${(h * vbW) / 128}" height="${h}" viewBox="-4 -4 ${vbW} 128" style="display:block;overflow:visible">${letters(ink)}<g aria-hidden="true">${quote(accent, SI, -4, 7.2)}</g></svg>`;
+}
+/* ---------- The bubble: body + a tail built like the quote's, at 1.5× ---------- */
+const OFF = { x: 1, y: 3 };                       // optical correction
+const BODY = { x: 20, y: 22, w: 80, h: 62, r: 24 };
+const TAIL = { cx: 37, cy: 70, r: 14 };          // virtual head the tail grows from
+const QR = 10.2;
+function bubbleShapes(dx = OFF.x, dy = OFF.y) {
+  const b = BODY;
+  return { body: `<rect x="${b.x + dx}" y="${b.y + dy}" width="${b.w}" height="${b.h}" rx="${b.r}"/>`, tail: `<path d="${tail(TAIL.cx + dx, TAIL.cy + dy, TAIL.r)}"/>` };
+}
+function markQuote(color, dx = OFF.x, dy = OFF.y) {
+  const cx = BODY.x + BODY.w / 2 + dx, cy = BODY.y + BODY.h / 2 + dy;
+  return quote(color, cx + 0.5, cy - 1.5 * QR + 1.5, QR);
+}
+function icon(size, o = {}) {
+  const tile = o.tile ?? BLUE, bub = o.bubble ?? '#fff', q = o.quote ?? BLUE, rx = o.rx ?? 27;
+  const { body, tail } = bubbleShapes();
+  const clip = o.round ? `<clipPath id="c${size}${tile.slice(1)}"><circle cx="60" cy="60" r="60"/></clipPath>` : '';
+  const scale = o.scale ?? 1;
+  const tf = scale !== 1 ? `transform="translate(${60 - 60 * scale} ${60 - 60 * scale}) scale(${scale})"` : '';
+  return `<svg role="img" aria-label="Grid" width="${size}" height="${size}" viewBox="0 0 120 120" style="display:block"><defs>${clip}</defs>
+    <g ${o.round ? `clip-path="url(#c${size}${tile.slice(1)})"` : ''}>${o.round ? `<rect width="120" height="120" fill="${tile}"/>` : `<rect width="120" height="120" rx="${rx}" fill="${tile}"/>`}
+    <g ${tf}><g fill="${bub}">${body}${tail}</g><g aria-hidden="true">${markQuote(q)}</g></g></g>${o.safe ? `<circle cx="60" cy="60" r="36.7" fill="none" stroke="${RED}" stroke-width="1" stroke-dasharray="3 3"/>` : ''}</svg>`;
+}
+let gid = 0;
+function glassIcon(size) {
+  const id = 'g' + gid++;
+  const { body, tail } = bubbleShapes();
+  return `<svg role="img" aria-label="Grid" width="${size}" height="${size}" viewBox="0 0 120 120" style="display:block"><defs>
+    <clipPath id="${id}t"><rect width="120" height="120" rx="27"/></clipPath><mask id="${id}m"><g fill="#fff">${body}${tail}</g></mask>
+    <linearGradient id="${id}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a64dc"/><stop offset="1" stop-color="#0f45b8"/></linearGradient>
+    <radialGradient id="${id}a"><stop offset="0" stop-color="#9cc2ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc2ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}b"><stop offset="0" stop-color="#0a2c7c" stop-opacity=".9"/><stop offset="1" stop-color="#0a2c7c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}f" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+    <filter id="${id}bl"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="${id}sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <g clip-path="url(#${id}t)"><rect width="120" height="120" fill="url(#${id}bg)"/><circle cx="18" cy="14" r="48" fill="url(#${id}a)"/><circle cx="108" cy="112" r="52" fill="url(#${id}b)"/>
+      <g transform="translate(0 6)" opacity=".35" filter="url(#${id}sh)"><g fill="#020617">${body}${tail}</g></g>
+      <g mask="url(#${id}m)"><g filter="url(#${id}bl)"><rect width="120" height="120" fill="url(#${id}bg)"/><circle cx="18" cy="14" r="48" fill="url(#${id}a)"/><circle cx="108" cy="112" r="52" fill="url(#${id}b)"/></g><rect width="120" height="120" fill="url(#${id}f)"/><rect width="120" height="48" fill="#fff" opacity=".22"/></g>
+      <g fill="none" stroke="url(#${id}e)" stroke-width="1.2">${body}</g>
+      <g aria-hidden="true">${markQuote(BLUE)}</g>
+      <rect x=".6" y=".6" width="118.8" height="118.8" rx="26.4" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/></g></svg>`;
+}
+/* ---------- Construction views ---------- */
+function buildView(size) {
+  const { body, tail } = bubbleShapes();
+  const cx = BODY.x + BODY.w / 2 + OFF.x + 0.5, top = BODY.y + BODY.h / 2 + OFF.y - 1.5 * QR + 1.5, gap = QR * 0.55;
+  const lx = cx - QR - gap / 2, rx = cx + QR + gap / 2, qcy = top + QR;
+  const arc = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width=".4"/><circle cx="${x - r}" cy="${y}" r="${2 * r}" fill="none" stroke="${RED}" stroke-width=".4" stroke-dasharray="1.5 1.5"/>`;
+  const grid = Array.from({ length: 13 }, (_, i) => `<line x1="${i * 10}" x2="${i * 10}" y1="0" y2="120" stroke="${BLUE}" stroke-opacity=".1" stroke-width=".3"/><line y1="${i * 10}" y2="${i * 10}" x1="0" x2="120" stroke="${BLUE}" stroke-opacity=".1" stroke-width=".3"/>`).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#f4f5f8"/>${grid}<g fill="#dfe6f3">${body}${tail}</g>${markQuote('#9fb7ea')}${arc(lx, qcy, QR)}${arc(rx, qcy, QR)}${arc(TAIL.cx + OFF.x, TAIL.cy + OFF.y, TAIL.r)}</svg>`;
+}
+function keylineView(size) {
+  const k = `<g fill="none" stroke="${RED}" stroke-width=".45"><circle cx="60" cy="60" r="50.4"/><circle cx="60" cy="60" r="36"/><rect x="16" y="16" width="88" height="88" rx="4"/><rect x="24" y="12" width="72" height="96"/><rect x="12" y="24" width="96" height="72"/><line x1="0" y1="0" x2="120" y2="120"/><line x1="120" y1="0" x2="0" y2="120"/><line x1="60" y1="0" x2="60" y2="120"/><line x1="0" y1="60" x2="120" y2="60"/></g>`;
+  return `<div style="position:relative;width:${size}px;height:${size}px">${icon(size)}<svg width="${size}" height="${size}" viewBox="0 0 120 120" style="position:absolute;inset:0">${k}</svg></div>`;
+}
+function opticalView(size) {
+  // Geometric centre of the whole glyph (bubble + tail) vs where it sits after the correction.
+  const gx = (20 + 100) / 2, gy = (22 + 99.7) / 2;
+  return `<div style="position:relative;width:${size}px;height:${size}px">${icon(size)}<svg width="${size}" height="${size}" viewBox="0 0 120 120" style="position:absolute;inset:0">
+    <line x1="60" x2="60" y1="0" y2="120" stroke="#fff" stroke-opacity=".35" stroke-width=".4"/><line y1="60" y2="60" x1="0" x2="120" stroke="#fff" stroke-opacity=".35" stroke-width=".4"/>
+    <circle cx="${gx}" cy="${gy}" r="2.2" fill="${RED}"/><circle cx="${gx + OFF.x}" cy="${gy + OFF.y}" r="2.2" fill="#7fb0ff" stroke="#fff" stroke-width=".6"/></svg></div>`;
+}
+/* ---------- 16 px: hand-placed ---------- */
+// B tile, W bubble, Q quote, b tile corner (half), w bubble corner half-tone, . transparent
+const HAND = [
+  '.bBBBBBBBBBBBBb.',
+  'bBBBBBBBBBBBBBBb',
+  'BBBwWWWWWWWWwBBB',
+  'BBwWWWWWWWWWWwBB',
+  'BBWWWQQWWQQWWWBB',
+  'BBWWWQQWWQQWWWBB',
+  'BBWWWWQWWWQWWWBB',
+  'BBWWWQWWWQWWWWBB',
+  'BBWWWWWWWWWWWWBB',
+  'BBwWWWWWWWWWWwBB',
+  'BBBWWWWWWWWWwBBB',
+  'BBBWWwBBBBBBBBBB',
+  'BBBWwBBBBBBBBBBB',
+  'BBBwBBBBBBBBBBBB',
+  'bBBBBBBBBBBBBBBb',
+  '.bBBBBBBBBBBBBb.',
+];
+const COL = { B: BLUE, Q: BLUE, W: '#ffffff', w: '#b9cdf2', b: 'rgba(21,82,208,.55)', '.': 'rgba(0,0,0,0)' };
+function handCanvas() {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+  const x = c.getContext('2d');
+  HAND.forEach((row, y) => [...row].forEach((ch, i) => { x.fillStyle = COL[ch]; x.fillRect(i, y, 1, 1); }));
+  return c;
+}
+async function autoCanvas() {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(icon(120).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+  await img.decode();
+  c.getContext('2d').drawImage(img, 0, 0, 16, 16);
+  return c;
+}
+function magnify(src, scale = 12) {
+  const c = document.createElement('canvas'); c.width = 16 * scale; c.height = 16 * scale;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  x.fillStyle = '#f4f5f8'; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(src, 0, 0, c.width, c.height);
+  x.strokeStyle = 'rgba(11,21,38,.14)'; x.lineWidth = 1;
+  for (let i = 0; i <= 16; i++) { x.beginPath(); x.moveTo(i * scale + .5, 0); x.lineTo(i * scale + .5, c.height); x.stroke(); x.beginPath(); x.moveTo(0, i * scale + .5); x.lineTo(c.width, i * scale + .5); x.stroke(); }
+  c.className = 'px'; return c;
+}
+/* ---------- Line icon on a 24 grid ---------- */
+function lineIcon(size, color = 'currentColor', sw = 1.75) {
+  // Bubble outline with the same tail logic, and a small filled quote inside.
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M7.2 4.5h9.6a4.2 4.2 0 0 1 4.2 4.2v4.6a4.2 4.2 0 0 1-4.2 4.2H9.4c-.9 1.5-2.4 2.6-4.3 3 .6-.9.9-1.9.9-3.1A4.2 4.2 0 0 1 3 13.3V8.7a4.2 4.2 0 0 1 4.2-4.2Z" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linejoin="round"/>
+    <g fill="${color}">${half(9.6, 9.6, 1.55)}${half(14, 9.6, 1.55)}</g></svg>`;
+}
+function lineBuild(size) {
+  const g = Array.from({ length: 25 }, (_, i) => `<line x1="${i}" x2="${i}" y1="0" y2="24" stroke="${BLUE}" stroke-opacity="${i % 4 ? .07 : .18}" stroke-width=".05"/><line y1="${i}" y2="${i}" x1="0" x2="24" stroke="${BLUE}" stroke-opacity="${i % 4 ? .07 : .18}" stroke-width=".05"/>`).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><rect width="24" height="24" fill="#fbfbfc"/>${g}<rect x="2" y="2" width="20" height="20" fill="none" stroke="${RED}" stroke-width=".06" stroke-dasharray=".3 .3"/>${lineIcon(24, INK).replace(/<svg[^>]*>|<\/svg>/g, '')}</svg>`;
+}
+/* ---------- Render ---------- */
+const $ = (id) => document.getElementById(id);
+$('hero-icon').innerHTML = `<div style="border-radius:44px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 30px 60px -24px rgba(4,8,26,.7)">${icon(200, { rx: 27 })}</div>`;
+$('hero-lock').innerHTML = `<div style="display:flex;align-items:center;gap:22px">${icon(96)}${word(104)}</div>`;
+$('build').innerHTML = buildView(240);
+$('keylines').innerHTML = keylineView(200);
+$('optical').innerHTML = opticalView(200);
+$('i-primary').innerHTML = `<div style="border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 20px 40px -20px rgba(4,8,26,.6)">${icon(120)}</div>`;
+$('i-reversed').innerHTML = icon(120, { tile: '#ffffff', bubble: BLUE, quote: '#ffffff' }).replace('<svg ', '<svg style="display:block;border-radius:27px;box-shadow:0 0 0 1px #e4e7ee,0 18px 36px -20px rgba(11,21,38,.4)" ');
+$('i-ink').innerHTML = icon(120, { tile: INK, bubble: SKY, quote: INK });
+$('i-glass').innerHTML = `<div style="border-radius:28px;box-shadow:0 24px 50px -20px rgba(4,8,26,.65)">${glassIcon(120)}</div>`;
+$('masks').innerHTML = [icon(110, { rx: 27 }), icon(110, { rx: 55, scale: 0.82, safe: true }), icon(110, { round: true, scale: 0.86 })].map((s, i) => `<span style="display:grid;justify-items:center;gap:8px;font-size:11px;color:#5b6577">${s}${['iOS', 'Android adaptive', 'Round'][i]}</span>`).join('');
+$('sizes').innerHTML = [20, 29, 40, 60, 80].map((s) => `<span style="display:grid;justify-items:center;gap:6px;font-size:11px;color:#5b6577">${icon(s)}${s}</span>`).join('');
+$('line-build').innerHTML = lineBuild(220);
+$('ui').innerHTML = `
+  <span class="chip" style="background:rgb(124 92 255/.12);color:#5a3fc0">${lineIcon(15, '#5a3fc0', 2)}From your notes</span>
+  <span class="btn">${lineIcon(18, INK)}Quote this in your follow-up</span>
+  <div class="toolbar"><span>${lineIcon(20)}</span><span class="on">${lineIcon(20)}</span><span style="color:#1552d0">${lineIcon(20, '#1552d0')}</span></div>
+  <span style="font-size:12px;color:#5b6577">Default · selected · active</span>`;
+$('nav').innerHTML = `<span style="display:flex;align-items:center;gap:9px">${icon(28)}${word(26)}</span>`;
+(async () => {
+  const hand = handCanvas(), auto = await autoCanvas();
+  $('px-auto').appendChild(magnify(auto));
+  $('px-hand').appendChild(magnify(hand));
+  const real = (src, s) => { const c = document.createElement('canvas'); c.width = 16 * s; c.height = 16 * s; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(src, 0, 0, c.width, c.height); c.style.width = `${16 * s}px`; c.style.height = `${16 * s}px`; c.style.imageRendering = 'pixelated'; return c; };
+  const wrap = document.createElement('div'); wrap.style.cssText = 'display:grid;grid-template-columns:auto auto auto;gap:14px 22px;align-items:center;font-size:12px;color:#5b6577';
+  wrap.append('Auto', real(auto, 1), real(auto, 2), 'Hand', real(hand, 1), real(hand, 2));
+  $('px-real').appendChild(wrap);
+  const fav = document.createElement('link'); fav.rel = 'icon'; fav.href = hand.toDataURL(); document.head.appendChild(fav);
+  document.body.dataset.ready = '1';
+})();
+/* ---------- Accessibility ---------- */
+function lum(hex) { const n = hex.replace('#', ''); return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255).map((v) => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); }
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const mix = (t, a, u) => '#' + [0, 2, 4].map((i) => Math.round(parseInt(t.slice(1 + i, 3 + i), 16) * a + parseInt(u.slice(1 + i, 3 + i), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
+const glassBubble = mix('#ffffff', .72, '#2a64dc');
+const rows = [
+  ['Primary: bubble against tile', '#ffffff', BLUE, 3], ['Primary: quote against bubble', BLUE, '#ffffff', 3],
+  ['Reversed: bubble against tile', BLUE, '#ffffff', 3], ['Reversed: quote against bubble', '#ffffff', BLUE, 3],
+  ['Ink: bubble against tile', SKY, INK, 3], ['Ink: quote against bubble', INK, SKY, 3],
+  ['Glass: bubble against tile (lightest)', glassBubble, '#2a64dc', 3], ['Glass: quote against frosted bubble', BLUE, glassBubble, 3],
+  ['Line icon on white', INK, '#ffffff', 3], ['Wordmark letters', INK, '#ffffff', 4.5],
+];
+document.querySelector('#a11y tbody').innerHTML = rows.map(([w, f, b, n]) => { const r = ratio(f, b); return `<tr><td>${w}</td><td><b>${r.toFixed(2)}:1</b></td><td>${n}:1</td><td class="${r >= n ? 'ok' : 'no'}">${r >= n ? 'Pass' : 'Fail'}</td></tr>`; }).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "cnfFoods": 5993,
+  "cnfNutrientDefinitionsRetainedInSQLite": 173,
+  "cnfNutrientObservationsRetainedInSQLite": 565409,
+  "canadianMenuItems": 876,
+  "menuItemsWithKnownMetricServing": 528,
+  "coreNutrientsPerFood": 13,
+  "verifiedEdibleMeasures": 21206,
+  "cnfMissingCoreValues": {
+    "kcal": 0,
+    "fatG": 0,
+    "saturatedFatG": 226,
+    "transFatG": 925,
+    "carbsG": 0,
+    "fibreG": 219,
+    "sugarsG": 964,
+    "proteinG": 0,
+    "cholesterolMg": 249,
+    "sodiumMg": 43,
+    "potassiumMg": 158,
+    "calciumMg": 39,
+    "ironMg": 39
+  },
+  "menuMissingCoreValues": {
+    "kcal": 0,
+    "fatG": 0,
+    "saturatedFatG": 0,
+    "transFatG": 0,
+    "carbsG": 0,
+    "fibreG": 0,
+    "sugarsG": 0,
+    "proteinG": 0,
+    "cholesterolMg": 0,
+    "sodiumMg": 0,
+    "potassiumMg": 503,
+    "calciumMg": 503,
+    "ironMg": 503
+  },
+  "bytes": 1966910,
+  "sha256": "88960aac8f2fe3f691d6f52c6018cc39b194f54394b8a4bfc4d748f1b745b5df",
+  "cnfArchiveSha256": "f5faad8977ee6bbdd9d69c8649077cacd87d8658ad200509a4047db1e29edcdd",
+  "output": "catalog.generated.json"
+}

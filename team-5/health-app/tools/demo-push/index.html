@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Forme · A little encouragement</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><span class="wordmark">Forme</span><span class="local">Demo control</span></header>
+    <h1>A little encouragement.</h1>
+    <p class="intro">A gentle invitation, sent to your demo phone.</p>
+    <section class="notification" aria-label="Notification preview">
+      <div class="notification-source"><span class="mark" aria-hidden="true">f</span><span>FORME</span><span>now</span></div>
+      <h2>Ready when you are</h2>
+      <p>Rest is part of progress. Feel up to five minutes of gentle movement today? Let's take it one small step at a time.</p>
+    </section>
+    <button id="send" class="primary" type="button" disabled>
+      <span id="send-label">Connecting…</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </button>
+    <section class="delivery" aria-label="Delivery status">
+      <div class="status-line"><span id="status-dot" class="status-dot" aria-hidden="true"></span><h2 id="status-title">Opening your control</h2></div>
+      <p id="status-copy" role="status" aria-live="polite">Checking the local connection.</p>
+      <button id="check" class="secondary" type="button" disabled>Check delivery status</button>
+      <p id="feedback" class="feedback" role="alert" hidden></p>
+    </section>
+    <footer><span id="count">No requests yet</span><span id="expiry">Checking availability…</span></footer>
+    <p class="footnote">Send once, then check your phone. Provider delivery does not confirm that a notification appeared on screen.</p>
+  </main>
+</body>
+</html>

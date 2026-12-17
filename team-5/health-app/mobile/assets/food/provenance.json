@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-10-11",
+  "generator": "OpenAI built-in ImageGen",
+  "rightsSource": "https://openai.com/policies/terms-of-use/",
+  "rightsNote": "Generated original food imagery intended for commercial use under applicable OpenAI terms; no third-party reference images or marks supplied. Not a guarantee of exclusivity or copyright protection.",
+  "sourceReferences": "No third-party reference images or trademarks were supplied. Dish names are the separate reviewed Form inspiration catalogue.",
+  "originalBytesPreserved": true,
+  "totalBytes": 46413475,
+  "images": [
+    {
+      "id": "chana-masala-bowl",
+      "titleEn": "Chickpea chana masala",
+      "titleZh": "鹰嘴豆玛莎拉咖喱",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "file": "chana-masala-bowl.png",
+      "bytes": 2469500,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5bcd160a33ac93884a80aaaeaa687f96765b741044041a49fbe03a1cabe02797",
+      "originalOutputFile": "exec-46ebab49-8054-4f06-be0f-37cbeec9ceaf.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Chickpea chana masala: golden chickpeas in thick red tomato onion curry, fresh coriander. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "mushroom-bibimbap",
+      "titleEn": "Mushroom and vegetable bibimbap",
+      "titleZh": "蘑菇时蔬拌饭",
+      "cuisineTags": [
+        "korean"
+      ],
+      "file": "mushroom-bibimbap.png",
+      "bytes": 2389128,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3fdb369639933a8214248d38305b92c836217667f0cd0ceda24ca89a15b18e97",
+      "originalOutputFile": "exec-1efb9e41-e526-4164-99cd-e622ede8efd4.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Mushroom and vegetable bibimbap: rice bowl with individually arranged sauteed mushrooms, carrots, spinach, bean sprouts, red gochujang, sesame; no egg no meat. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "vegetable-japchae",
+      "titleEn": "Vegetable japchae",
+      "titleZh": "蔬菜杂菜粉丝",
+      "cuisineTags": [
+        "korean"
+      ],
+      "file": "vegetable-japchae.png",
+      "bytes": 2460236,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a62c6d2f1a62297375237a26b9f7f6154fbc8ac75517f986726ee188ce625417",
+      "originalOutputFile": "exec-b970a2f6-e479-4e6e-8bee-ae1cf3995657.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Vegetable japchae: translucent glossy sweet potato noodles tossed with thin carrot, spinach, shiitake mushrooms, sesame. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "herb-falafel-bowl",
+      "titleEn": "Herb falafel bowl",
+      "titleZh": "香草鹰嘴豆丸子碗",
+      "cuisineTags": [
+        "mediterranean"
+      ],
+      "file": "herb-falafel-bowl.png",
+      "bytes": 2735682,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "38dfcfa8f7333ae56c30cd6ab55a04d026f6ff79f3c85603a23450aade97afe9",
+      "originalOutputFile": "exec-6c47c3a0-b2b4-45a1-84d8-564c01740844.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Herb falafel bowl: crisp golden chickpea falafel with parsley-green interior, cucumber tomato salad, tahini drizzle. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "mushroom-ginger-congee",
+      "titleEn": "Mushroom and ginger congee",
+      "titleZh": "菌菇姜丝粥",
+      "cuisineTags": [
+        "chinese"
+      ],
+      "file": "mushroom-ginger-congee.png",
+      "bytes": 2214718,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "781d684f6d745d906f1e704b208d2ac8088ff328357616ec7e7481b0c5147e4f",
+      "originalOutputFile": "exec-6d474b81-aaf8-4a5e-b768-895d52dcce65.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Mushroom and ginger congee: creamy white Chinese rice porridge, sliced shiitake mushrooms, delicate ginger slivers, scallions. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "seasonal-ratatouille",
+      "titleEn": "Seasonal vegetable ratatouille",
+      "titleZh": "时蔬普罗旺斯炖菜",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "file": "seasonal-ratatouille.png",
+      "bytes": 2718951,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a3d285d7f5207570db8034cbb49cca8f12cf9701fb7de0264224a9fae8f3c177",
+      "originalOutputFile": "exec-f6485c95-81ea-43b0-8998-dca1a5e523dc.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Seasonal vegetable ratatouille: rustic French stewed eggplant zucchini tomato and peppers, chopped pieces in red tomato sauce. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "roasted-vegetable-hummus",
+      "titleEn": "Roasted vegetables and hummus",
+      "titleZh": "烤蔬菜鹰嘴豆泥碗",
+      "cuisineTags": [
+        "mediterranean"
+      ],
+      "file": "roasted-vegetable-hummus.png",
+      "bytes": 2592491,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "32a7bea5edcd2252fb7f2ff3e8c3a9c0621db38eaf828d8b8f13b723759047a3",
+      "originalOutputFile": "exec-40a0e6df-9a59-4f50-ac7f-b795a97c4c49.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Roasted vegetables and hummus: silky chickpea hummus swirl with tahini, roasted carrots and zucchini and peppers. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "mushroom-onigiri",
+      "titleEn": "Mushroom onigiri",
+      "titleZh": "菌菇饭团",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "file": "mushroom-onigiri.png",
+      "bytes": 2240994,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1e1d141d6d52aa719314f2b0946dc79458c5f2609e7af3b962df47e57cfce6ca",
+      "originalOutputFile": "exec-106d0f3b-1f3e-41fc-867c-cb4fffede6be.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Mushroom onigiri: three triangular Japanese rice balls wrapped with dark nori strip, one cut revealing finely chopped mushrooms. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "vegetable-bean-minestrone",
+      "titleEn": "Vegetable and bean minestrone",
+      "titleZh": "蔬菜豆子意式浓汤",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "file": "vegetable-bean-minestrone.png",
+      "bytes": 2423875,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "cc5c517118a63f5183cb9c3d1ed4ecde8d40123c9723639fd684609b07e46134",
+      "originalOutputFile": "exec-5bad5386-9063-49bf-bd3b-6f4fa907b432.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Vegetable and bean minestrone: Italian tomato vegetable soup with white beans carrots celery zucchini and small pasta shells. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "herb-tomato-tabbouleh",
+      "titleEn": "Herb and tomato tabbouleh",
+      "titleZh": "香草番茄塔布勒沙拉",
+      "cuisineTags": [
+        "mediterranean"
+      ],
+      "file": "herb-tomato-tabbouleh.png",
+      "bytes": 2584878,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "dabfcc6c8ed41d632c6a861b2ab215259a1a551a7410d9ed9d6b280f14fed671",
+      "originalOutputFile": "exec-f1e669f2-d615-4455-bcee-5d6281557a54.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Herb and tomato tabbouleh: finely chopped parsley salad with bright diced tomato and small flecks of bulgur, lemon. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "tofu-seaweed-miso",
+      "titleEn": "Tofu and seaweed miso soup",
+      "titleZh": "豆腐海带味噌汤",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "file": "tofu-seaweed-miso.png",
+      "bytes": 2283435,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "73e8f6468cbe0d82b985d59b8c134730c6724fb1e2ef9f62142b71b9ce7dec70",
+      "originalOutputFile": "exec-65be36ed-3b4e-4151-9660-5a767acf350b.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Tofu and seaweed miso soup: Japanese light cloudy miso vegetable broth, white tofu cubes and dark green wakame seaweed scallions. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "mushroom-soba-soup",
+      "titleEn": "Mushroom soba soup",
+      "titleZh": "蘑菇荞麦汤面",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "file": "mushroom-soba-soup.png",
+      "bytes": 2341903,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7197b031b602492acf885f12c3cf9a43747afdf68c2c046662127bdde0b75624",
+      "originalOutputFile": "exec-c896b4fe-edca-426b-9666-4bb5574419e0.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Mushroom soba soup: Japanese brown buckwheat soba noodles in clear amber vegetable broth with sliced mushrooms and scallions. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "tomato-cucumber-gazpacho",
+      "titleEn": "Tomato and cucumber gazpacho",
+      "titleZh": "番茄黄瓜冷汤",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "file": "tomato-cucumber-gazpacho.png",
+      "bytes": 2230492,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a6b1ff289c489afe21ae5b8832a5b2fec952e80abf236d112ba616bd104fc903",
+      "originalOutputFile": "exec-09d6497f-77b0-434f-8a9d-b05805cfe552.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Tomato and cucumber gazpacho: Spanish smooth orange-red chilled tomato soup topped with finely diced cucumber tomato and pepper. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "potato-dosa",
+      "titleEn": "Potato-filled dosa",
+      "titleZh": "土豆馅多萨薄饼",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "file": "potato-dosa.png",
+      "bytes": 2674863,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3b800b086db3e300c60d137219166745d7d66b5c6eacf560574aacd9077c7ab2",
+      "originalOutputFile": "exec-2325aee5-72d0-49ac-8a6a-100228aad5b0.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Potato-filled dosa: South Indian thin crisp golden dosa folded over turmeric yellow spiced potato filling, some filling visible, small coconut chutney ramekin. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "sesame-edamame",
+      "titleEn": "Sesame edamame bowl",
+      "titleZh": "芝麻毛豆碗",
+      "cuisineTags": [
+        "japanese"
+      ],
+      "file": "sesame-edamame.png",
+      "bytes": 2341578,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "27f7f48c626b1aadaff51ab4a6826de682489134cb268c038bf4b237e4c5fe9f",
+      "originalOutputFile": "exec-8dd37c2b-ab9e-4b1b-b957-3d62e4e1d092.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Sesame edamame bowl: a small bowl of bright green shelled edamame soybeans sprinkled with white sesame seeds, few soybean pods beside it. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "cauliflower-potato-aloo-gobi",
+      "titleEn": "Cauliflower and potato aloo gobi",
+      "titleZh": "花椰菜土豆咖喱",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "file": "cauliflower-potato-aloo-gobi.png",
+      "bytes": 2507837,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "abefaa566328a40fbb4c163eb51f3ade0b8c2c9b9c89ec8dde80081ff140a301",
+      "originalOutputFile": "exec-d0fd1ce9-e1ee-4fee-a026-eb5a3437726a.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Cauliflower and potato aloo gobi: Indian dry-style golden spiced cauliflower florets and potato chunks with cumin and cilantro. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "roasted-vegetable-couscous",
+      "titleEn": "Roasted vegetable couscous",
+      "titleZh": "烤蔬菜库斯库斯",
+      "cuisineTags": [
+        "mediterranean",
+        "western"
+      ],
+      "file": "roasted-vegetable-couscous.png",
+      "bytes": 2470595,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "bce3fabac624659ccf26421903c31108ecf097106ddaf447a8307ca633bdef7e",
+      "originalOutputFile": "exec-c4fd2c64-eece-42e1-a80a-421c92261902.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Roasted vegetable couscous: fluffy tiny semolina couscous grains, roasted peppers zucchini carrots and chickpeas. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "lentil-dal-bhat",
+      "titleEn": "Lentil dal bhat bowl",
+      "titleZh": "扁豆米饭碗",
+      "cuisineTags": [
+        "south asian"
+      ],
+      "file": "lentil-dal-bhat.png",
+      "bytes": 2295447,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "dd01b8822beb0fac95ef05f4478c6938a9ca7b78f1738227801780b5fbcb7ddb",
+      "originalOutputFile": "exec-99d7e92a-6819-468a-8f92-c6d84c95efe1.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Lentil dal bhat bowl: Nepali meal bowl with white steamed rice, golden lentil dal and sauteed greens in distinct sections. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    },
+    {
+      "id": "vegetable-fried-rice",
+      "titleEn": "Vegetable fried rice",
+      "titleZh": "时蔬炒饭",
+      "cuisineTags": [
+        "chinese"
+      ],
+      "file": "vegetable-fried-rice.png",
+      "bytes": 2436872,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f5beea83770870e7086bd23e53ab1187d935e0d72185884028c05a075142bc87",
+      "originalOutputFile": "exec-7bf19211-ab60-4df2-9334-fa971f066288.png",
+      "prompt": "Use case: product-mockup. Asset type: original food catalogue image for a commercial mobile wellbeing app. Make ONE square photorealistic editorial food photograph, beautifully appetizing yet believable, natural detailed textures. Subject: Vegetable fried rice: Chinese stir-fried separate rice grains with diced carrots peas scallions corn, light soy color, no egg. Scene: plain warm ivory matte tabletop, muted handmade ceramic serving vessel, soft daylight from upper left, gentle soft shadow. Three-quarter overhead camera at 50 degrees, entire dish and rim visible centered with 12% breathing room; food fills about 75% of frame; calm premium consistent catalogue aesthetic. No people, hands, packaging, branding, logos, words, text, watermark, nutrition labels, exact calories or decorative unrelated ingredients. Plant-based ingredients only. Show the named dish specifically, never a generic interchangeable bowl. Original composition without copying a restaurant image."
+    }
+  ]
+}

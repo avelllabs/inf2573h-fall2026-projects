@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-10-09",
+  "market": "CA",
+  "coverage": "A dated snapshot of published standard menu entries, sizes and components from four Canadian chains; not a complete inventory of every Canadian chain or restaurant.",
+  "sources": [
+    {
+      "id": "harveys-ca-web-2026-10-09",
+      "chain_id": "harveys",
+      "chain_name": "Harvey's",
+      "market": "CA",
+      "status": "imported",
+      "record_count": 179,
+      "checked_on": "2026-10-09",
+      "published_as_of": null,
+      "data_url": "https://www.harveys.ca/en/nutrition.html",
+      "landing_url": "https://www.harveys.ca/en/faq.html",
+      "format": "official_html_nutrition_panels",
+      "capture_filename": "harveys-complete-lines.json",
+      "capture_sha256": "fdd404e7c62b047492ae509ccee0ad267f7039210c9a55151e186b48bd24c443",
+      "capture_method": "Complete official page text retrieved through web reading tool; all 3190 numbered lines assembled with no gaps before extracting food panels.",
+      "configuration_notes": [
+        "Keep named sizes, add-ons and burger variants separate; the published serving is not automatically an entire combo.",
+        "The page warns that crispy chicken patties and nuggets may contain milk at selected locations.",
+        "Shared preparation can introduce allergens. A missing item declaration is unknown, not an allergy-free claim."
+      ]
+    },
+    {
+      "id": "swiss-chalet-ca-web-2026-10-09",
+      "chain_id": "swiss-chalet",
+      "chain_name": "Swiss Chalet",
+      "market": "CA",
+      "status": "imported",
+      "record_count": 194,
+      "checked_on": "2026-10-09",
+      "published_as_of": null,
+      "data_url": "https://www.swisschalet.com/en/nutritional.html",
+      "landing_url": "https://www.swisschalet.com/en/faq.html",
+      "format": "official_html_nutrition_panels",
+      "capture_filename": "swisschalet-complete-lines.json",
+      "capture_sha256": "3eec47d399704f986580d4acfaac55e78a42f3a8d388ac6bd83232f07e50f567",
+      "capture_method": "Complete official page text retrieved through web reading tool; all 3548 numbered lines assembled with no gaps before extracting food panels.",
+      "configuration_notes": [
+        "Some entries are family packs, party packs, components or limited-time dishes. Do not interpret every row as one person's meal.",
+        "The live page includes Thanksgiving Feast 2026 entries; a page-wide publication date is not supplied.",
+        "The published mass remains grams even for drinks or soup. Do not silently convert mass to volume.",
+        "Shared preparation means the published allergen declaration does not guarantee absence of cross-contact."
+      ]
+    },
+    {
+      "id": "subway-ca-october-2026",
+      "chain_id": "subway",
+      "chain_name": "Subway Canada",
+      "market": "CA",
+      "status": "imported",
+      "record_count": 157,
+      "checked_on": "2026-10-09",
+      "published_as_of": "2026-10",
+      "data_url": "https://media.subway.com/dam/urn:aaid:aem:261b4b3a-2da3-43c5-a5f6-77b529ebf134/original/as/CAN_Nutrition_ENG_9-16-26.pdf",
+      "landing_url": "https://www.subway.com/en-ca/menunutrition/nutrition",
+      "format": "official_pdf_table",
+      "capture_filename": "subway-complete-lines.json",
+      "capture_sha256": "0bfe90485857827f97540db5f3436f5b1fc2462775e9277924a70d2c3e4b54cc",
+      "capture_method": "Current PDF link observed on official Canada landing page. All 209 extracted lines of its three pages captured through web PDF reader. PDF binary download was unavailable in this environment.",
+      "configuration_notes": [
+        "The PDF itself says October 2026; its filename includes 9-16-26. The document date takes precedence over the filename.",
+        "Six-inch sandwich rows and component portions are retained separately. No extra footlong records or calculated values are invented.",
+        "Classic wrap rows include the specified wrap, processed cheddar, mayonnaise and vegetables; salad rows exclude dressing unless their source name states otherwise.",
+        "Calcium and iron are published as percent Daily Value here. They remain percent fields and are never substituted for milligrams.",
+        "Regional/limited-time markers and serving notes remain in names or categories. The nutrition PDF does not provide row-level allergen declarations."
+      ]
+    },
+    {
+      "id": "tim-hortons-ca-july-2026",
+      "chain_id": "tim-hortons",
+      "chain_name": "Tim Hortons Canada",
+      "market": "CA",
+      "status": "imported",
+      "record_count": 346,
+      "checked_on": "2026-10-09",
+      "published_as_of": "2026-07",
+      "data_url": "https://cdn.sanity.io/files/czqk28jt/prod_th_ca/147e592c99c865b50aca61832fa8ce3975cb0da5.pdf",
+      "landing_url": "https://www.timhortons.ca/nutrition-and-allergens",
+      "official_help_url": "https://help.timhortons.ca/hc/en-ca/articles/35734906287643-Where-can-I-view-the-nutrition-and-allergen-information-for-Tim-Hortons-menu-items",
+      "public_content_api": "https://czqk28jt.api.sanity.io/v1/graphql/prod_th_ca/default",
+      "public_page_id": "8efe2f75-3d13-4fc6-a1be-873514f5e382",
+      "format": "official_pdf_table",
+      "capture_filename": "timhortons-ca-current.pdf",
+      "capture_sha256": "71cdd67b9380cd2de96dd75dcbfa7457fc4a0f1490c39d7c9e3a9b2875881f9f",
+      "capture_method": "Official help page links live Canadian nutrition page. Its public Canadian content record links this PDF in the Nutrition Information bullet. Retrieved PDF has 16 pages and says Canadian Edition, July 2026; cover and table header visually checked. pdfplumber extracts the 15 data-page tables.",
+      "configuration_notes": [
+        "347 source rows become 346 unique entries: Maple Glazed Donut is repeated with identical facts on pages 9 and 10; both locators are preserved.",
+        "The guide gives named sizes and component portions but no serving masses or volumes. All mass_g and volume_ml fields remain null.",
+        "This is the currently linked guide as checked, not a claim that its July formulations changed in October.",
+        "Row-level allergen facts are not inferred from the separate allergen guide, which was not imported."
+      ]
+    },
+    {
+      "id": "mcdonalds-ca-pending",
+      "chain_id": "mcdonalds",
+      "chain_name": "McDonald's Canada",
+      "market": "CA",
+      "status": "pending_dynamic_source",
+      "record_count": 0,
+      "checked_on": "2026-10-09",
+      "published_as_of": null,
+      "data_url": "https://www.mcdonalds.com/ca/en-ca/about-our-food/nutrition-calculator.html",
+      "landing_url": "https://www.mcdonalds.com/ca/en-ca/full-menu.html",
+      "reason": "Official current calculator and product pages were verified, but their JavaScript nutrient panels were absent from text extraction. Direct source download returned access denied, and no browser was available to read the dynamic panel. No nutritional records were imported, estimated, or copied from old/third-party guides."
+    }
+  ]
+}

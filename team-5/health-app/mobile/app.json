@@ -1,0 +1,104 @@
+{
+  "expo": {
+    "name": "Forme",
+    "slug": "vibe5",
+    "version": "0.3.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.eddie.form"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#081923",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true,
+      "allowBackup": false,
+      "package": "com.eddie.forme",
+      "googleServicesFile": "./google-services.json",
+      "blockedPermissions": []
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Allow Forme to access your Face ID biometric data.",
+          "configureAndroidBackup": false
+        }
+      ],
+      "expo-router",
+      "expo-sharing",
+      "expo-status-bar",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "en"
+            ],
+            "android": [
+              "en"
+            ]
+          }
+        }
+      ],
+      "./plugins/with-local-android-signing",
+      "./plugins/with-private-android-backups",
+      "./plugins/with-forme-watch",
+      "expo-system-ui",
+      [
+        "expo-navigation-bar",
+        {
+          "enforceContrast": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take a food photo or scan a product barcode when you choose Camera.",
+          "photosPermission": "Choose a food photo to review a meal.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Take a food photo or scan a product barcode when you choose Camera.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Record a voice message when you choose the microphone in Chat.",
+          "recordAudioAndroid": true,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#081923",
+          "defaultChannel": "reminders"
+        }
+      ],
+      "expo-asset"
+    ],
+    "scheme": "vibe5",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

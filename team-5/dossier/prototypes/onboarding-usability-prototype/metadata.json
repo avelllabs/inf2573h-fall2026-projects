@@ -1,0 +1,6 @@
+{
+  "name": "Gym Onboarding Usability Prototype",
+  "description": "Interactive gym app onboarding prototype with animated coach avatar, book-page transitions, and precise UX timing analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

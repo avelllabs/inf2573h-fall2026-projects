@@ -1,0 +1,139 @@
+# final prez planning (in-class meeting)
+
+## Summary
+### Flow Summary
+Recipe personalization will use a predefined system prompt toggled by onboarding choices (e.g. skill level), editable later in settings; recipe generation latency (fastest 6 seconds) to be masked with UI feedback within 3 seconds, possibly a dancing 3D sprout.
+
+### Test Build and Provisioning
+- Build can go ahead without notifications and widgets; features exist but an ID still needs to be created.
+    - Other testers must be provisioned to the default test plan
+
+### Majid's Feedback
+- Think in terms of business use cases and moments that bring people back: email delivery, support, an "aha moment".
+- Final demo should focus on storytelling, the emotional aspect, and how the app fits into users' lives.
+- Continue work on observability.
+
+### Recipe Personalization
+- Currently ChatGPT generates recipes from the ingredient list, like pasting ingredients into a chat.
+- A recipe API was found, but using it would require middleware to normalize recipe names into ingredients.
+- Idea: add user settings from onboarding (e.g. skill level 1, easy recipes) to the prompt via a predefined system prompt toggled by selections.
+- Alternative: a free-text field ("What kind of food do you like?") feeding the prompt; rejected as token-heavy and less convenient.
+
+### Response Latency
+- Streaming ingredients early is hard: unclear when partial output is complete enough to push to the UI, adding many dependencies.
+- Fastest recipe generation so far was 6 seconds; caps of 2 to 5 seconds were floated without agreement.
+- Proposal: give visual feedback within 3 seconds so users keep attention, e.g. a dancing 3D sprout built with 3JS.
+
+### Next Steps
+- (Speaker 2) Send the ID needed for the test build
+- (Speaker 3) Look into onboarding-based personalization via a predefined system prompt, editable in settings
+
+## Transcript
+[00:01] Speaker 1: Okay, let's do a meeting and then we'll say everything we need to say, and so I can do a logbook.
+[00:09] Speaker 2:  Just be clear.
+[00:11] Speaker 1:  Yes.
+[00:13] Speaker 2:  Can you just let me build without the notification?
+[00:19] Speaker 1:  The notification and widgets?
+[00:21] Speaker 2:  The features are there, we just have to create your ID, you know, if you have that. I can send that.
+[00:28] Speaker 1:  Okay.
+[00:29] Speaker 2:  Yeah, so basically, if other people want to test it, you have to provision it to this default test plan.
+[00:35] Speaker 1:  Okay.
+[00:35] Speaker 2:  That's like the official—yeah, we'll develop it.
+[00:41] Speaker 1:  Where is that, like—
+[00:42] Speaker 2:  In Wispr. Just prompt the product like that.
+[00:49] Speaker 2:  I actually don't know.
+[00:56] Speaker 2:  Build the app, but I'd rather just know that you have it.
+[01:02] Speaker 1:  Okay, besides that, what was Majid's feedback? Think of business use case.
+[01:14] Speaker 2:  Once we go into like Wispr 33, email delivery, support stuff, aha moment, and it brings people back to you.
+[01:23] Speaker 1:  Moments that brings people back?
+[01:25] Speaker 2:  Uh-huh, moments that bring people back.
+[01:26] Speaker 1:  Oh, ah.
+[01:28] Speaker 2:  And for recipe personalization, it's like what kind of—what kind of recipes I want to see. Is this my home product? Am I— I don't think you can go into the app at all.
+[01:37] Speaker 1:  Yes, so that depends on the system. We have to design for the AI system to be able to either fetch from—
+[01:46] Speaker 2:  What if we build a—
+[01:47] Speaker 1:  Recipe website.
+[01:48] Speaker 2:  Yeah, I did find a— find an API.
+[01:52] Speaker 1:  Find API.
+[01:53] Speaker 2:  Uh, for like—
+[01:58] Speaker 1:  A free.
+[02:00] Speaker 2:  But we shouldn't try to— because then it's like if we do a recipe, we can normalize the recipe names into qualifying ingredients for each recipe.
+[02:16] Speaker 2:  That means building—
+[02:18] Speaker 1:  Building middleware.
+[02:20] Speaker 2:  Yeah.
+[02:21] Speaker 1:  Does that mean we can't—
+[02:23] Speaker 2:  How does it work currently?
+[02:25] Speaker 3:  Currently it just generates. Like, ChatGPT generates—
+[02:28] Speaker 2:  Yeah, it sends the ingredients to agenda and—
+[02:32] Speaker 3:  It's the same as pasting a list of ingredients into your chat.
+[02:37] Speaker 2:  Yeah, and then ask how to build it.
+[02:39] Speaker 1:  Will we be able to add to that prompt based on user setting? For example, these ingredients, and they're level 1.
+[02:49] Speaker 2:  Oh, like—
+[02:50] Speaker 1:  Like easy recipes from the onboarding.
+[02:54] Speaker 2:  Yeah, actually, that's not a bad idea. Yeah, like what level of, like, are you?
+[02:58] Speaker 3:  We just create— we just create a predefined system prompt, and then whatever they— whatever they click, it'll just toggle, it'll just toggle that button to the next page.
+[03:11] Speaker 1:  Yes.
+[03:12] Speaker 2:  This woman knows how to— how to fucking—
+[03:16] Speaker 3:  Can we get—
+[03:16] Speaker 2:  Ask them to reference each other. I think they're already asking. They love to be.
+[03:25] Speaker 2:  Yeah. Yeah, they use an AI friend.
+[03:30] Speaker 2:  Like, a deep fried pizza.
+[03:34] Speaker 1:  No, no, friend is—
+[03:36] Speaker 2:  Like, if we're going to— if we're going to just do prompts anyways, like, might as well make it, like, as—
+[03:41] Speaker 3:  What if we use a natural language prompt? Just ask them, "What kind of food do you like?" and how quickly—
+[03:50] Speaker 2:  Or just have them answer in, like, a text field?
+[03:52] Speaker 3:  Yeah, and that becomes a prompt that it goes with the recipes.
+[03:58] Speaker 2:  Oh.
+[03:58] Speaker 3:  So there's no like selection or anything. But it will use a lot of tokens.
+[04:06] Speaker 2:  Yeah, yeah. It's also not very convenient that way. But I get it.
+[04:14] Speaker 2:  I do like having it in onboarding, or at least having something in onboarding, and then being able to change that in your settings later on.
+[04:25] Speaker 3:  I can look into it.
+[04:35] Speaker 3:  Got it.
+[04:40] Speaker 1:  What else did Majid say?
+[04:42] Speaker 2:  Uh, it was like, "Focus on the—"
+[04:47] Speaker 3:  Like, how—
+[04:48] Speaker 2:  Oh, just taking—
+[04:51] Speaker 1:  Yes. How funds will come in storytelling for the final demo and the emotional aspect of this app. How it plays into their— how the app plays into their life, I guess.
+[05:12] Speaker 2:  Yeah, all for the presentation.
+[05:14] Speaker 3:  So it's still based on that.
+[05:19] Speaker 1:  And then continue with the observability stuff?
+[05:26] Speaker 2:  Yeah. What do we say about that one particular observability stuff?
+[05:31] Speaker 1:  I don't agree. Just, like, make sure.
+[05:34] Speaker 3:  If that reduces—
+[05:36] Speaker 2:  It could. It could. It could.
+[05:37] Speaker 2:  It could reduce it by a few seconds, but— actually, yeah, that'd be cool. I don't know how easy that is.
+[05:47] Speaker 3:  Just, for example, let's say it's streaming.
+[05:53] Speaker 3:  The thing streams chocolate. How do you know when to stop and actually push the UI?
+[06:03] Speaker 2:  But it goes—
+[06:04] Speaker 3:  It returns the chocolate ingredient. But what if the rest of the response wasn't done yet? So then how do you, like—
+[06:11] Speaker 2:  Maybe when it comes to the next thing, or the next thing.
+[06:15] Speaker 3:  Right, but how do you— so we'd have to—
+[06:18] Speaker 2:  That's a hard sell.
+[06:18] Speaker 3:  Because then it's like, it's like, then you have to do things like, oh, separate ingredients by prompt.
+[06:23] Speaker 2:  And you push things to, like, the—
+[06:25] Speaker 3:  Not in JSON, you put that in a script.
+[06:29] Speaker 2:  So then that would—
+[06:32] Speaker 3:  There's a lot of dependencies, yeah. It should just be one.
+[06:35] Speaker 2:  We could cap— we could cap the—
+[06:39] Speaker 3:  Yeah, that might be— that might be a problem.
+[06:41] Speaker 2:  Just be like, just cap it at, like, 5 seconds.
+[06:44] Speaker 3:  2 seconds.
+[06:45] Speaker 2:  3 seconds.
+[06:46] Speaker 3:  You have— you have 3 seconds.
+[06:48] Speaker 2:  What's the most fair? The quickest was 6 seconds.
+[06:50] Speaker 3:  The fastest was 6 seconds. I think it's because—
+[06:56] Speaker 2:  Makes sense.
+[06:57] Speaker 3:  It makes—
+[06:57] Speaker 2:  Should we try 5 seconds?
+[07:00] Speaker 3:  It makes sense, honestly. I feel like— I feel like what we can do is we can— on the UI side, we can provide visual feedback within 3 seconds so they don't lose attention.
+[07:15] Speaker 1:  Uh, make sprout dance.
+[07:19] Speaker 1:  Have sprout dance.
+[07:23] Speaker 2:  Stay on this app.
+[07:25] Speaker 1:  Use 3JS. Make a 3D sprout and then make a—
+[07:30] Speaker 2:  Do I just have a dance?
+[07:32] Speaker 3:  Ooh, awesome.
+[07:38] Speaker 2:  I like that one.
+[07:43] Speaker 3:  Computer.
+[07:46] Speaker 2:  Oh shit, I don't have a— I don't have a receipt.
+[07:51] Speaker 2:  Oh, oh, oh.
+[07:52] Speaker 3:  I'm going to do the—
+[07:57] Speaker 2:  Back.

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom · iPhone flower collection (mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* A mock of where the flower collection lives on the iPhone.
+     ?view=page    the collection: flowers you have, and the ones still to unlock with how far along you are
+     ?view=unlock  the moment a new flower unlocks
+     ?view=album   the collection as a pressed-flower album: each flower you have pressed on a page, taped in */
+  :root { --paper: #f5efe4; --card: #fbf8f2; --ink: #1e2a5a; --ink-2: #4a5280; --muted: #6c6886; --line: #e2d8c8;
+          --cobalt: #3155c9; --peri: #aab6ee; --peri-soft: #dfe4fa; --blush-deep: #efa8c0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e2d6; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; color: var(--ink); }
+  .phone { width: 390px; height: 844px; margin: 0 auto; background: var(--paper); position: relative; overflow: hidden; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 600; font-size: 16px; }
+  .nav { display: flex; align-items: center; padding: 4px 14px 0; color: var(--cobalt); font-size: 17px; }
+  .head { padding: 10px 20px 0; }
+  .head .eyebrow { color: var(--muted); font-size: 15px; margin: 0; }
+  .head h1 { font-family: "Gaegu", cursive; font-size: 38px; line-height: 1.1; margin: 2px 0 0; }
+  .next { margin: 16px 20px 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+  .next .art { width: 56px; flex: none; }
+  .next b { display: block; font-size: 15px; }
+  .next small { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .bar { height: 6px; border-radius: 99px; background: #ebe4d6; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--cobalt); border-radius: 99px; }
+  .section { padding: 22px 20px 6px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 20px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px 6px 10px; text-align: center; }
+  .tile .art { display: flex; justify-content: center; }
+  .tile b { display: block; font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .tile small { display: block; font-size: 11px; color: var(--ink-2); line-height: 1.3; margin-top: 2px; min-height: 28px; }
+  .tile.locked { background: transparent; border-style: dashed; }
+  .tile.locked .art { filter: grayscale(1) contrast(0.8); opacity: 0.3; }
+  .tile.locked b { color: var(--muted); }
+  .tile .bar { margin: 6px 6px 0; height: 4px; }
+  /* The album: two pages across; each flower you have is pressed on a page with a strip of tape */
+  .album { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 4px 20px 0; }
+  .spec { position: relative; background: #fcfaf5; border-radius: 6px; padding: 18px 8px 12px; text-align: center; box-shadow: 0 1px 2px rgba(30, 42, 90, 0.08), 0 6px 16px rgba(30, 42, 90, 0.06); }
+  .spec .tape { position: absolute; top: -7px; left: 50%; width: 58px; height: 16px; margin-left: -29px; opacity: 0.6; transform: rotate(-4deg); border-radius: 2px; }
+  .spec .art { display: flex; justify-content: center; height: 150px; align-items: flex-end; }
+  .spec b { display: block; font-family: "Gaegu", cursive; font-size: 21px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
+  .spec small { display: block; font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+  .spec.locked { background: transparent; box-shadow: none; border: 1.5px dashed #d8cfbf; }
+  .spec.locked .art { filter: grayscale(1) contrast(0.8); opacity: 0.25; }
+  .spec.locked b { color: var(--muted); }
+  .spec .bar { margin: 8px 10px 0; height: 4px; }
+  /* The unlock moment: a sheet over the garden */
+  .dim { position: absolute; inset: 0; background: rgba(30, 42, 90, 0.28); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-radius: 28px 28px 0 0; padding: 14px 24px 40px; text-align: center; }
+  .grab { width: 40px; height: 5px; border-radius: 99px; background: #d8cfbf; margin: 0 auto 10px; }
+  .sheet .eyebrow { color: var(--cobalt); font-weight: 600; font-size: 14px; margin: 6px 0 0; }
+  .sheet h2 { font-family: "Gaegu", cursive; font-size: 36px; margin: 2px 0 0; }
+  .sheet p { color: var(--ink-2); font-size: 15px; line-height: 1.45; margin: 8px 10px 0; }
+  .btn { display: block; border-radius: 99px; padding: 15px; font-size: 16px; font-weight: 600; margin-top: 12px; }
+  .btn.dark { background: var(--ink); color: var(--paper); margin-top: 22px; }
+  .btn.ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div class="phone" id="phone"></div>
+<script type="module">
+  import { filterDefs, plantSvg, SPECIES, STARTERS } from "./flowers.js";
+  document.getElementById("defs").innerHTML = filterDefs();
+  const view = new URLSearchParams(location.search).get("view") || "page";
+  const status = `<div class="status"><span>9:41</span><span style="display:flex;gap:6px;align-items:center">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1e2a5a"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1e2a5a"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1e2a5a"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1e2a5a"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#1e2a5a" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#1e2a5a"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#1e2a5a" opacity="0.4"/></svg></span></div>`;
+  const art = (id, w) => plantSvg({ species: id, stage: "bloom", id: "collection" }, { width: w, garden: true, label: id });
+
+  // Placeholder rules and made-up progress for the demo person
+  const HOW = {
+    lotus: ["Since Nov 12", null], plum: ["Since Nov 23", null], iris: ["Since Nov 2", null],
+    orchid: ["Finish 10 small steps", [7, 10]], chrysanthemum: ["Come back to a resting idea", null],
+    poppy: ["Finish a step before 9 am", null], "morning-glory": ["Grow an idea with a friend", [0, 1]],
+  };
+  const unlocked = new Set([...STARTERS, "lotus", "plum", "iris"]);
+
+  if (view === "album") {
+    const TAPES = ["#f4c9d4", "#c9d9c2", "#cdd3f3", "#f6dfb3", "#dcd2f0"];
+    const page = (sp, i) => {
+      const open = unlocked.has(sp.id);
+      const [how, prog] = HOW[sp.id] || ["From the start", null];
+      const tape = open ? `<span class="tape" style="background:${TAPES[i % TAPES.length]};transform:rotate(${(i % 3) * 3 - 4}deg)"></span>` : "";
+      return `<div class="spec ${open ? "" : "locked"}">${tape}<div class="art">${art(sp.id, 120)}</div><b>${sp.name}</b><small>${open ? how.replace("Since", "Found") : how}</small>${!open && prog ? `<div class="bar"><i style="width:${(prog[0] / prog[1]) * 100}%"></i></div>` : ""}</div>`;
+    };
+    // newest finds first, then the ones from the start, then the ones still to find
+    const order = ["plum", "lotus", "iris", ...STARTERS, ...SPECIES.filter((s) => !unlocked.has(s.id)).map((s) => s.id)];
+    const sp = order.map((id) => SPECIES.find((s) => s.id === id));
+    document.getElementById("phone").innerHTML = `${status}
+      <div class="nav">‹ Garden</div>
+      <div class="head"><p class="eyebrow">8 of 12 collected</p><h1>Your flowers</h1></div>
+      <div class="next"><div class="art">${art("orchid", 56)}</div><div style="flex:1"><b>Next: Orchid</b><small>Finish 10 small steps · 7 of 10</small><div class="bar"><i style="width:70%"></i></div></div></div>
+      <div class="section">Pressed so far</div>
+      <div class="album">${sp.map(page).join("")}</div>`;
+  } else if (view === "page") {
+    const tile = (sp) => {
+      const open = unlocked.has(sp.id);
+      const [how, prog] = HOW[sp.id] || ["From the start", null];
+      return `<div class="tile ${open ? "" : "locked"}"><div class="art">${art(sp.id, 92)}</div><b>${sp.name}</b><small>${how}</small>${!open && prog ? `<div class="bar"><i style="width:${(prog[0] / prog[1]) * 100}%"></i></div>` : ""}</div>`;
+    };
+    const mine = SPECIES.filter((s) => unlocked.has(s.id) && !STARTERS.includes(s.id));
+    const locked = SPECIES.filter((s) => !unlocked.has(s.id));
+    document.getElementById("phone").innerHTML = `${status}
+      <div class="nav">‹ Garden</div>
+      <div class="head"><p class="eyebrow">8 of 12 collected</p><h1>Your flowers</h1></div>
+      <div class="next"><div class="art">${art("orchid", 56)}</div><div style="flex:1"><b>Next: Orchid</b><small>Finish 10 small steps · 7 of 10</small><div class="bar"><i style="width:70%"></i></div></div></div>
+      <div class="section">Still to find</div>
+      <div class="grid">${locked.map(tile).join("")}</div>
+      <div class="section">Yours</div>
+      <div class="grid">${[...mine, ...SPECIES.filter((s) => STARTERS.includes(s.id))].slice(0, 6).map(tile).join("")}</div>`;
+  } else {
+    document.getElementById("phone").innerHTML = `<iframe src="garden-iphone.html?scene=${new URLSearchParams(location.search).get("scene") || "field"}&tab=growing" style="position:absolute;inset:0;width:390px;height:844px;border:0"></iframe><div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div style="display:flex;justify-content:center">${art("plum", 190)}</div>
+        <p class="eyebrow">New flower</p>
+        <h2>Plum blossom</h2>
+        <p>You watered a plant seven days in a row. Plum blossom is pressed into your album, and it can come up in your garden now: each idea you plant grows one of your flowers, picked at random.</p>
+        <span class="btn dark">Plant an idea</span>
+        <span class="btn ghost">See your flowers</span>
+      </div>`;
+  }
+</script>
+</body>
+</html>

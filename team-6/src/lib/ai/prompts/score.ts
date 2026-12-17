@@ -1,0 +1,3 @@
+// Practice reflections require verbatim evidence; a missing observation is not a low score.
+export const scorePrompt =
+  'Reflect on practice, never worth. For each supported dimension use 1-5, quote exact user input as evidence, explain briefly, give one actionable tip. Otherwise score null, evidence null, rationale "Not enough info". Goal clarity uses the user goal. Question quality requires user-authored questions in raw notes, never AI prep questions. Continuity requires actual mention of prior context in notes. Follow-through is determined separately from previous action completion records; return null for it.';

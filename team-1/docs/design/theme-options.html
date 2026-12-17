@@ -1,0 +1,425 @@
+<title>FridgePal Theme Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito:wght@600..900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..700&display=swap">
+<style>
+/* Layout: four phone screens of the same Home screen, side by side, each with a spec card underneath.
+   Page chrome stays neutral so the four skins carry all the identity. */
+:root {
+  --page: #EEEEF0;
+  --page-ink: #1D1D22;
+  --page-muted: #6C6C76;
+  --page-line: #D9D9DF;
+  --page-card: #FFFFFF;
+  --bezel: #16161A;
+  --chrome-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #141417; --page-ink: #ECECF0; --page-muted: #9A9AA6; --page-line: #2C2C33; --page-card: #1D1D22; --bezel: #050506; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --page: #141417; --page-ink: #ECECF0; --page-muted: #9A9AA6; --page-line: #2C2C33; --page-card: #1D1D22; --bezel: #050506; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--page-ink); font-family: var(--chrome-font); }
+.wrap { max-width: 1560px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.intro { display: grid; gap: 10px; max-width: 760px; margin-bottom: 36px; }
+.intro .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--page-muted); }
+.intro h1 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+.intro p { margin: 0; color: var(--page-muted); font-size: 15px; line-height: 1.55; max-width: 65ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px 28px; justify-items: center; }
+.col { display: grid; gap: 18px; width: 100%; max-width: 360px; align-content: start; }
+
+/* Phone frame */
+.phone { width: 340px; max-width: 100%; height: 724px; margin: 0 auto; border-radius: 50px; padding: 9px; background: var(--bezel); box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+.screen { position: relative; height: 100%; border-radius: 42px; overflow: hidden; isolation: isolate; }
+.sb { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px 0 30px; font: 600 14px/1 var(--chrome-font); position: relative; z-index: 3; }
+.sb .island { position: absolute; left: 50%; top: 10px; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #000; }
+.sb .ic { display: flex; gap: 5px; align-items: center; }
+.sb .ic i { display: block; width: 16px; height: 9px; border-radius: 2.5px; border: 1.5px solid currentColor; position: relative; }
+.sb .ic i::after { content: ""; position: absolute; inset: 1px; right: 4px; background: currentColor; border-radius: 1px; }
+.sb .ic b { display: block; width: 15px; height: 9px; background: linear-gradient(90deg, currentColor 0 18%, transparent 18% 27%, currentColor 27% 45%, transparent 45% 55%, currentColor 55% 73%, transparent 73% 82%, currentColor 82%); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+
+/* Spec card under each phone */
+.spec { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.spec header { display: flex; align-items: baseline; gap: 10px; }
+.spec .num { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--page-muted); letter-spacing: .08em; }
+.spec h2 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.spec .tag { margin-left: auto; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--page-muted); border: 1px solid var(--page-line); border-radius: 99px; padding: 3px 8px; white-space: nowrap; }
+.spec p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--page-muted); }
+.spec dl { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 8px 12px; font-size: 13px; }
+.spec dt { color: var(--page-muted); }
+.spec dd { margin: 0; min-width: 0; }
+.sw { display: flex; gap: 6px; flex-wrap: wrap; }
+.sw span { width: 26px; height: 26px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.25); }
+.spec ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; display: grid; gap: 2px; }
+.kit { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px; border-radius: 12px; }
+
+
+/* ============ SHARED LAYOUT · the pixel-art Home screen, structure only ============ */
+.ph-head { display: flex; align-items: center; gap: 10px; padding: 6px 18px 0; min-height: 52px; }
+.ph-house { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ph-house svg { flex: none; }
+.ph-streak { display: flex; align-items: center; justify-content: center; gap: 5px; position: relative; flex: none; }
+.ph-av { position: relative; display: grid; place-items: center; flex: none; }
+.ph-lv { position: absolute; white-space: nowrap; }
+.ph-tabs { display: flex; margin: 12px 18px 0; }
+.ph-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 52px; }
+.ph-chips { display: flex; gap: 7px; padding: 10px 18px 0; overflow: hidden; }
+.ph-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ph-chip i { font-style: normal; }
+.ph-fridge { margin: 10px 18px 0; height: 386px; display: flex; flex-direction: column; overflow: hidden; }
+.ph-fh { display: flex; justify-content: space-between; align-items: center; flex: none; }
+.ph-sort { display: inline-flex; align-items: center; gap: 5px; }
+.ph-sort svg { width: 12px; height: 12px; }
+.ph-in { flex: 1; overflow: hidden; min-height: 0; }
+.ph-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ph-tile { display: grid; justify-items: center; align-content: center; gap: 3px; position: relative; min-width: 0; }
+.ph-art { display: grid; place-items: center; }
+.ph-art svg, .ph-art img, .ph-art .pa, .ph-art .pa svg { display: block; width: 100%; height: 100%; }
+.ph-n { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-dot { position: absolute; }
+.ph-foot { display: flex; justify-content: space-between; flex: none; }
+.ph-cta { position: absolute; left: 18px; right: 18px; bottom: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
+
+/* ============ THEME 1 · PIXEL ART (current) ============ */
+.t-px { --cream: #FFF6E5; --paper: #FFFCF4; --ink: #2B2B3A; --muted: #716F78; --mint: #BDE8D4; --sky: #CDE7F7; --pink: #F2CBD5; --yellow: #FFD447; --red: #F2545B; --orange: #FF9A3C; --shelf: #E7D9BE; --b-today: #FF8D91; --b-urgent: #FFBD71;
+  background: var(--cream); color: var(--ink); }
+.t-px .ph-house { font: 11px/1.45 "Press Start 2P", monospace; text-transform: uppercase; max-width: 120px; flex-wrap: wrap; gap: 0 6px; }
+.t-px .ph-streak { height: 30px; padding: 0 8px; background: var(--yellow); border: 2px solid var(--ink); font: 9px "Press Start 2P", monospace; }
+.px-flame { width: 12px; height: 14px; background:
+  linear-gradient(var(--red), var(--red)) 4px 0/4px 4px no-repeat,
+  linear-gradient(var(--red), var(--red)) 0 4px/12px 6px no-repeat,
+  linear-gradient(var(--orange), var(--orange)) 2px 10px/8px 4px no-repeat; }
+.t-px .ph-av { width: 46px; height: 46px; border-radius: 50%; background: var(--mint); border: 3px solid var(--ink); }
+.t-px .ph-lv { right: -8px; bottom: -6px; background: var(--ink); color: var(--yellow); font: 6px "Press Start 2P", monospace; padding: 2px 3px; }
+.px-sprout { width: 22px; height: 18px; background: #63BD91; border: 2px solid var(--ink); border-radius: 9px 9px 6px 6px; position: relative; top: 3px; }
+.px-sprout::before { content: ""; position: absolute; left: 7px; top: -9px; width: 3px; height: 7px; background: var(--ink); }
+.px-sprout::after { content: ""; position: absolute; left: 4px; top: 4px; width: 3px; height: 3px; background: var(--ink); box-shadow: 7px 0 0 var(--ink); }
+.t-px .ph-tabs { gap: 3px; padding: 3px; background: var(--shelf); border: 2px solid var(--ink); border-radius: 10px; }
+.t-px .ph-tab { border-radius: 7px; min-height: 50px; }
+.t-px .ph-tl { font: 7px "Press Start 2P", monospace; text-transform: uppercase; color: var(--muted); }
+.t-px .ph-tab.on { background: #fff; border: 2px solid var(--ink); }
+.t-px .ph-tab.on .ph-tl { color: var(--ink); }
+.t-px .ph-bd { font: 5.5px "Press Start 2P", monospace; text-transform: uppercase; padding: 3px 4px; border: 2px solid var(--ink); background: var(--b-today); }
+.t-px .ph-bd.ct { background: var(--yellow); }
+.t-px .ph-chip { min-height: 34px; padding: 0 11px; border: 2px solid var(--ink); border-radius: 18px; font: 18px/1 "VT323", monospace; }
+.t-px .ph-chip i { opacity: .7; }
+.t-px .ph-chip.c1 { background: var(--sky); } .t-px .ph-chip.c2 { background: var(--mint); } .t-px .ph-chip.c3 { background: var(--pink); }
+.t-px .ph-chip.on { background: var(--ink); color: var(--cream); }
+.t-px .ph-fridge { border: 2.5px solid var(--ink); border-radius: 21px 21px 13px 13px; background: var(--sky); }
+.t-px .ph-fh { background: #E4F3FA; color: #4A6976; padding: 8px 12px; border-bottom: 2.5px solid var(--ink); font: 9px "Press Start 2P", monospace; text-transform: uppercase; }
+.t-px .ph-sort { font-size: 6.5px; color: var(--ink); background: #fff; border: 2px solid var(--ink); padding: 4px 5px; }
+.t-px .ph-in { background: #EFF9FA; margin: 0 8px; padding: 6px 6px 0; border-left: 2.5px solid var(--ink); border-right: 2.5px solid var(--ink); }
+.t-px .ph-lbl { font: 7px "Press Start 2P", monospace; text-transform: uppercase; color: var(--muted); padding: 2px 2px 6px; }
+.t-px .ph-lbl.hot { color: #C93A2F; }
+.t-px .ph-lbl.later { padding-top: 10px; }
+.t-px .ph-shelf { padding-bottom: 6px; margin-bottom: 6px; border-bottom: 4px solid #9CC8D5; }
+.t-px .ph-tile { background: var(--paper); border: 2px solid var(--ink); border-radius: 6px; padding: 5px 3px 6px; gap: 2px; }
+.t-px .ph-art { width: 34px; height: 34px; } .t-px .ph-art img { image-rendering: pixelated; }
+.t-px .ph-n { font: 16px/1 "VT323", monospace; }
+.t-px .ph-b { font: 5.5px "Press Start 2P", monospace; text-transform: uppercase; padding: 3px; border: 1.5px solid var(--ink); }
+.t-px .crit .ph-b { background: var(--b-today); } .t-px .soon .ph-b { background: var(--b-urgent); }
+.t-px .ph-dot { top: 4px; right: 4px; width: 6px; height: 6px; border: 1.5px solid var(--ink); }
+.t-px .crit .ph-dot { background: var(--red); } .t-px .soon .ph-dot { background: var(--orange); }
+.t-px .ph-tile.crit, .t-px .ph-tile.soon { animation: px-wob 2.4s steps(1) infinite; }
+.t-px .ph-tile.tn1 { animation-delay: .4s; } .t-px .ph-tile.tn2 { animation-delay: .9s; } .t-px .ph-tile.tn3 { animation-delay: 1.3s; }
+@keyframes px-wob { 0%,72% { transform: rotate(0) } 76% { transform: rotate(-4deg) } 82% { transform: rotate(4deg) } 88% { transform: rotate(-2deg) } }
+.t-px .ph-empty { border: 2px dashed #9CC8D5; border-radius: 6px; }
+.t-px .ph-foot { height: 22px; background: #B6DCE9; border-top: 2.5px solid var(--ink); padding: 0 22px; }
+.t-px .ph-foot i { width: 24px; height: 8px; background: var(--ink); align-self: end; }
+.t-px .ph-cta { height: 54px; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); font: 11px "Press Start 2P", monospace; text-transform: uppercase; gap: 8px; }
+.t-px .ph-cta:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+
+/* ============ THEME 2 · PAPER (light) + THEME 4 · PAPER DARK ============ */
+/* Newsprint / museum-label look: paper grain, rules instead of boxes, square corners, no shadows. */
+.t-neo { --paper: #FFFFFF; --ink: #141414; --ink-2: #464646; --ink-3: #8A8A8A; --rule: #141414; --hair: rgba(20,20,20,.18); --accent: #D9261C; --on-accent: #FFFFFF; --alert: #D9261C;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .08  0 0 0 0 .08  0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  font-family: "Inter", -apple-system, sans-serif; color: var(--ink); background: var(--grain), var(--paper); }
+.t-neo.dk { --paper: #141414; --ink: #EDEDED; --ink-2: #B4B4B4; --ink-3: #7A7A7A; --rule: #EDEDED; --hair: rgba(237,237,237,.18); --accent: #4D8DFF; --on-accent: #FFFFFF; --alert: #4D8DFF;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .92  0 0 0 0 .92  0 0 0 0 .92  0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background: var(--grain), var(--paper); }
+.t-neo .riso .mis { mix-blend-mode: multiply; }
+.t-neo.dk .riso .mis { mix-blend-mode: screen; }
+.t-neo .ph-head { margin: 0 18px; padding: 6px 0 10px; border-bottom: 2px solid var(--rule); }
+.t-neo .ph-house { font: 400 31px/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.01em; }
+.t-neo .ph-house svg { width: 14px; height: 14px; color: var(--ink-3); margin-top: 6px; }
+.t-neo .ph-streak { height: 30px; padding: 0 9px; border: 1.5px solid var(--rule); font: 700 12px "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+.t-neo .ph-streak svg { width: 13px; height: 13px; color: var(--accent); }
+.t-neo .ph-av { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); }
+.t-neo .ring-in { font: 700 15px "Inter", sans-serif; color: var(--on-accent); }
+.t-neo .ph-lv { right: -7px; bottom: -4px; background: var(--ink); color: var(--paper); font: 700 7.5px "Inter", sans-serif; letter-spacing: .1em; padding: 2px 3px; }
+.t-neo .ph-tabs { margin-top: 0; border-bottom: 1px solid var(--rule); }
+.t-neo .ph-tab { min-height: 54px; gap: 5px; position: relative; }
+.t-neo .ph-tab + .ph-tab { border-left: 1px solid var(--hair); }
+.t-neo .ph-tl { font: 600 11px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.t-neo .ph-tab.on .ph-tl { color: var(--ink); }
+.t-neo .ph-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--accent); }
+.t-neo .ph-bd { font: 700 8.5px "Inter", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 3px 6px; background: var(--ink); color: var(--paper); }
+.t-neo .ph-bd.ct { background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 2px 6px; }
+.t-neo .ph-chips { padding-top: 12px; gap: 6px; }
+.t-neo .ph-chip { height: 30px; padding: 0 11px; border: 1px solid var(--rule); font: 500 12.5px "Inter", sans-serif; }
+.t-neo .ph-chip i { font-weight: 600; font-size: 10.5px; color: var(--ink-3); }
+.t-neo .ph-chip.on { background: var(--ink); color: var(--paper); }
+.t-neo .ph-chip.on i { color: inherit; opacity: .6; }
+.t-neo .ph-fridge { height: 390px; margin-top: 12px; border-top: 2px solid var(--rule); }
+.t-neo .ph-fh { padding: 6px 0 6px; border-bottom: 1px solid var(--hair); }
+.t-neo .ph-ft { font: italic 400 24px/1 "Instrument Serif", Georgia, serif; }
+.t-neo .ph-sort { font: 600 10.5px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.t-neo .ph-lbl { display: flex; justify-content: space-between; font: 700 9px "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); padding: 8px 0 6px; border-bottom: 1px solid var(--hair); }
+.t-neo .ph-lbl.hot { color: var(--accent); }
+.t-neo .ph-shelf { gap: 0; border-bottom: 1px solid var(--hair); }
+.t-neo .ph-shelf > * + * { border-left: 1px solid var(--hair); }
+.t-neo .ph-tile { padding: 8px 4px 9px; gap: 2px; }
+.t-neo .ph-art { width: 56px; height: 56px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.t-neo .ph-tile:hover .ph-art { transform: rotate(-6deg); }
+.t-neo .ph-n { font: 600 12px "Inter", sans-serif; letter-spacing: -0.01em; }
+.t-neo .ph-b { font: 700 8.5px "Inter", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.t-neo .crit .ph-b { color: var(--accent); }
+.t-neo .tn0.crit .ph-b { color: var(--alert); }
+.t-neo .ph-dot { top: 8px; right: 8px; width: 6px; height: 6px; background: var(--hair); }
+.t-neo .crit .ph-dot { background: var(--accent); }
+.t-neo .ph-foot { height: 6px; border-top: 3px double var(--rule); }
+.t-neo .ph-foot i { display: none; }
+.t-neo .ph-cta { height: 54px; background: var(--ink); color: var(--paper); font: 600 13px "Inter", sans-serif; letter-spacing: .14em; text-transform: uppercase; gap: 12px; transition: background .3s; }
+.t-neo .ph-cta .plus { width: 24px; height: 24px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.t-neo .ph-cta:hover .plus { transform: rotate(90deg); }
+.t-neo .ph-cta .plus svg { width: 14px; height: 14px; }
+
+/* ============ THEME 3 · PLAY MODE ============ */
+.t-pl { --blue: #2B59FF; --coral: #FF6B57; --orange: #FF9F1C; --pink: #FF7AC6; --yellow: #FFD23F; --purple: #8B5CF6; --ink: #1A1446; --base: #FFF7E8;
+  background: var(--base); color: var(--ink); font-family: "Nunito", system-ui, sans-serif; }
+.t-pl .ph-house { font: 800 21px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.035em; gap: 7px; }
+.t-pl .chev { width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); display: grid; place-items: center; }
+.t-pl .chev svg { width: 12px; height: 12px; }
+.t-pl .ph-streak { width: 52px; height: 52px; }
+.t-pl .ph-streak .burst { position: absolute; inset: 0; width: 100%; height: 100%; animation: pl-spin 14s linear infinite; }
+.t-pl .ph-streak .num { position: relative; font: 800 19px "Bricolage Grotesque", sans-serif; }
+@keyframes pl-spin { to { transform: rotate(360deg); } }
+.t-pl .ph-av { width: 46px; height: 46px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.t-pl .ph-av svg { width: 34px; height: 34px; }
+.t-pl .ph-lv { right: -12px; bottom: -7px; background: var(--pink); font: 900 9.5px/1 "Nunito", sans-serif; padding: 3px 6px; border-radius: 99px; border: 2px solid var(--ink); transform: rotate(-8deg); }
+.t-pl .ph-tabs { gap: 10px; }
+.t-pl .ph-tab { gap: 5px; min-height: 54px; border-radius: 16px; background: #fff; border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.t-pl .ph-tab:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.t-pl .ph-tab.on { background: var(--yellow); }
+.t-pl .ph-tl { font: 900 13.5px "Nunito", sans-serif; }
+.t-pl .ph-bd { font: 900 10px/1 "Nunito", sans-serif; color: #fff; background: var(--coral); padding: 4px 7px; border-radius: 99px; text-transform: uppercase; }
+.t-pl .ph-bd.ct { background: var(--purple); }
+.t-pl .ph-chips { padding-top: 14px; }
+.t-pl .ph-chip { height: 34px; padding: 0 12px; border-radius: 99px; border: 2.5px solid var(--ink); font: 800 13px "Nunito", sans-serif; }
+.t-pl .ph-chip i { font-weight: 900; opacity: .6; }
+.t-pl .ph-chip.c1 { background: #C2D3FF; } .t-pl .ph-chip.c2 { background: #B9F0C9; } .t-pl .ph-chip.c3 { background: #FFC4E3; }
+.t-pl .ph-chip.on { background: var(--ink); color: #fff; }
+.t-pl .ph-fridge { height: 370px; margin-top: 12px; background: var(--blue); border: 2.5px solid var(--ink); border-radius: 30px 30px 22px 40px; box-shadow: 0 6px 0 var(--ink); }
+.t-pl .ph-fh { padding: 9px 14px 9px 16px; }
+.t-pl .ph-ft { font: 800 20px "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; color: #fff; }
+.t-pl .ph-sort { background: var(--yellow); border: 2px solid var(--ink); border-radius: 99px; padding: 4px 9px; font: 900 11px "Nunito", sans-serif; transform: rotate(3deg); }
+.t-pl .ph-in { background: var(--base); margin: 0 8px; padding: 8px 8px 0; border-radius: 20px 20px 12px 12px; border: 2.5px solid var(--ink); border-bottom: 0; }
+.t-pl .ph-lbl { font: 800 13px "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; padding: 0 2px 6px; opacity: .6; }
+.t-pl .ph-lbl.hot { color: var(--coral); opacity: 1; }
+.t-pl .ph-lbl.later { padding-top: 2px; }
+.t-pl .ph-shelf { gap: 7px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 5px solid var(--yellow); }
+.t-pl .ph-tile { padding: 8px 2px 6px; gap: 3px; }
+.t-pl .ph-art { width: 54px; height: 54px; filter: drop-shadow(2px 4px 0 rgba(26,20,70,.85)); }
+.t-pl .ph-n { font: 800 13px/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
+.t-pl .ph-b { position: absolute; top: 2px; right: 0; z-index: 2; font: 900 8.5px/1 "Nunito", sans-serif; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--ink); padding: 4px 6px; border-radius: 99px; transform: rotate(8deg); }
+.t-pl .crit .ph-b { background: var(--coral); border: 2px solid var(--ink); padding: 3px 5px; }
+.t-pl .tn0.crit .ph-b { background: var(--purple); }
+.t-pl .ph-dot { display: none; }
+.t-pl .ph-tile.crit .ph-art { animation: pl-bob 1.8s ease-in-out infinite; }
+.t-pl .ph-tile.tn1 .ph-art { animation-delay: .3s; } .t-pl .ph-tile.tn2 .ph-art { animation-delay: .6s; } .t-pl .ph-tile.tn3 .ph-art { animation-delay: .9s; }
+@keyframes pl-bob { 50% { transform: translateY(-3px) rotate(-5deg); } }
+.t-pl .ph-empty { width: 46px; height: 46px; justify-self: center; align-self: center; border: 2.5px dashed rgba(26,20,70,.22); border-radius: 50%; }
+.t-pl .ph-foot { height: 20px; padding: 0 26px; }
+.t-pl .ph-foot i { width: 30px; height: 9px; background: var(--ink); border-radius: 0 0 8px 8px; align-self: flex-end; }
+.t-pl .ph-cta { height: 60px; border-radius: 22px; background: var(--coral); color: #fff; border: 2.5px solid var(--ink); box-shadow: 0 6px 0 var(--ink); font: 800 20px "Bricolage Grotesque", sans-serif; letter-spacing: -0.01em; transition: transform .12s, box-shadow .12s; }
+.t-pl .ph-cta:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
+.t-pl .ph-cta .plus { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--coral); display: grid; place-items: center; font-size: 22px; line-height: 1; }
+
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="riso" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+  <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="grain"/>
+  <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.42" result="speck"/>
+  <feComposite in="rough" in2="speck" operator="in"/>
+</filter>
+<pattern id="ht" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.6" cy="1.6" r="1" fill="#1C1A16"/></pattern>
+<pattern id="htf" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><circle cx="1.2" cy="1.2" r=".55" fill="#1C1A16"/></pattern>
+<pattern id="htw" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="1.5" cy="1.5" r=".8" fill="#FBF7EE"/></pattern>
+</defs></svg>
+  <header class="intro">
+    <div class="eyebrow">FridgePal · theme exploration · draft 5</div>
+    <h1>Four skins, one Home screen</h1>
+    <p>All four phones use the original pixel-art layout piece for piece: household name, streak and level, the two tabs, category chips, the fridge with three items per shelf, and the Add food button. What changes is the type, line weight, icons, how containers and buttons are drawn, and the colour. The data is the same everywhere: 22 items, 7 due in the next two days, a 6-day streak, level 4.</p>
+  </header>
+
+  <div class="grid">
+    <section class="col">
+      <div class="phone"><div class="screen t-px">
+        <div class="sb"><span>9:41</span><span class="island"></span><span class="ic"><b></b><i></i></span></div>
+        <div class="ph-head">
+          <div class="ph-house"><span>Home fridge</span><span class="chev">▾</span></div>
+          <div class="ph-streak" aria-label="6 day streak"><span class="px-flame"></span><span class="num">6</span></div>
+          <div class="ph-av" aria-label="Your profile, level 4"><span class="px-sprout"></span><span class="ph-lv">LV4</span></div>
+        </div>
+        <div class="ph-tabs" role="tablist">
+          <div class="ph-tab on"><span class="ph-tl">Fridge items</span><span class="ph-bd al">7 expiring</span></div>
+          <div class="ph-tab"><span class="ph-tl">Recipes</span><span class="ph-bd ct">3</span></div>
+        </div>
+        <div class="ph-chips">
+          <span class="ph-chip on">All <i>22</i></span><span class="ph-chip c1">Dairy &amp; eggs <i>7</i></span><span class="ph-chip c2">Produce <i>7</i></span><span class="ph-chip c3">Meat <i>2</i></span>
+        </div>
+        <div class="ph-fridge">
+          <div class="ph-fh"><span class="ph-ft">Fridge</span><span class="ph-sort"><span>⇅</span><span>Use soon</span></span></div>
+          <div class="ph-in">
+            <div class="ph-lbl hot">Use soon · 7</div>
+            <div class="ph-shelf"><div class="ph-tile crit tn0"><span class="ph-dot"></span><span class="ph-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAB/klEQVR4nO3RMUoEQRCFYb2A4C1EzQVzT2RqaOqJzAVzV0w8g2BkpiMj+GAsprunet+O+39BK8sMU13/4QGsCGBGADMCmBHAjABmBDAjgBkBzAhgRgAzApgRwIwAZgQwI4AZAcwIYEaACmdnl5/Dn4nN5qF5j80v7iMCmBEgWbTQyNPj3XBOnV9cD+eoNkbVw/8NAcwI0FHJcqOFLlEbY/aBtSKAGQGSlSxU9VhuCQL8IEAyAiRby0JrEcCMAGY7EaBkuWtZ6BIlMf78cSkCjAhglhagZKFqH5ZbggBmBDBbFECXzkLbEMCMAGZdAny8/v6Pqbfnl+EcXd0eDeeIAFtCADMCmBHAjABmBEigS4wcn54M55S+S4BGusQIATrSJUZWE0AHUtEFdkE0s4rm13cJ0CiaWUXz67sEaBTNrKL59V1bAB2iRHSZNdK7E8BA704AA737XgcomaH3dwkwo/d3CTCj93dtAZQOFMlaRMm3Ij1mIECFHjMQoEKPGXYiwDbp5WsRIIFevhYBEujlaxEggV6+FgES6OVrESCBXr4WAZLpIiJZS1f6XQLMIEBHuojIagLc37wPJ2oRwIwAZgQwI4AZAcwWBVAaA+WipavZB74RoA0BzAhgRgAzApilBUA/BDAjgBkBzAhgRgAzApgRwIwAZgQwI4AZAcy+AI7irH9fG22VAAAAAElFTkSuQmCC" alt=""></span><span class="ph-n">Cheddar</span><span class="ph-b">Overdue</span></div><div class="ph-tile crit tn1"><span class="ph-dot"></span><span class="ph-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACW0lEQVR4nO3bMW4TQRyFceAOnICCwgUVBXRI1DShQUJCnACOAidASEg0pKFGooMiVQoXKXKC3CHJrDaWrP94JvbLzryN/f2KSfV2pfmKOJH88AGsCGBGADMCmBHAjABmXQMsFi+v0o9ZWi7/db2Lla4vJUCu60sJkOv6UgLkur6UALmuLyVArutL1wMc//+Tzv6OXrxOZ44AnRDgBgFGzV+6funrXAF+n1+kM/f9/bt01rWINPkDIwLUTf7AiAB1kz8wIkDd5A+MCFA3+QMjAtRN/sCoFODDj5/pnA8CmBHAjABmBDAjgNnBBWj9MbT0cbPkzZPHxX/UrexNgNaXP1ACDGoR9iJAj8sfqAEGpQizDhAvumQV4Omj03TWnV0+S6dm1wDbKP2euEsYeRhtE2B1+QMCjORhdFuA9csfEGAkDyMCaORhVAsQL39AgJE8jEoBNl3+gAAjeRgRQCMPIwJo5GFEAI08jHYNcB+1+AtZHkYE0MjDiAAaeRjtGuDr8jid8/RpcZTOHAE6IYAZAcwIYEYAs4MO8GXxPJ19fF6epDNHgE4IsAEBRK0DvPr1LZ2av28/pjNHgA0IICKARh5GBNDIw4gAGnkYEUAjDyMCaORhRACNPIwIoJGHEQE08jAigEYeRgTQyMOodYAWCLABAUQE0MjDaKoAc0AAMwKYEcCMAGYEMDuIAPcRAcwIYEYAMwKYEcBsrwJs8z3hFu7y3WMCTIAANwgwkocRATTyMCKARh5GBNDIw6gU4BAQwIwAZgQwI4AZAcxmEQAaApgRwIwAZgQwI4DZNfKyP44wjBGeAAAAAElFTkSuQmCC" alt=""></span><span class="ph-n">Half &amp; half</span><span class="ph-b">Today</span></div><div class="ph-tile crit tn2"><span class="ph-dot"></span><span class="ph-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACuUlEQVR4nO3coY4UTRTFcXDwBCQYxMoVhASFQqMJgvAG4HgIDEheAYVGo8BgECtXYEjwJLtut7Kz6Zyk+/bUnbpVp3rq/ER/k8lkpvr8k9kvWbJ378jM6emzq/SfG2dnP6puVPXNt0oByBSADAN4eYO5XjwKBSBTAIKS0S05Mfa+YBQKQKYAZG9fnCwG+P7nQbqWs2IsPjkiBSBTAAJrdMvnb+eLe+X8/FCABQpApgAE3tEt+LMBx/XGmB6MQgHIFIBMAcgUgEwByC5+v5wGunfyPl133r16k67rcPRfXx6m687T13/TdQfHtWLga6YHo1AAMgUgu/r/c3EUhDE+fniSruu8AdD04lEoAJkCdCQnxuX5p3TNhzFyKMAeClCRAnTEilEjAP6cmB6MTgHIFIAgavT7j79OO+b8r6cC3FIAMgUgiwpgfe/j0BgGn58ejEgByBSgI/h7ghze732kAAsUgEwBCHJGx+9369eQOXB0tPjkKBSATAEIcka3RH3vo8Unj5kCkClAIyVDoxqjo70v2CoFIFMAgh5GRwpwIAU4kAIQbHF05HpxjxSATAEaiRoalYzuHdoS8iYtKACZAhAc6+go/A0jKQCZAhBEjY6/MsThehgdVX3zQygAmQIQRI2O3++ot9FRsw9aowBkCtBI1NAIR/cOjVqOjpp+qALMNf1QBZir/qG9jc4a2lL9MAqwrvphFGBd2GFwCPxn3CVKhka9jY7CDoYDKUC+sIPhQAqQz30wHCJqaFQyes9DW9wHxlEUoJz7wDiKApRzH9ga5fmjf+k65/2zj15bHB25D68AsdyHV4BYRYf3/i1+/OPXURTAQQHmig6vAOXch/eObvHG2PrQFvdNKUAs900pQCz3TbUMcKyjI/cNKkAs9w0qQKyiG/TGsEYfYWhL0Y0rQLmiG1eActdwBxvoXcniMgAAAABJRU5ErkJggg==" alt=""></span><span class="ph-n">Bananas</span><span class="ph-b">Today</span></div></div><div class="ph-shelf"><div class="ph-tile crit tn3"><span class="ph-dot"></span><span class="ph-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACoklEQVR4nO3cIY/UYBCAYTAoSPCgMIg7DDkDJAhwCCwehwSDISEkGAxIfgMWQVAIElArCNwKDAoMgnDBYWAmXxMm6baZtvN1WvI+Ys5Ne/OKvTV3/BhSESAZAZIRIBkBkhEg2SoD7O1d/iM/Wrbb96v7fVb3wooAyQiQwB798PCdzLb9/Ssyi7XEWMVLKgIkI8BM7KGtrqP//vVZZtvFS7dlti0tzKJeRhEgGQES2KN3HdrqOnqXE6fOyyyW9jmR/gKKAMkIkMBz9KGHHsp+TmTFSHmoIkCR8lBFgGLWh9qjv3zxUOZy3Lz1SGYxZ4zZHqQI0DbbgxQB2qo/aMlH7zJnjKrLFQH6VV2uCNCvynJ7dPsnpv0WumRPnz+TWdy7c1dmUSNG+EJFAL/whYoAfuELVVeA7z+OZC7fh+2/b+AESECAZARIRoBkBEhGgGQESEaAZATY4drVGzL93rx9JXMcAuxAgAEI4Be+UEUFsEffPDgn0+/g8ReZxdAYBGgQYCQC+IUvVFMCeI5+tPko0+/665MyC08MAjQIMBIB/MIXqqEBahy9iycGAXYgwAAE8AtfqDwB5jy6tfn2U2Zx/9NZmYWNQYAGAUYigF/4QjUlQI2jWwRoEKAIX6gI4Be+UBHAL3yhIoBf+EJFAL/whWpogCcXvsosDs6cllkPARoEKMIXKgL4hS9UUwJYUTHs0S0CNAgQjAB+4QuVJ4DliRGl6+gWASoiwA4ECDY0gFUjhufoFgEaBBiJAH7hC9WUAJaNMYXn6BYBGgQYiQB+4QtVVIAsBEhGgGQESEaAZARIRoBkBEhGgGT/VQD7LyDXiADJCJCMAMkIkIwAyVYZwLIx1qjG0a2qyxUB+lVdrgjQr+pyRYB+VZcrAvSrulwRoN9fI8nUnfJb9ecAAAAASUVORK5CYII=" alt=""></span><span class="ph-n">Orange juice</span><span class="ph-b">Today</span></div><div class="ph-tile soon tn0"><span class="ph-dot"></span><span class="ph-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACIklEQVR4nO3RIVIkQRCF4V2zbs+xArcOkAQX4QZYDoDlBlyEQAIOh+AcOAxUxLR4UUz2ZFfVzGOY/xPVER1VKfL//QtWBDAjgBkBzAhgRgAzApgRwIwAZgQwI4AZAcxSAY6OTj7KBx1eXh7X7nrtzxoB+hHAbFiAu4e7ciLj/PS8nCsEMCCAGQHMCGBGADMCmBHAjABmWwmANgQwI4BZVwClMc6ub8oJdX91Wc6VaOlq44UaAeYRwIwAZgQwI4AZAcwIYEYAs50GwDwCmBHAjABmBDAjgNlWAkSiMM9Pt+X8Gf4fX5Tzq8yiI80PawRo0/ywRoA2zQ9rrgB//v4r57z3t9dy9iPAGgSYEKBN88M5GiMTYOkSM/cjOmcpDdCzdDVkSI0AeUOG1AiQN2RITQMojdGzxB5LA+jSFQEaEWBCgJUhQ2rfOUAkCkOAHSGA2cEFUN85BgEMCGB2cAEirjAEmBCgEQHyhgyp9QToWbouTmVmRm8JsEC0xMzM6C0BFoiWmJkZvT2IAJkFRXRxmTl6P4MAG+hCM3P0fgYBNtCFZubo/QwCbFEmBgG2iAATAgwWBVA9MXRxmfsRnaOipSsCTDL3IzpHEWADXVzmfkTnqL0PoKIYUYAemRjR0lUUYNTS1fCBNQLMGz6wRoB5wwfWdhlgFAKYEcCMAGYEMCOA2UEE2EcEMCOAGQHMCGBGALO9DIB5BDAjgBkBzAhgRgCzT+jLc3+woXk6AAAAAElFTkSuQmCC" alt=""></span><span class="ph-n">Cottage ch.</span><span class="ph-b">1 day</span></div><div class="ph-tile soon tn1"><span class="ph-dot"></span><span class="ph-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADgElEQVR4nO3aIYtUXxjH8RGMgkWbygaDsEGTYWFMKoLR6DswCYJBswZBMPkOjEZB1OTABpOGBYNhUZsWwSi45+Gc8GPufe6c555z5rmz8/uE8y/nPnfm+YbZP3hiRq4YwBkDOGMAZwzgjAGcMYAzBnDGAM4YwBkDOGMAZwzgjAGcMYCzyQXY3d37H/7TzMHB/qS+86Q+jGAAZwywJtqiH7+5Hs52ntz+EM4urzAuLxUMELm8VDBA1PylJYtefP0Wznbmly6GM/IK03S4YIBhTYcLBhjWZDgufQqLttLCtIhRfaBggHzVBwoGyFdtYM7SSxb98cHhzOLa851ZbfgZasWoMkQwwDhVhggGGKdoSIul45dEbz89C2f0dPEynF2P5vfCGd26+jCcXSVhvuz/DGf05/W/cEYlMUY/KBggYoCEAZKSpeOiNVoA/PMRzc/eDGeEYUpi4GdmgIQBEgbIZ35QWzrKCYBfQFv64te7cHZp87UAGvy/XGuMWr8HpsuCASIG6LHVAbSloJKlI+1d1gCoJAZ+LwYYiQESBuihLR1pS8EPh0vHPyWti9PeVTLn+4+/4YwOX/wOZ5QTo+T3YOUFwQDDGCApmbORAfALaHICoJwlau+t9az194ABklrPMsAK2ntrPbvxAbSlI/xzU5uDS0Gt7796/zmcUc7vAQMkte4zQKItqPX9YxsAl67RZuKyat3RMEAPXFytOxoG6IGLq3VHc6wC7Nw/E87o7o0r4cynzbfKWTpigESbb8UACQN0rbwgvAIg7V2akqUjBki0d2kYIGGAYSsvCGsAhDHw2RLae61LRxggZ+mIARIG6MEAw1ZeEBjg9J2T4Ywu750L5zAM0Pr3gAF6MMCwlRcEAwzbyADIGqNWAFw6ygmAS0cMYMAACQMYtI6BtDDWANqiUc7SEQawLh2ZLgsGiBigx1YHQC1ioAvnT4WzC/99Z46SpSMGSBggYYB8psvLWsRAWhhrAFw08lo6Gv2gYICIAZKtDoBKYiAtjLY4631NztIRAyTW+xoGSKwLtd7XbEwAZI2BrGFq0RaNWiwdVRkiGGCcKkMEA4xTZciykhhT0HrpqPpAwQD5qg8UDJCv+sBlWgzkFUZbNGqxdNR0uGCAYU2HCwYY1nT4spwYU9B66WhtLxIM0LW2FwkG6Frbi4Z4hVnnojXuH0AwgLNtDnAEuTOyrIOiQdoAAAAASUVORK5CYII=" alt=""></span><span class="ph-n">Spinach</span><span class="ph-b">1 day</span></div></div><div class="ph-shelf"><div class="ph-tile soon tn2"><span class="ph-dot"></span><span class="ph-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAC9UlEQVR4nO3ZsWpUURDGcX0C7RUDthsL04iKbTotbGzEwucQRPBJxMbGQjtbUbDRwqSwjGiv2NnowNniI5u5mblnJnPu8v2KIyw3e+acP7hmPX+OSjFAMQYoxgDFGKAYAxRjgGIMUIwBijFAMQYoxgDFGKAYAxRjgGLpAVarW//kj1CHhx/T5z4r6QdhgGnpB2GAaWEH0S7608u7ssa68fCtrJuWGCZsYAaYJ2xgBpina2C8dMtF/3z3XtZYl/bvyNpgmKXE6BqSAfp1DckA/dxDWi4946K97r/4JWszcgz3YAwQyz0YA8RyD6YFGOHSNSPHcA/DALHcwzBALNMw2qWjkQN8/noka/P8ywVZmxFimAZggDymARggj2kALcDIl64Z7fPANAAD5DENwAB5TANggCfXf8va7F3bkXVZRvs8MG3KAHlMmzJAHtOmDJDHtCkD5DFtygB53JsuPQYDFGOAYgxQjAGKMUCxxQdAo8XAL9rQ60cXZW0YIBEDrDGAXdemWgCUHQMv/eDgg6ybdndvy9rgnAwQgAHW8GCIAaaFbWqJgXrCWC79759vsm7au/lY1qbq0lHYAAwwT9gADDBP2AAYAFliWODf129ePZW1ubral7XRLh39+H4ka3PvwTNZm6oYYZsywDxhmzLAPCmbajFQTxgtxuUrO7LajfB5kLIpA9ilbMoAdumbWmJYYDAtAFpKjPSNGGBa+kYMMO3MNjquJwxeEL5PdgzcC+EzXrN/sJd2GAs8ML4PAzhoh7HAA+P7MEAiPDweGF9HPTG035a1L/7w/xtwNgvXw5XwovGQ+DpigGB40XhIfB0xQIGeGN5L17740z4/NKc+sCQMUIwBBuKN0XPpSAupxTjxxW3AAMUYYCBaDBR16YgB1higGAMMBGNUXTo69YFtwwDFGKAYBsB/kuJvxRrLpSMGOAEDFGOAYloAr55LR66HtwEDFGOAgXhjRF06mv2D24ABijFAMQzg1XPpKORNlooBio0Q4D+mbn6ONHmdcQAAAABJRU5ErkJggg==" alt=""></span><span class="ph-n">Chicken</span><span class="ph-b">1 day</span></div><div class="ph-empty"></div><div class="ph-empty"></div></div>
+            <div class="ph-lbl later">Later · 15</div>
+          </div>
+          <div class="ph-foot"><i></i><i></i></div>
+        </div>
+        <div class="ph-cta" role="button" tabindex="0"><span>+</span><span>Add food</span></div>
+      </div></div>
+      <div class="spec">
+        <header><span class="num">01</span><h2>Pixel Art</h2><span class="tag">Current</span></header>
+        <p>The app as it ships today, and the layout every other theme follows.</p>
+        <dl>
+          <dt>Type</dt><dd><span style="font:9px 'Press Start 2P',monospace">PRESS START</span> + <span style="font:19px 'VT323',monospace">VT323</span></dd>
+          <dt>Lines</dt><dd>2–3px ink outlines, square corners on badges</dd>
+          <dt>Icons</dt><dd>Pixel sprites, block flame, text glyphs</dd>
+          <dt>Containers</dt><dd>Drawn fridge with framed shelves and feet</dd>
+          <dt>Buttons</dt><dd>Yellow block with a hard 5px drop, stepped press</dd>
+          <dt>Palette</dt><dd class="sw"><span style="background:#FFF6E5"></span><span style="background:#2B2B3A"></span><span style="background:#FFD447"></span><span style="background:#CDE7F7"></span><span style="background:#BDE8D4"></span><span style="background:#FF8D91"></span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="phone"><div class="screen t-neo">
+        <div class="sb"><span>9:41</span><span class="island"></span><span class="ic"><b></b><i></i></span></div>
+        <div class="ph-head">
+          <div class="ph-house"><span>Home fridge</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="ph-streak" aria-label="6 day streak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4.2 3-6 .5 2 1.5 3 3 3-1-3 0-5.5 0-8z"/></svg><span class="num">6d</span></div>
+          <div class="ph-av" aria-label="Your profile, level 4"><span class="ring-in">4</span><span class="ph-lv">LV4</span></div>
+        </div>
+        <div class="ph-tabs" role="tablist">
+          <div class="ph-tab on"><span class="ph-tl">Fridge items</span><span class="ph-bd al">7 expiring</span></div>
+          <div class="ph-tab"><span class="ph-tl">Recipes</span><span class="ph-bd ct">3</span></div>
+        </div>
+        <div class="ph-chips">
+          <span class="ph-chip on">All <i>22</i></span><span class="ph-chip c1">Dairy &amp; eggs <i>7</i></span><span class="ph-chip c2">Produce <i>7</i></span><span class="ph-chip c3">Meat <i>2</i></span>
+        </div>
+        <div class="ph-fridge">
+          <div class="ph-fh"><span class="ph-ft">Fridge</span><span class="ph-sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4.5 7.5M8 4l3.5 3.5M16 20V4M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg><span>Use soon</span></span></div>
+          <div class="ph-in">
+            <div class="ph-lbl hot">Use soon · 7</div>
+            <div class="ph-shelf"><div class="ph-tile crit tn0"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M10 66L84 30l26 26z" fill="#E7B947"/><path d="M10 66h100v30H10z" fill="#D8962C"/><path d="M10 66h100v30H10z" fill="url(#ht)" opacity=".32"/><path d="M70 40l14-10 26 26H90z" fill="url(#ht)" opacity=".25"/><ellipse cx="34" cy="80" rx="7" ry="6" fill="#A86A18"/><ellipse cx="64" cy="86" rx="4.5" ry="4" fill="#A86A18"/><ellipse cx="92" cy="77" rx="7.5" ry="6" fill="#A86A18"/><ellipse cx="68" cy="50" rx="6" ry="2.6" fill="#C58E26"/><ellipse cx="44" cy="58" rx="4" ry="1.8" fill="#C58E26"/><g class="mis" transform="translate(2.2 1.6)"><path d="M10 66h100" stroke="#C8462E" stroke-width="2"/></g></g></svg></span><span class="ph-n">Cheddar</span><span class="ph-b">Overdue</span></div><div class="ph-tile crit tn1"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M34 34l10-20h34l-10 20z" fill="#E9E2D2"/><path d="M68 34l10-20 12 20z" fill="#9FB4D9"/><rect x="34" y="34" width="34" height="74" fill="#C9D6EC"/><path d="M68 34h22v74H68z" fill="#8EA6D2"/><path d="M68 34h22v74H68z" fill="url(#ht)" opacity=".35"/><rect x="34" y="62" width="34" height="28" fill="#E0674A"/><path d="M68 62h22v28H68z" fill="#B94A33"/><path d="M34 62h34v28H34z" fill="url(#ht)" opacity=".18"/><circle cx="51" cy="76" r="7" fill="#F3ECDD"/><g class="mis" transform="translate(2.2 1.6)"><path d="M34 34h56v74H34z M34 34l10-20h34l12 20" fill="none" stroke="#2F5DA8" stroke-width="1.6"/></g></g></svg></span><span class="ph-n">Half &amp; half</span><span class="ph-b">Today</span></div><div class="ph-tile crit tn2"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path transform="translate(-8 14) rotate(6 60 60)" d="M20 30c2 34 26 62 66 62 8 0 10-7 3-9-30-6-50-26-56-55-1-5-13-6-13 2z" fill="#CF9A26"/><path d="M28 24c10 32 34 52 70 54 7 0 8 7 1 9-36 6-66-18-80-58-2-6 7-10 9-5z" fill="#ECC24B"/><path d="M22 34c6 30 30 52 64 56 6 0 4 4-2 4-34-2-58-28-62-60z" fill="url(#ht)" opacity=".45"/><path d="M19 26l-4-10 8 2 4 7z" fill="#5E4220"/><path d="M98 83l6 2-3 5-5-2z" fill="#3E2C14"/><g class="mis" transform="translate(2.2 1.6)"><path d="M32 30c12 26 32 42 60 46" fill="none" stroke="#C8462E" stroke-width="1.4"/></g></g></svg></span><span class="ph-n">Bananas</span><span class="ph-b">Today</span></div></div><div class="ph-shelf"><div class="ph-tile crit tn3"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M14 58a46 46 0 0 0 92 0z" fill="#E2702C"/><path d="M14 58a46 46 0 0 0 92 0z" fill="url(#ht)" opacity=".42"/><ellipse cx="60" cy="58" rx="46" ry="14" fill="#F2C08A"/><ellipse cx="60" cy="58" rx="40" ry="11" fill="#EE9A4A"/><path d="M60 47v22M20 58h80M32 50l56 16M32 66l56-16M45 47.5l30 21M45 68.5l30-21" stroke="#F7DDB8" stroke-width="1.6"/><ellipse cx="60" cy="58" rx="6" ry="2.4" fill="#F7DDB8"/><g class="mis" transform="translate(2.2 1.6)"><path d="M14 58a46 46 0 0 0 92 0" fill="none" stroke="#C8462E" stroke-width="1.6"/></g></g></svg></span><span class="ph-n">Orange juice</span><span class="ph-b">Today</span></div><div class="ph-tile soon tn0"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M22 50l8 46c1 6 10 10 30 10s29-4 30-10l8-46z" fill="#BCC6D2"/><path d="M74 50h24l-8 46c-1 6-8 9-18 10z" fill="url(#ht)" opacity=".35"/><path d="M25 66h70l-2.5 14H27.5z" fill="#3E8A62"/><ellipse cx="60" cy="50" rx="38" ry="11" fill="#E9E3D4"/><circle cx="44" cy="46" r="7" fill="#F6F1E6"/><circle cx="58" cy="43" r="8" fill="#F6F1E6"/><circle cx="73" cy="46" r="7" fill="#F6F1E6"/><circle cx="52" cy="52" r="6" fill="#F6F1E6"/><circle cx="67" cy="53" r="6" fill="#F6F1E6"/><path d="M36 50c10 6 38 6 48 0v4c-12 6-36 6-48 0z" fill="url(#ht)" opacity=".3"/><g class="mis" transform="translate(2.2 1.6)"><ellipse cx="60" cy="50" rx="38" ry="11" fill="none" stroke="#2F5DA8" stroke-width="1.4"/></g></g></svg></span><span class="ph-n">Cottage ch.</span><span class="ph-b">1 day</span></div><div class="ph-tile soon tn1"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M58 110C26 98 14 62 32 30c24 8 36 38 26 80z" fill="#2F7A57"/><path d="M62 110c28-8 44-40 30-76-26 6-40 38-30 76z" fill="#4E9E6E"/><path d="M60 110C56 72 64 40 62 14c-20 16-26 52-2 96z" fill="#3D8C62"/><path d="M58 110C30 98 20 66 32 34c10 18 18 44 26 76z" fill="url(#ht)" opacity=".4"/><path d="M60 108C58 76 61 46 62 18M60 80l-11-13M61 62l9-11M60 96l15-14M44 70l-8-8M78 70l8-9" fill="none" stroke="#D9EBD6" stroke-width="1.5" stroke-linecap="round"/><g class="mis" transform="translate(2.2 1.6)"><path d="M62 110c28-8 44-40 30-76" fill="none" stroke="#1F5B8F" stroke-width="1.3"/></g></g></svg></span><span class="ph-n">Spinach</span><span class="ph-b">1 day</span></div></div><div class="ph-shelf"><div class="ph-tile soon tn2"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M50 70L28 92" stroke="#EADFC8" stroke-width="10" stroke-linecap="round"/><circle cx="22" cy="88" r="7" fill="#EADFC8"/><circle cx="30" cy="98" r="7" fill="#EADFC8"/><ellipse cx="72" cy="46" rx="34" ry="27" transform="rotate(-38 72 46)" fill="#C7733A"/><path d="M50 66c22 8 52-6 54-34 4 14 0 30-14 40-14 8-30 6-40-6z" fill="url(#ht)" opacity=".45"/><path d="M56 28c10-8 26-8 36 0" fill="none" stroke="#F0C79A" stroke-width="3" stroke-linecap="round"/><g class="mis" transform="translate(2.2 1.6)"><ellipse cx="72" cy="46" rx="34" ry="27" transform="rotate(-38 72 46)" fill="none" stroke="#C8462E" stroke-width="1.4"/></g></g></svg></span><span class="ph-n">Chicken</span><span class="ph-b">1 day</span></div><div class="ph-empty"></div><div class="ph-empty"></div></div>
+            <div class="ph-lbl later">Later · 15</div>
+          </div>
+          <div class="ph-foot"><i></i><i></i></div>
+        </div>
+        <div class="ph-cta" role="button" tabindex="0"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Add food</span></div>
+      </div></div>
+      <div class="spec">
+        <header><span class="num">02</span><h2>Paper</h2><span class="tag">New</span></header>
+        <p>A newspaper page or museum label more than an app. Clean white stock, black rules instead of boxes, square corners, no shadows, and food printed like a riso collage.</p>
+        <dl>
+          <dt>Type</dt><dd><span style="font:24px 'Instrument Serif',serif">Instrument Serif</span> + <span style="font:600 13px 'Inter',sans-serif;letter-spacing:.1em">INTER</span></dd>
+          <dt>Lines</dt><dd>2px rules under the masthead and fridge, hairline column dividers, double rule as the fridge foot</dd>
+          <dt>Icons</dt><dd>Riso prints: flat ink, halftone dots, slightly off-register second colour</dd>
+          <dt>Containers</dt><dd>None for tiles; shelves and columns made of divider lines</dd>
+          <dt>Buttons</dt><dd>Square black block with a red square +</dd>
+          <dt>Palette</dt><dd class="sw"><span style="background:#FFFFFF"></span><span style="background:#141414"></span><span style="background:#D9261C"></span><span style="background:#E7B947"></span><span style="background:#4E9E6E"></span><span style="background:#8EA6D2"></span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="phone"><div class="screen t-pl">
+        <div class="sb"><span>9:41</span><span class="island"></span><span class="ic"><b></b><i></i></span></div>
+        <div class="ph-head">
+          <div class="ph-house"><span>Home fridge</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+          <div class="ph-streak" aria-label="6 day streak"><svg class="burst" viewBox="0 0 100 100"><path fill="#FF9F1C" stroke="#1A1446" stroke-width="5" stroke-linejoin="round" d="M50 4l9 14 16-6 1 17 17 3-8 15 12 12-16 7 3 17-17-2-6 16-11-13-11 13-6-16-17 2 3-17-16-7 12-12-8-15 17-3 1-17 16 6z"/></svg><span class="num">6</span></div>
+          <div class="ph-av" aria-label="Your profile, level 4"><svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 14v-6" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/><path d="M20 9c0-5 5-7 9-6-1 5-5 7-9 6z" fill="#5CC46B" stroke="#1A1446" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="20" cy="25" rx="13" ry="11" fill="#5CC46B" stroke="#1A1446" stroke-width="3"/><circle cx="15" cy="24" r="2.2" fill="#1A1446"/><circle cx="25" cy="24" r="2.2" fill="#1A1446"/><path d="M16 29q4 3 8 0" fill="none" stroke="#1A1446" stroke-width="2.4" stroke-linecap="round"/></svg><span class="ph-lv">LV 4</span></div>
+        </div>
+        <div class="ph-tabs" role="tablist">
+          <div class="ph-tab on"><span class="ph-tl">Fridge items</span><span class="ph-bd al">7 expiring</span></div>
+          <div class="ph-tab"><span class="ph-tl">Recipes</span><span class="ph-bd ct">3</span></div>
+        </div>
+        <div class="ph-chips">
+          <span class="ph-chip on">All <i>22</i></span><span class="ph-chip c1">Dairy &amp; eggs <i>7</i></span><span class="ph-chip c2">Produce <i>7</i></span><span class="ph-chip c3">Meat <i>2</i></span>
+        </div>
+        <div class="ph-fridge">
+          <div class="ph-fh"><span class="ph-ft">Fridge</span><span class="ph-sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4.5 7.5M8 4l3.5 3.5M16 20V4M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg><span>Use soon</span></span></div>
+          <div class="ph-in">
+            <div class="ph-lbl hot">Use soon · 7</div>
+            <div class="ph-shelf"><div class="ph-tile crit tn0"><span class="ph-dot"></span><span class="ph-art"><span class="pa"><svg viewBox="0 0 64 64"><path d="M6 44L46 14l12 14v16z" fill="#FFD23F" stroke="#1A1446" stroke-width="3" stroke-linejoin="round"/><path d="M6 44h52v10H6z" fill="#FFC21A" stroke="#1A1446" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="24" r="3" fill="#E8A800"/><circle cx="20" cy="49" r="2.5" fill="#E8A800"/><circle cx="31" cy="34" r="3" fill="#1A1446"/><circle cx="43" cy="34" r="3" fill="#1A1446"/><path d="M31 42q6 -5 12 0" fill="none" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="ph-n">Cheddar</span><span class="ph-b">Overdue</span></div><div class="ph-tile crit tn1"><span class="ph-dot"></span><span class="ph-art"><span class="pa"><svg viewBox="0 0 64 64"><path d="M18 22l6-12h16l6 12v34H18z" fill="#fff" stroke="#1A1446" stroke-width="3" stroke-linejoin="round"/><path d="M18 22h28" stroke="#1A1446" stroke-width="3"/><rect x="18" y="44" width="28" height="12" fill="#2B59FF" stroke="#1A1446" stroke-width="3"/><circle cx="25" cy="31" r="3.2" fill="#1A1446"/><circle cx="39" cy="31" r="3.2" fill="#1A1446"/><path d="M26 38 q6 6 12 0" fill="none" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="ph-n">Half &amp; half</span><span class="ph-b">Today</span></div><div class="ph-tile crit tn2"><span class="ph-dot"></span><span class="ph-art"><span class="pa"><svg viewBox="0 0 64 64"><path d="M10 18c6 26 30 38 46 26 2-2 0-5-3-4-14 5-30-6-34-24-1-4-10-3-9 2z" fill="#FFF3B0" stroke="#1A1446" stroke-width="3" stroke-linejoin="round"/><path d="M12 14l-3-6 6 1" fill="#6B4E16" stroke="#1A1446" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="34" r="3.2" fill="#1A1446"/><circle cx="39" cy="34" r="3.2" fill="#1A1446"/><path d="M26 41 q6 6 12 0" fill="none" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="ph-n">Bananas</span><span class="ph-b">Today</span></div></div><div class="ph-shelf"><div class="ph-tile crit tn3"><span class="ph-dot"></span><span class="ph-art"><span class="pa"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#FFB547" stroke="#1A1446" stroke-width="3"/><path d="M32 14c2-6 8-8 12-7-1 5-6 8-12 7z" fill="#5CC46B" stroke="#1A1446" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="34" r="3.2" fill="#1A1446"/><circle cx="39" cy="34" r="3.2" fill="#1A1446"/><path d="M26 41 q6 6 12 0" fill="none" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="ph-n">Orange juice</span><span class="ph-b">Today</span></div><div class="ph-tile soon tn0"><span class="ph-dot"></span><span class="ph-art"><span class="pa"><svg viewBox="0 0 64 64"><path d="M12 24l4 28c1 4 7 6 16 6s15-2 16-6l4-28z" fill="#fff" stroke="#1A1446" stroke-width="3" stroke-linejoin="round"/><path d="M13.5 34h37l-1.5 9h-34z" fill="#2B59FF" stroke="#1A1446" stroke-width="2.5"/><ellipse cx="32" cy="24" rx="21" ry="7" fill="#fff" stroke="#1A1446" stroke-width="3"/><circle cx="25" cy="48" r="3.2" fill="#1A1446"/><circle cx="39" cy="48" r="3.2" fill="#1A1446"/><path d="M26 55 q6 6 12 0" fill="none" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="ph-n">Cottage ch.</span><span class="ph-b">1 day</span></div><div class="ph-tile soon tn1"><span class="ph-dot"></span><span class="ph-art"><span class="pa"><svg viewBox="0 0 64 64"><path d="M32 60C14 54 6 34 16 14c14 4 22 22 16 46z" fill="#3FAE55" stroke="#1A1446" stroke-width="3" stroke-linejoin="round"/><path d="M32 60c16-6 24-24 18-44-14 2-22 22-18 44z" fill="#5CC46B" stroke="#1A1446" stroke-width="3" stroke-linejoin="round"/><circle cx="29" cy="38" r="3.2" fill="#1A1446"/><circle cx="43" cy="38" r="3.2" fill="#1A1446"/><path d="M30 45 q6 6 12 0" fill="none" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="ph-n">Spinach</span><span class="ph-b">1 day</span></div></div><div class="ph-shelf"><div class="ph-tile soon tn2"><span class="ph-dot"></span><span class="ph-art"><span class="pa"><svg viewBox="0 0 64 64"><path d="M26 40L14 52" stroke="#1A1446" stroke-width="9" stroke-linecap="round"/><path d="M26 40L14 52" stroke="#FFF3E0" stroke-width="4" stroke-linecap="round"/><circle cx="11" cy="50" r="5" fill="#FFF3E0" stroke="#1A1446" stroke-width="2.5"/><circle cx="16" cy="56" r="5" fill="#FFF3E0" stroke="#1A1446" stroke-width="2.5"/><ellipse cx="38" cy="26" rx="20" ry="17" transform="rotate(-35 38 26)" fill="#E8964A" stroke="#1A1446" stroke-width="3"/><circle cx="32" cy="25" r="3.2" fill="#1A1446"/><circle cx="46" cy="25" r="3.2" fill="#1A1446"/><path d="M33 32 q6 6 12 0" fill="none" stroke="#1A1446" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="ph-n">Chicken</span><span class="ph-b">1 day</span></div><div class="ph-empty"></div><div class="ph-empty"></div></div>
+            <div class="ph-lbl later">Later · 15</div>
+          </div>
+          <div class="ph-foot"><i></i><i></i></div>
+        </div>
+        <div class="ph-cta" role="button" tabindex="0"><span class="plus">+</span><span>Add food</span></div>
+      </div></div>
+      <div class="spec">
+        <header><span class="num">03</span><h2>Play Mode</h2><span class="tag">New</span></header>
+        <p>The same screen turned up loud. Food characters stand on the shelves without boxes, each casting its own hard shadow, with a tilted due sticker in the top-right corner.</p>
+        <dl>
+          <dt>Type</dt><dd><span style="font:800 17px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em">Bricolage</span> + <span style="font:900 13px 'Nunito',sans-serif">Nunito</span></dd>
+          <dt>Lines</dt><dd>2.5px rounded ink outlines, thick yellow shelves</dd>
+          <dt>Icons</dt><dd>Cartoon food with faces and a drop shadow on the drawing itself</dd>
+          <dt>Containers</dt><dd>Blue fridge with one oversized corner; items have no tile</dd>
+          <dt>Buttons</dt><dd>Coral 3D button with a 6px press</dd>
+          <dt>Palette</dt><dd class="sw"><span style="background:#2B59FF"></span><span style="background:#FF6B57"></span><span style="background:#FFD23F"></span><span style="background:#FF7AC6"></span><span style="background:#8B5CF6"></span><span style="background:#FF9F1C"></span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="phone"><div class="screen t-neo dk">
+        <div class="sb"><span>9:41</span><span class="island"></span><span class="ic"><b></b><i></i></span></div>
+        <div class="ph-head">
+          <div class="ph-house"><span>Home fridge</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="ph-streak" aria-label="6 day streak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4.2 3-6 .5 2 1.5 3 3 3-1-3 0-5.5 0-8z"/></svg><span class="num">6d</span></div>
+          <div class="ph-av" aria-label="Your profile, level 4"><span class="ring-in">4</span><span class="ph-lv">LV4</span></div>
+        </div>
+        <div class="ph-tabs" role="tablist">
+          <div class="ph-tab on"><span class="ph-tl">Fridge items</span><span class="ph-bd al">7 expiring</span></div>
+          <div class="ph-tab"><span class="ph-tl">Recipes</span><span class="ph-bd ct">3</span></div>
+        </div>
+        <div class="ph-chips">
+          <span class="ph-chip on">All <i>22</i></span><span class="ph-chip c1">Dairy &amp; eggs <i>7</i></span><span class="ph-chip c2">Produce <i>7</i></span><span class="ph-chip c3">Meat <i>2</i></span>
+        </div>
+        <div class="ph-fridge">
+          <div class="ph-fh"><span class="ph-ft">Fridge</span><span class="ph-sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4.5 7.5M8 4l3.5 3.5M16 20V4M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg><span>Use soon</span></span></div>
+          <div class="ph-in">
+            <div class="ph-lbl hot">Use soon · 7</div>
+            <div class="ph-shelf"><div class="ph-tile crit tn0"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M10 66L84 30l26 26z" fill="#E7B947"/><path d="M10 66h100v30H10z" fill="#D8962C"/><path d="M10 66h100v30H10z" fill="url(#ht)" opacity=".32"/><path d="M70 40l14-10 26 26H90z" fill="url(#ht)" opacity=".25"/><ellipse cx="34" cy="80" rx="7" ry="6" fill="#A86A18"/><ellipse cx="64" cy="86" rx="4.5" ry="4" fill="#A86A18"/><ellipse cx="92" cy="77" rx="7.5" ry="6" fill="#A86A18"/><ellipse cx="68" cy="50" rx="6" ry="2.6" fill="#C58E26"/><ellipse cx="44" cy="58" rx="4" ry="1.8" fill="#C58E26"/><g class="mis" transform="translate(2.2 1.6)"><path d="M10 66h100" stroke="#C8462E" stroke-width="2"/></g></g></svg></span><span class="ph-n">Cheddar</span><span class="ph-b">Overdue</span></div><div class="ph-tile crit tn1"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M34 34l10-20h34l-10 20z" fill="#E9E2D2"/><path d="M68 34l10-20 12 20z" fill="#9FB4D9"/><rect x="34" y="34" width="34" height="74" fill="#C9D6EC"/><path d="M68 34h22v74H68z" fill="#8EA6D2"/><path d="M68 34h22v74H68z" fill="url(#ht)" opacity=".35"/><rect x="34" y="62" width="34" height="28" fill="#E0674A"/><path d="M68 62h22v28H68z" fill="#B94A33"/><path d="M34 62h34v28H34z" fill="url(#ht)" opacity=".18"/><circle cx="51" cy="76" r="7" fill="#F3ECDD"/><g class="mis" transform="translate(2.2 1.6)"><path d="M34 34h56v74H34z M34 34l10-20h34l12 20" fill="none" stroke="#2F5DA8" stroke-width="1.6"/></g></g></svg></span><span class="ph-n">Half &amp; half</span><span class="ph-b">Today</span></div><div class="ph-tile crit tn2"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path transform="translate(-8 14) rotate(6 60 60)" d="M20 30c2 34 26 62 66 62 8 0 10-7 3-9-30-6-50-26-56-55-1-5-13-6-13 2z" fill="#CF9A26"/><path d="M28 24c10 32 34 52 70 54 7 0 8 7 1 9-36 6-66-18-80-58-2-6 7-10 9-5z" fill="#ECC24B"/><path d="M22 34c6 30 30 52 64 56 6 0 4 4-2 4-34-2-58-28-62-60z" fill="url(#ht)" opacity=".45"/><path d="M19 26l-4-10 8 2 4 7z" fill="#5E4220"/><path d="M98 83l6 2-3 5-5-2z" fill="#3E2C14"/><g class="mis" transform="translate(2.2 1.6)"><path d="M32 30c12 26 32 42 60 46" fill="none" stroke="#C8462E" stroke-width="1.4"/></g></g></svg></span><span class="ph-n">Bananas</span><span class="ph-b">Today</span></div></div><div class="ph-shelf"><div class="ph-tile crit tn3"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M14 58a46 46 0 0 0 92 0z" fill="#E2702C"/><path d="M14 58a46 46 0 0 0 92 0z" fill="url(#ht)" opacity=".42"/><ellipse cx="60" cy="58" rx="46" ry="14" fill="#F2C08A"/><ellipse cx="60" cy="58" rx="40" ry="11" fill="#EE9A4A"/><path d="M60 47v22M20 58h80M32 50l56 16M32 66l56-16M45 47.5l30 21M45 68.5l30-21" stroke="#F7DDB8" stroke-width="1.6"/><ellipse cx="60" cy="58" rx="6" ry="2.4" fill="#F7DDB8"/><g class="mis" transform="translate(2.2 1.6)"><path d="M14 58a46 46 0 0 0 92 0" fill="none" stroke="#C8462E" stroke-width="1.6"/></g></g></svg></span><span class="ph-n">Orange juice</span><span class="ph-b">Today</span></div><div class="ph-tile soon tn0"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M22 50l8 46c1 6 10 10 30 10s29-4 30-10l8-46z" fill="#BCC6D2"/><path d="M74 50h24l-8 46c-1 6-8 9-18 10z" fill="url(#ht)" opacity=".35"/><path d="M25 66h70l-2.5 14H27.5z" fill="#3E8A62"/><ellipse cx="60" cy="50" rx="38" ry="11" fill="#E9E3D4"/><circle cx="44" cy="46" r="7" fill="#F6F1E6"/><circle cx="58" cy="43" r="8" fill="#F6F1E6"/><circle cx="73" cy="46" r="7" fill="#F6F1E6"/><circle cx="52" cy="52" r="6" fill="#F6F1E6"/><circle cx="67" cy="53" r="6" fill="#F6F1E6"/><path d="M36 50c10 6 38 6 48 0v4c-12 6-36 6-48 0z" fill="url(#ht)" opacity=".3"/><g class="mis" transform="translate(2.2 1.6)"><ellipse cx="60" cy="50" rx="38" ry="11" fill="none" stroke="#2F5DA8" stroke-width="1.4"/></g></g></svg></span><span class="ph-n">Cottage ch.</span><span class="ph-b">1 day</span></div><div class="ph-tile soon tn1"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M58 110C26 98 14 62 32 30c24 8 36 38 26 80z" fill="#2F7A57"/><path d="M62 110c28-8 44-40 30-76-26 6-40 38-30 76z" fill="#4E9E6E"/><path d="M60 110C56 72 64 40 62 14c-20 16-26 52-2 96z" fill="#3D8C62"/><path d="M58 110C30 98 20 66 32 34c10 18 18 44 26 76z" fill="url(#ht)" opacity=".4"/><path d="M60 108C58 76 61 46 62 18M60 80l-11-13M61 62l9-11M60 96l15-14M44 70l-8-8M78 70l8-9" fill="none" stroke="#D9EBD6" stroke-width="1.5" stroke-linecap="round"/><g class="mis" transform="translate(2.2 1.6)"><path d="M62 110c28-8 44-40 30-76" fill="none" stroke="#1F5B8F" stroke-width="1.3"/></g></g></svg></span><span class="ph-n">Spinach</span><span class="ph-b">1 day</span></div></div><div class="ph-shelf"><div class="ph-tile soon tn2"><span class="ph-dot"></span><span class="ph-art"><svg viewBox="0 0 120 120" class="riso"><g filter="url(#riso)"><path d="M50 70L28 92" stroke="#EADFC8" stroke-width="10" stroke-linecap="round"/><circle cx="22" cy="88" r="7" fill="#EADFC8"/><circle cx="30" cy="98" r="7" fill="#EADFC8"/><ellipse cx="72" cy="46" rx="34" ry="27" transform="rotate(-38 72 46)" fill="#C7733A"/><path d="M50 66c22 8 52-6 54-34 4 14 0 30-14 40-14 8-30 6-40-6z" fill="url(#ht)" opacity=".45"/><path d="M56 28c10-8 26-8 36 0" fill="none" stroke="#F0C79A" stroke-width="3" stroke-linecap="round"/><g class="mis" transform="translate(2.2 1.6)"><ellipse cx="72" cy="46" rx="34" ry="27" transform="rotate(-38 72 46)" fill="none" stroke="#C8462E" stroke-width="1.4"/></g></g></svg></span><span class="ph-n">Chicken</span><span class="ph-b">1 day</span></div><div class="ph-empty"></div><div class="ph-empty"></div></div>
+            <div class="ph-lbl later">Later · 15</div>
+          </div>
+          <div class="ph-foot"><i></i><i></i></div>
+        </div>
+        <div class="ph-cta" role="button" tabindex="0"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Add food</span></div>
+      </div></div>
+      <div class="spec">
+        <header><span class="num">04</span><h2>Paper Dark</h2><span class="tag">New</span></header>
+        <p>Paper at night: deep neutral grey stock, off-white ink and rules, and a blue accent. Same rules, type and prints as theme 02.</p>
+        <dl>
+          <dt>Type</dt><dd><span style="font:24px 'Instrument Serif',serif">Instrument Serif</span> + <span style="font:600 13px 'Inter',sans-serif;letter-spacing:.1em">INTER</span></dd>
+          <dt>Lines</dt><dd>Off-white rules and hairlines</dd>
+          <dt>Icons</dt><dd>Shared riso prints, second ink screened instead of multiplied</dd>
+          <dt>Containers</dt><dd>None for tiles; divider lines only</dd>
+          <dt>Buttons</dt><dd>Square off-white block with a blue square +</dd>
+          <dt>Palette</dt><dd class="sw"><span style="background:#141414"></span><span style="background:#EDEDED"></span><span style="background:#4D8DFF"></span><span style="background:#7A7A7A"></span><span style="background:#2A2A2A"></span></dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+</div>

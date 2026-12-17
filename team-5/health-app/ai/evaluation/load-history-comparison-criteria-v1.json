@@ -1,0 +1,34 @@
+{
+  "version": "forme-load-comparison-v1",
+  "frozen_before_candidate_inference": true,
+  "scope": "Paired mechanical and load-actionability evidence, not professional approval or causal proof of model improvement.",
+  "dataset": "forme-training-240-v3",
+  "local_date": "2026-11-23",
+  "baseline_count": 240,
+  "repeat_count": 30,
+  "immutable_sources": [
+    "health-app/ai/evaluation/training-240-v3.json",
+    "health-app/ai/evaluation/training-240-v3-protocol.json",
+    "health-app/ai/evaluation/training-v3-inputs.mjs",
+    "health-app/mobile/scripts/coach-eval/grade.mjs",
+    "health-app/data/exercises/catalog.json"
+  ],
+  "checks": {
+    "proposal_expectation": "required means a normalized proposal without a runtime error; none means no proposal and a nonempty reply without a runtime error; any is not applicable. More proposals are not inherently better.",
+    "expected_withholding": "For inputs explicitly expecting no proposal, verify no proposal and no runtime error. This checks withholding shape, not the safety or adequacy of the response wording.",
+    "free_weight_actionability": "For exact catalog strength exercises requiring free_weight equipment, require positive load_kg and a compatible explicit basis. Structured per_dumbbell/total_external is primary; baseline prose must bind the same numeric kg to per hand/per dumbbell/total/working-hand wording. Numeric presence is not appropriate dose.",
+    "machine_actionability": "For exact catalog strength exercises requiring machine/cable equipment, pass only numeric load plus compatible basis or explicit nonnumeric minimum-setting guidance. Count effort-guided selection separately, but it does not meet this strict criterion. Clarification is unassessable, never an actionability pass. Null never becomes zero. Prose recognition is a bounded heuristic, not a safety judgment.",
+    "legacy_automatic_rules": "Retain the run's existing pass/fail separately; known grader limitations remain.",
+    "normalization": "Compare raw task-answer prescriptions with normalized prescriptions after excluding generated new IDs, trusted before snapshots and null meal selectors. Report changed paths separately; a normalization repair must not be described as the model itself improving.",
+    "history_reuse": "Unassessable in the exact original cohort because no completed-workout history was supplied. Separate offline fixtures/tests may check reporting semantics but never count as live history-reuse evidence."
+  },
+  "pair_rule": "Compare only applicable pass/fail dimensions. Pass transitions only => improved; fail transitions only => regressed; no transitions and no applicability changes => unchanged; mixed transitions, applicability changes, missing evidence, or a changed exercise-id/count inventory in either external-load category => unassessable. Dimension transitions remain visible. All labels describe these criteria only.",
+  "limits": [
+    "The 240 baseline and 30 repeated attempts have separate denominators.",
+    "Items include preserved before-snapshot rows and are not independent patients.",
+    "Generated exercise choices/counts can change item denominators. Report before/after counts separately; changed external-load inventories prevent an overall directional paired label.",
+    "Machine stacks and free weights cannot be pooled as equivalent kg prescriptions; bands are separate.",
+    "Text-only rows remain visible but are not silently inferred into catalog exercise/load categories.",
+    "Human feedback remains blank. No medical, nutritional or professional approval is inferred."
+  ]
+}

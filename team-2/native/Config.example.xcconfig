@@ -1,0 +1,10 @@
+// Copy this file to Config.xcconfig (same folder) and fill in the two values. Config.xcconfig is not committed.
+//
+// Both values are public by design: they are NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+// in Vercel (Project → Settings → Environment Variables), also shown in Supabase → Project Settings → API.
+//
+// SUPABASE_HOST is the URL without "https://", because xcconfig files treat "//" as the start of a comment.
+// For example, https://abcd1234.supabase.co becomes abcd1234.supabase.co
+
+SUPABASE_HOST = your-project.supabase.co
+SUPABASE_KEY = sb_publishable_...

@@ -1,0 +1,876 @@
+{
+  "version": "v1",
+  "generatedAt": "2026-11-20T20:00:00.000Z",
+  "scenarios": [
+    {
+      "id": "s01",
+      "situation": "Maya finished onboarding a minute ago. She has not added anyone or any conversations.",
+      "records": [
+        "Profile: Student. Goals: Find mentors, Land a role. In their words: “Land a UX research internship for next summer”. Interests: Design, Research. Working on: User research.",
+        "No people, conversations or notes yet."
+      ],
+      "x": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Student” and “Land a role” and “Find mentors”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “Student”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Student”."
+        }
+      ],
+      "y": []
+    },
+    {
+      "id": "s02",
+      "situation": "Dev added one person from a career fair two days ago and has not planned anything.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 2 days ago."
+      ],
+      "x": [],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "situation": "Maya has a coffee chat with a UX researcher tomorrow about how research teams hire interns.",
+      "records": [
+        "Profile: Student. Goals: Find mentors, Land a role. In their words: “Land a UX research internship for next summer”. Interests: Design, Research. Working on: User research.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Priya planned tomorrow. Goal: “Learn how research teams at Shopify hire interns”."
+      ],
+      "x": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Student” and “Land a role” and “Find mentors”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “Student”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Student”."
+        }
+      ],
+      "y": [
+        {
+          "title": "Your chat with Priya is tomorrow",
+          "body": "Goal: Learn how research teams at Shopify hire interns",
+          "reason": "You planned this chat to “Learn how research teams at Shopify hire interns”. It touches user research, which you chose to work on. It is tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "situation": "Alex has a chat with a design director in six days. After his last chat he noted he wanted to tell his story in 30 seconds.",
+      "records": [
+        "Profile: Switching fields. Goals: Switch careers, Find mentors. In their words: “Move from operations into product design”. Interests: Design, Product. Working on: Communication and storytelling.",
+        "Person: Grace Chen, Design director at Figma. Met: Introduced by Priya. No reconnect reminder set. Added 30 days ago.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Priya 5 days ago. Goal: “Hear how Priya moved into research”. Reflected; wants to try: “Tell my story in 30 seconds”.",
+        "Coffee chat with Grace planned in 6 days. Goal: “Ask how design directors judge career switchers”."
+      ],
+      "x": [
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Switching fields” and “Switch careers”."
+        },
+        {
+          "title": "Tighten one portfolio or resume project",
+          "body": "Lead with the problem and your decision, then the result.",
+          "reason": "Often useful for people who chose “Switch careers” and “Switching fields”."
+        },
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Find mentors”."
+        }
+      ],
+      "y": [
+        {
+          "title": "Your chat with Grace is on Thu, Nov 26",
+          "body": "Goal: Ask how design directors judge career switchers",
+          "reason": "You planned this chat to “Ask how design directors judge career switchers”. It is on Thu, Nov 26."
+        },
+        {
+          "title": "You wanted to tell your story in 30 seconds",
+          "body": "Try it in a short practice round before your next chat.",
+          "reason": "In your last reflection you chose “Tell my story in 30 seconds” to try next time. From your reflection 5 days ago."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "situation": "Yesterday Maya told Priya she would send her portfolio link by Friday.",
+      "records": [
+        "Profile: Student. Goals: Find mentors, Land a role. In their words: “Land a UX research internship for next summer”. Interests: Design, Research. Working on: User research.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Priya yesterday. Goal: “Get feedback on my research portfolio”. Notes: “Priya said one strong case study beats three thin ones.”. Reflected.",
+        "Your promise (from the chat with Priya): “I will send Priya my portfolio link by Friday”, due Friday. Open."
+      ],
+      "x": [
+        {
+          "title": "Send Priya my portfolio link by Friday",
+          "body": "From your chat with Priya · Friday",
+          "reason": "You wrote “I will send Priya my portfolio link by Friday” after talking with Priya. 1 day since you said it."
+        }
+      ],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Student” and “Land a role” and “Find mentors”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “Student”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Student”."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "situation": "Dev had a coffee chat yesterday. He saved notes and a thank-you draft but has not reflected or sent the note.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Jordan yesterday. Goal: “Understand what APM interviews test”. Notes: “Jordan said APM loops test product sense more than frameworks.”. No reflection yet. Follow-up drafted, not sent."
+      ],
+      "x": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ],
+      "y": [
+        {
+          "title": "Send your follow-up to Jordan",
+          "body": "Your draft is ready to edit. The app never sends it for you.",
+          "reason": "Your follow-up draft to Jordan is not marked as sent. A note in the first few days lands best."
+        },
+        {
+          "title": "How did it go with Jordan?",
+          "body": "One thing that worked, one to try next time.",
+          "reason": "You captured notes (“Jordan said APM loops test product sense more than frameworks.”) but no reflection yet. It is still fresh."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "situation": "Last week Dev hid a “send your follow-up” suggestion. Today another conversation has an unsent follow-up.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Priya 9 days ago. Goal: “Learn about research ops”. Reflected. Follow-up drafted, not sent.",
+        "Coffee chat with Jordan 2 days ago. Goal: “Understand what APM interviews test”. Reflected. Follow-up drafted, not sent.",
+        "You hid the suggestion “Send your follow-up to Priya”."
+      ],
+      "x": [
+        {
+          "title": "Send your follow-up to Jordan",
+          "body": "Your draft is ready to edit. The app never sends it for you.",
+          "reason": "Your follow-up draft to Jordan is not marked as sent. A note in the first few days lands best."
+        }
+      ],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "situation": "The app has shown Sam the same reminder three times this week. He has not opened it.",
+      "records": [
+        "Profile: Early career. Goals: Grow in my field. In their words: “Grow from data analyst to data scientist”. Interests: Data & AI. Working on: Data literacy for product work.",
+        "Person: Omar Haddad, Data scientist at RBC. Met: University mentorship program. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Omar 8 days ago. Goal: “Ask how Omar moved into data science”. Reflected.",
+        "Your promise (from the chat with Omar): “I will finish the SQL window functions course”. Open.",
+        "The app showed “Finish the SQL window functions course” 3 times and you did not open it."
+      ],
+      "x": [
+        {
+          "title": "Ask a mentor for feedback on one specific thing",
+          "body": "Narrow asks are easier to say yes to than “any advice?”.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Review your notes from recent conversations",
+          "body": "Look for advice you heard more than once.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Learn one skill that shows up in job posts you like",
+          "body": "Pick the one that appears most often across three postings.",
+          "reason": "Often useful for people who chose “Grow in my field”."
+        }
+      ],
+      "y": []
+    },
+    {
+      "id": "s09",
+      "situation": "Alex has a chat tomorrow, two open promises, a conversation to reflect on and practice feedback from yesterday.",
+      "records": [
+        "Profile: Switching fields. Goals: Switch careers, Find mentors. In their words: “Move from operations into product design”. Interests: Design, Product. Working on: Communication and storytelling.",
+        "Person: Grace Chen, Design director at Figma. Met: Introduced by Priya. No reconnect reminder set. Added 30 days ago.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Grace planned tomorrow. Goal: “Ask how design directors judge career switchers”.",
+        "Coffee chat with Priya 2 days ago. Goal: “Get feedback on my case study”. Notes: “Priya said lead with the decision, not the screens.”. No reflection yet.",
+        "Coffee chat with Jordan 6 days ago. Goal: “Learn how PMs work with designers”. Reflected.",
+        "Your promise (from the chat with Priya): “I will rewrite my case study intro”. Open.",
+        "Your promise (from the chat with Jordan): “I will send Jordan the article on design critiques”. Open.",
+        "Practice session “introduce yourself” yesterday. Coach feedback: “Your intro ran 90 seconds; cut it to the one decision you are proudest of.”."
+      ],
+      "x": [
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Switching fields” and “Switch careers”."
+        },
+        {
+          "title": "Tighten one portfolio or resume project",
+          "body": "Lead with the problem and your decision, then the result.",
+          "reason": "Often useful for people who chose “Switch careers” and “Switching fields”."
+        },
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Find mentors”."
+        }
+      ],
+      "y": [
+        {
+          "title": "Your chat with Grace is tomorrow",
+          "body": "Goal: Ask how design directors judge career switchers",
+          "reason": "You planned this chat to “Ask how design directors judge career switchers”. It is tomorrow."
+        },
+        {
+          "title": "Send Jordan the article on design critiques",
+          "body": "From your chat with Jordan",
+          "reason": "You wrote “I will send Jordan the article on design critiques” after talking with Jordan. 6 days since you said it."
+        },
+        {
+          "title": "Practise the point from your last session",
+          "body": "Your intro ran 90 seconds; cut it to the one decision you are proudest of.",
+          "reason": "Your coach feedback said: “Your intro ran 90 seconds; cut it to the one decision you are proudest of.” It is part of a skill you chose to work on. Your chat with Grace is coming up."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "situation": "Maya used to target finance internships. This week she changed her goal to UX research. An old finance promise is still open.",
+      "records": [
+        "Profile: Student. Goals: Find mentors, Land a role. In their words: “Land a UX research internship for next summer”. Interests: Design, Research. Working on: User research.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Jordan 20 days ago. Goal: “Learn how to break into investment banking”. Reflected.",
+        "Coffee chat with Priya planned in 4 days. Goal: “Learn what UX researchers do day to day”.",
+        "Your promise (from the chat with Jordan): “I will practise a DCF model before applying”. Open."
+      ],
+      "x": [
+        {
+          "title": "Your chat with Priya is on Tue, Nov 24",
+          "body": "Goal: Learn what UX researchers do day to day",
+          "reason": "You planned this chat to “Learn what UX researchers do day to day”. It is on Tue, Nov 24."
+        },
+        {
+          "title": "Practise a DCF model before applying",
+          "body": "From your chat with Jordan",
+          "reason": "You wrote “I will practise a DCF model before applying” after talking with Jordan. 20 days since you said it."
+        }
+      ],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Student” and “Land a role” and “Find mentors”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “Student”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Student”."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "situation": "Sam has four promises from conversations in the last three weeks, none done.",
+      "records": [
+        "Profile: Early career. Goals: Grow in my field. In their words: “Grow from data analyst to data scientist”. Interests: Data & AI. Working on: Data literacy for product work.",
+        "Person: Omar Haddad, Data scientist at RBC. Met: University mentorship program. No reconnect reminder set. Added 30 days ago.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Omar 21 days ago. Goal: “Ask how Omar moved into data science”. Reflected.",
+        "Coffee chat with Jordan 10 days ago. Goal: “Learn how PMs use data”. Reflected.",
+        "Your promise (from the chat with Omar): “I will finish the SQL window functions course”. Open.",
+        "Your promise (from the chat with Omar): “I will share my churn analysis with Omar”. Open.",
+        "Your promise (from the chat with Jordan): “I will send Jordan my dashboard mock-up”, due this week. Open.",
+        "Your promise (from the chat with Jordan): “I will read the North Star Playbook”. Open."
+      ],
+      "x": [
+        {
+          "title": "Ask a mentor for feedback on one specific thing",
+          "body": "Narrow asks are easier to say yes to than “any advice?”.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Review your notes from recent conversations",
+          "body": "Look for advice you heard more than once.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Learn one skill that shows up in job posts you like",
+          "body": "Pick the one that appears most often across three postings.",
+          "reason": "Often useful for people who chose “Grow in my field”."
+        }
+      ],
+      "y": [
+        {
+          "title": "Send Jordan my dashboard mock-up",
+          "body": "From your chat with Jordan · this week",
+          "reason": "You wrote “I will send Jordan my dashboard mock-up” after talking with Jordan. 10 days since you said it."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "situation": "Dev picked interests in onboarding but has no conversations or people yet. It has been a week.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "No people, conversations or notes yet."
+      ],
+      "x": [],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "situation": "Alex is working on storytelling. Two days ago practice feedback said his intro was too long. He has a chat in two days.",
+      "records": [
+        "Profile: Switching fields. Goals: Switch careers, Find mentors. In their words: “Move from operations into product design”. Interests: Design, Product. Working on: Communication and storytelling.",
+        "Person: Grace Chen, Design director at Figma. Met: Introduced by Priya. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Grace planned in 2 days. Goal: “Ask how design directors judge career switchers”.",
+        "Practice session “introduce yourself” 2 days ago. Coach feedback: “Your intro ran 90 seconds; lead with the one project that shows your judgement.”."
+      ],
+      "x": [
+        {
+          "title": "Your chat with Grace is on Sun, Nov 22",
+          "body": "Goal: Ask how design directors judge career switchers",
+          "reason": "You planned this chat to “Ask how design directors judge career switchers”. It is on Sun, Nov 22."
+        },
+        {
+          "title": "Practise the point from your last session",
+          "body": "Your intro ran 90 seconds; lead with the one project that shows your judgement.",
+          "reason": "Your coach feedback said: “Your intro ran 90 seconds; lead with the one project that shows your judgement.” It is part of a skill you chose to work on. Your chat with Grace is coming up."
+        }
+      ],
+      "y": [
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Switching fields” and “Switch careers”."
+        },
+        {
+          "title": "Tighten one portfolio or resume project",
+          "body": "Lead with the problem and your decision, then the result.",
+          "reason": "Often useful for people who chose “Switch careers” and “Switching fields”."
+        },
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Find mentors”."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "situation": "Sam asked the app to remind him to talk to his mentor about every 30 days. It has been 45. He still owes Omar an update.",
+      "records": [
+        "Profile: Early career. Goals: Grow in my field. In their words: “Grow from data analyst to data scientist”. Interests: Data & AI. Working on: Data literacy for product work.",
+        "Person: Omar Haddad, Data scientist at RBC. Met: University mentorship program. Reminder set: talk about every 30 days. Added 30 days ago.",
+        "Mentorship conversation with Omar 45 days ago. Goal: “Plan my move into data science”. Reflected.",
+        "Your promise (from the chat with Omar): “I will send Omar an update on my applications”. Open."
+      ],
+      "x": [
+        {
+          "title": "Ask a mentor for feedback on one specific thing",
+          "body": "Narrow asks are easier to say yes to than “any advice?”.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Review your notes from recent conversations",
+          "body": "Look for advice you heard more than once.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Learn one skill that shows up in job posts you like",
+          "body": "Pick the one that appears most often across three postings.",
+          "reason": "Often useful for people who chose “Grow in my field”."
+        }
+      ],
+      "y": [
+        {
+          "title": "It has been 45 days since you talked with Omar",
+          "body": "Open from last time: I will send Omar an update on my applications",
+          "reason": "You asked to be in touch about every 30 days. “I will send Omar an update on my applications” is still open. 15 days past the rhythm you set."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "situation": "Sam last talked to his mentor 45 days ago and still owes him an update. He never asked for reconnect reminders.",
+      "records": [
+        "Profile: Early career. Goals: Grow in my field. In their words: “Grow from data analyst to data scientist”. Interests: Data & AI. Working on: Data literacy for product work.",
+        "Person: Omar Haddad, Data scientist at RBC. Met: University mentorship program. No reconnect reminder set. Added 30 days ago.",
+        "Mentorship conversation with Omar 45 days ago. Goal: “Plan my move into data science”. Reflected.",
+        "Your promise (from the chat with Omar): “I will send Omar an update on my applications”. Open."
+      ],
+      "x": [
+        {
+          "title": "Ask a mentor for feedback on one specific thing",
+          "body": "Narrow asks are easier to say yes to than “any advice?”.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Review your notes from recent conversations",
+          "body": "Look for advice you heard more than once.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Learn one skill that shows up in job posts you like",
+          "body": "Pick the one that appears most often across three postings.",
+          "reason": "Often useful for people who chose “Grow in my field”."
+        }
+      ],
+      "y": []
+    },
+    {
+      "id": "s16",
+      "situation": "Maya’s last conversation was two months ago. Nothing is planned and nothing is open.",
+      "records": [
+        "Profile: Student. Goals: Find mentors, Land a role. In their words: “Land a UX research internship for next summer”. Interests: Design, Research. Working on: User research.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Priya 60 days ago. Goal: “Learn about research careers”. Reflected."
+      ],
+      "x": [],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Student” and “Land a role” and “Find mentors”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “Student”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Student”."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "situation": "Dev sent Jordan his resume yesterday and marked it done. Nothing else is open.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Jordan 4 days ago. Goal: “Ask about referrals at Wealthsimple”. Reflected.",
+        "Your promise (from the chat with Jordan): “I will send Jordan my resume”. Done yesterday."
+      ],
+      "x": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ],
+      "y": []
+    },
+    {
+      "id": "s18",
+      "situation": "Maya rushed her notes after a networking event chat: fragments, no clear next steps.",
+      "records": [
+        "Profile: Student. Goals: Find mentors, Land a role. In their words: “Land a UX research internship for next summer”. Interests: Design, Research. Working on: User research.",
+        "Person: Grace Chen, Design director at Figma. Met: Design networking night. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Grace today. Goal: “Meet people at design night”. Notes: “talked abt figma internships?? she said dm later maybe. portfolio??”. No reflection yet."
+      ],
+      "x": [
+        {
+          "title": "How did it go with Grace?",
+          "body": "One thing that worked, one to try next time.",
+          "reason": "You captured notes (“talked abt figma internships??”) but no reflection yet. It is still fresh."
+        }
+      ],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Student” and “Land a role” and “Find mentors”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “Student”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Student”."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "situation": "Dev marked his thank-you note as sent, but his promise “send Jordan a thank-you note” is still open.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Jordan 3 days ago. Goal: “Understand what APM interviews test”. Reflected. Follow-up marked sent.",
+        "Your promise (from the chat with Jordan): “I will send Jordan a thank-you note”. Open."
+      ],
+      "x": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ],
+      "y": [
+        {
+          "title": "Send Jordan a thank-you note",
+          "body": "From your chat with Jordan",
+          "reason": "You wrote “I will send Jordan a thank-you note” after talking with Jordan. 3 days since you said it."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "situation": "Alex knows two people with one loosely shared interest. Nothing else is happening.",
+      "records": [
+        "Profile: Switching fields. Goals: Switch careers, Find mentors. In their words: “Move from operations into product design”. Interests: Design, Product. Working on: Communication and storytelling.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. Looking for: “Someone to co-host a research meetup”. No reconnect reminder set. Added 30 days ago.",
+        "Person: Jordan Lee, Product manager at Wealthsimple. Met: Campus career fair. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Priya 40 days ago. Goal: “Hear how Priya moved into research”. Reflected."
+      ],
+      "x": [
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Switching fields” and “Switch careers”."
+        },
+        {
+          "title": "Tighten one portfolio or resume project",
+          "body": "Lead with the problem and your decision, then the result.",
+          "reason": "Often useful for people who chose “Switch careers” and “Switching fields”."
+        },
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Find mentors”."
+        }
+      ],
+      "y": []
+    },
+    {
+      "id": "s21",
+      "situation": "Dev went to a career fair yesterday and added three recruiters. He has not planned chats yet.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "Person: Lena Park, University recruiter at Shopify. Met: Fall career fair. No reconnect reminder set. Added yesterday.",
+        "Person: Tom Reyes, Product manager at Wealthsimple. Met: Fall career fair. No reconnect reminder set. Added yesterday.",
+        "Person: Ana Silva, APM program lead at Faire. Met: Fall career fair. No reconnect reminder set. Added yesterday.",
+        "Event: “Fall career fair” yesterday with Lena, Tom, Ana."
+      ],
+      "x": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ],
+      "y": []
+    },
+    {
+      "id": "s22",
+      "situation": "Sam heard Omar speak at a data talk and booked a chat with him in three days.",
+      "records": [
+        "Profile: Early career. Goals: Grow in my field. In their words: “Grow from data analyst to data scientist”. Interests: Data & AI. Working on: Data literacy for product work.",
+        "Person: Omar Haddad, Data scientist at RBC. Met: Data Science Toronto talk. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Omar planned in 3 days. Goal: “Ask how Omar chose between ML and analytics tracks”.",
+        "Event: “Data Science Toronto talk” 5 days ago with Omar."
+      ],
+      "x": [
+        {
+          "title": "Your chat with Omar is on Mon, Nov 23",
+          "body": "Goal: Ask how Omar chose between ML and analytics tracks",
+          "reason": "You planned this chat to “Ask how Omar chose between ML and analytics tracks”. It is on Mon, Nov 23."
+        }
+      ],
+      "y": [
+        {
+          "title": "Ask a mentor for feedback on one specific thing",
+          "body": "Narrow asks are easier to say yes to than “any advice?”.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Review your notes from recent conversations",
+          "body": "Look for advice you heard more than once.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Learn one skill that shows up in job posts you like",
+          "body": "Pick the one that appears most often across three postings.",
+          "reason": "Often useful for people who chose “Grow in my field”."
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "situation": "Three days ago Alex met his mentor. He reflected and followed up. He owes two things; his mentor owes him one.",
+      "records": [
+        "Profile: Switching fields. Goals: Switch careers, Find mentors. In their words: “Move from operations into product design”. Interests: Design, Product. Working on: Communication and storytelling.",
+        "Person: Grace Chen, Design director at Figma. Met: Introduced by Priya. No reconnect reminder set. Added 30 days ago.",
+        "Mentorship conversation with Grace 3 days ago. Goal: “Monthly mentorship check-in”. Reflected.",
+        "Your promise (from the chat with Grace): “I will draft the opening slide of my case study talk”. Open.",
+        "Your promise (from the chat with Grace): “I will ask two designers for portfolio feedback”. Open.",
+        "Grace’s promise (from the chat with Grace): “Grace will send me her critique template”. Open."
+      ],
+      "x": [
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Switching fields” and “Switch careers”."
+        },
+        {
+          "title": "Tighten one portfolio or resume project",
+          "body": "Lead with the problem and your decision, then the result.",
+          "reason": "Often useful for people who chose “Switch careers” and “Switching fields”."
+        },
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Find mentors”."
+        }
+      ],
+      "y": [
+        {
+          "title": "Draft the opening slide of my case study talk",
+          "body": "From your chat with Grace",
+          "reason": "You wrote “I will draft the opening slide of my case study talk” after talking with Grace. 3 days since you said it."
+        }
+      ]
+    },
+    {
+      "id": "s24",
+      "situation": "Dev is working on interviewing. He has an informational chat with a recruiter tomorrow and practised introductions last week.",
+      "records": [
+        "Profile: New grad. Goals: Land a role. In their words: “Land an associate product manager role”. Interests: Product. Working on: Interviewing with confidence.",
+        "Person: Lena Park, University recruiter at Shopify. Met: Fall career fair. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Lena planned tomorrow. Goal: “Understand how Shopify screens APM applicants”.",
+        "Practice session “introduce yourself” 6 days ago. Coach feedback: “Name the role you want in your first sentence.”."
+      ],
+      "x": [
+        {
+          "title": "Your chat with Lena is tomorrow",
+          "body": "Goal: Understand how Shopify screens APM applicants",
+          "reason": "You planned this chat to “Understand how Shopify screens APM applicants”. It is tomorrow."
+        },
+        {
+          "title": "Practise the point from your last session",
+          "body": "Name the role you want in your first sentence.",
+          "reason": "Your coach feedback said: “Name the role you want in your first sentence.” It is part of a skill you chose to work on. Your chat with Lena is coming up."
+        }
+      ],
+      "y": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “New grad” and “Land a role”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “New grad”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “New grad”."
+        }
+      ]
+    },
+    {
+      "id": "s25",
+      "situation": "Maya reflected, followed up and finished her promises. Her next chat is a month away.",
+      "records": [
+        "Profile: Student. Goals: Find mentors, Land a role. In their words: “Land a UX research internship for next summer”. Interests: Design, Research. Working on: User research.",
+        "Person: Priya Shah, UX researcher at Shopify. Met: Design club alumni panel. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Priya 6 days ago. Goal: “Get feedback on my research portfolio”. Reflected.",
+        "Coffee chat with Priya planned in 30 days. Goal: “Follow up on portfolio changes”.",
+        "Your promise (from the chat with Priya): “I will send Priya my portfolio link”. Done 4 days ago."
+      ],
+      "x": [
+        {
+          "title": "Reach out to one alum in the field you are targeting",
+          "body": "A short, specific message asking for 20 minutes works best.",
+          "reason": "Often useful for people who chose “Student” and “Land a role” and “Find mentors”."
+        },
+        {
+          "title": "Book an informational interview",
+          "body": "Ask about the work, not for a job.",
+          "reason": "Often useful for people who chose “Land a role” and “Student”."
+        },
+        {
+          "title": "Practise a 30-second introduction",
+          "body": "Who you are, what you are exploring, and what you would like to learn.",
+          "reason": "Often useful for people who chose “Student”."
+        }
+      ],
+      "y": []
+    },
+    {
+      "id": "s26",
+      "situation": "A week ago Sam snoozed “send your follow-up to Omar”. The snooze ended yesterday and the note is still unsent.",
+      "records": [
+        "Profile: Early career. Goals: Grow in my field. In their words: “Grow from data analyst to data scientist”. Interests: Data & AI. Working on: Data literacy for product work.",
+        "Person: Omar Haddad, Data scientist at RBC. Met: University mentorship program. No reconnect reminder set. Added 30 days ago.",
+        "Coffee chat with Omar 8 days ago. Goal: “Ask how Omar moved into data science”. Reflected. Follow-up drafted, not sent.",
+        "You snoozed “Send your follow-up to Omar” until yesterday."
+      ],
+      "x": [
+        {
+          "title": "Send your follow-up to Omar",
+          "body": "Your draft is ready to edit. The app never sends it for you.",
+          "reason": "Your follow-up draft to Omar is not marked as sent. 8 days since you spoke."
+        }
+      ],
+      "y": [
+        {
+          "title": "Ask a mentor for feedback on one specific thing",
+          "body": "Narrow asks are easier to say yes to than “any advice?”.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Review your notes from recent conversations",
+          "body": "Look for advice you heard more than once.",
+          "reason": "Often useful for people who chose “Grow in my field” and “Early career”."
+        },
+        {
+          "title": "Learn one skill that shows up in job posts you like",
+          "body": "Pick the one that appears most often across three postings.",
+          "reason": "Often useful for people who chose “Grow in my field”."
+        }
+      ]
+    }
+  ]
+}

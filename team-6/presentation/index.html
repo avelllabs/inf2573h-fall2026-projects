@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid · Final Demo Day · INF2573 Team 6</title>
+<link rel="icon" href="assets/grid-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Grid design system — same tokens as the midpoint deck */
+:root{
+  --bg:#f4f5f8; --card:#fff; --line:#e4e7ee; --line-strong:#b4bdcc;
+  --ink:#0b1526; --ink-2:#475467; --faint:#5b6577;
+  --blue:#1552d0; --blue-deep:#0f3fa6; --blue-soft:#e3ecfd; --rain:#e9f0fd;
+  --violet:#6d4cdb; --violet-soft:#efeafb;
+  --mint:#e6f5ee; --sand:#fbf3e3; --good:#1b7f4b; --bad:#b42318;
+  --font:'Figtree',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.3,.64,1);
+  --shadow:0 1px 2px rgba(11,42,91,.06),0 14px 36px rgba(11,42,91,.08),0 48px 110px rgba(11,42,91,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+ul,ol{list-style:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#e9ecf2}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow:hidden;font-family:var(--font);color:var(--ink);background:var(--sb,var(--bg));
+  visibility:hidden;opacity:0;transform:translateY(3%);transition:opacity .42s cubic-bezier(.4,0,.2,1),transform .5s var(--ease),visibility 0s linear .42s}
+.slide.on{visibility:visible;opacity:1;transform:none;transition:opacity .42s cubic-bezier(.4,0,.2,1),transform .5s var(--ease),visibility 0s;z-index:1}
+.slide.zoom:not(.on){transform:scale(1.04)}
+
+/* type */
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:132px;letter-spacing:-.045em;line-height:.98}
+h2{font-size:88px}
+h3{font-size:40px;letter-spacing:-.025em;line-height:1.1}
+p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-wrap:pretty}
+.label{font-family:var(--mono);font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.label b{color:var(--blue);font-weight:500}
+.blue{color:var(--blue)}
+.hl{color:var(--blue-deep);padding:0 .14em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(var(--blue-soft),var(--blue-soft)) no-repeat;background-size:0 100%;transition:background-size .7s var(--ease) .6s}
+.slide.on .hl{background-size:100% 100%}
+.mono{font-family:var(--mono)}
+.abs{position:absolute}
+.top{position:absolute;left:120px;top:64px}
+.pg{position:absolute;right:120px;bottom:52px;font-family:var(--mono);font-size:18px;color:var(--faint)}
+.src{position:absolute;left:120px;bottom:52px;font-size:19px;color:var(--faint)}
+
+/* components */
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 14px 40px rgba(11,42,91,.06)}
+.shot{border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.phone{border-radius:44px;overflow:hidden;background:#fff;border:10px solid #fff;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.phone img{display:block;width:100%;height:auto;border-radius:34px}
+.crop{overflow:hidden}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep)}
+.tag.good{background:var(--mint);color:var(--good)}
+.tag.bad{background:#fde8e6;color:var(--bad)}
+.tag.neutral{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.tag.ai{background:linear-gradient(150deg,#ebf1ff,#f0e9ff);color:var(--violet)}
+.ico{width:76px;height:76px;border-radius:22px;background:var(--bg);display:grid;place-items:center;color:var(--ink)}
+.ico svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico.b{background:var(--blue);color:#fff}
+.ico.v{background:var(--violet);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:14px;font:600 26px var(--font);padding:24px 44px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .35s var(--ease),background .3s}
+.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{transform:translateY(-3px);background:#2d6cf6}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn.ghost:hover{transform:translateY(-3px)}
+
+/* motion */
+.r{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity .7s var(--ease) var(--d,0s),transform .9s var(--spring) var(--d,0s),filter .7s var(--ease) var(--d,0s)}
+.slide.on .r{opacity:1;transform:none;filter:none}
+.slide:not(.on) .r{transition-duration:.15s;transition-delay:0s}
+.w{display:inline-block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;vertical-align:top}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--spring) var(--wd,0s)}
+.slide.on .w>span{transform:none}
+.slide:not(.on) .w>span{transition-duration:.15s;transition-delay:0s}
+.f{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .7s var(--spring)}
+.f.in{opacity:1;transform:none}
+.float{animation:floaty 7s ease-in-out var(--fd,0s) infinite alternate}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.slide:not(.on) .float,.slide:not(.on) .blob{animation-play-state:paused}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.75}
+.blob.b1{width:900px;height:900px;left:-160px;top:-240px;background:#dbe7ff;animation:d1 24s ease-in-out infinite alternate}
+.blob.b2{width:820px;height:820px;right:-140px;bottom:-260px;background:#cfe0ff;animation:d2 28s ease-in-out infinite alternate}
+.blob.b3{width:560px;height:560px;left:46%;top:24%;background:#ece6ff;opacity:.6;animation:d3 20s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(260px,180px) scale(1.18)}}
+@keyframes d2{to{transform:translate(-280px,-150px) scale(1.12)}}
+@keyframes d3{to{transform:translate(-200px,160px) scale(.86)}}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:96px 96px;mask-image:radial-gradient(ellipse at 70% 45%,#000 10%,transparent 70%);opacity:.7}
+
+/* flow (slide 3) */
+.flow{display:flex;align-items:stretch}
+.fc{flex:1 1 0;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:34px 30px 32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 14px 40px rgba(11,42,91,.06)}
+.fc b{font-size:31px;font-weight:500;letter-spacing:-.025em;line-height:1.1;margin-top:4px}
+.fc span{font-size:21px;line-height:1.32;color:var(--ink-2)}
+.fc.ai{background:var(--rain);border-color:#c9d8f7}.fc.ai b{color:var(--blue-deep)}
+.ar{flex:none;width:54px;display:grid;place-items:center;color:var(--line-strong);font-size:32px}
+
+/* quotes */
+.quote{background:#fff;border:1px solid var(--line);border-radius:28px;padding:38px 42px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;box-shadow:0 14px 40px rgba(11,42,91,.06)}
+.quote p{font-size:38px;line-height:1.18;color:var(--ink);font-weight:500;letter-spacing:-.02em}
+.quote .label{font-size:16px}
+.quote.key{background:#fdecea;border-color:#f5c8c2}.quote.key .label{color:var(--bad)}
+
+/* features (slide 6) */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ft{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px 30px 28px;display:flex;flex-direction:column;gap:18px;box-shadow:0 14px 40px rgba(11,42,91,.06)}
+.ft h3{font-size:34px}
+.io{display:flex;flex-direction:column;gap:10px}
+.io .k{font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.io .v{font-size:22px;line-height:1.32;color:var(--ink)}
+.io.out{background:var(--rain);border-radius:18px;padding:16px 18px}
+.io.out .k{color:var(--blue)}
+.arrowdown{color:var(--line-strong);font-size:26px;line-height:1;padding-left:4px}
+.ft .thumb{margin-top:auto;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:210px;background:#fff}
+.ft .thumb img{width:250%;max-width:none;display:block}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cmp .card{padding:40px 44px}
+.cmp .q{font-size:44px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin-top:22px}
+.cmp .bad .q{color:var(--ink-2)}
+.strike{background:linear-gradient(transparent 58%,#fbd5d0 58%,#fbd5d0 90%,transparent 90%)}
+.mark{background:linear-gradient(transparent 58%,#cfe0ff 58%,#cfe0ff 90%,transparent 90%)}
+
+/* demo story slides */
+.chapter{display:flex;align-items:center;gap:18px}
+.chapter .n{width:54px;height:54px;border-radius:16px;background:var(--blue);color:#fff;font:600 26px var(--font);display:grid;place-items:center}
+.steps{display:flex;flex-direction:column;gap:22px}
+.step{display:flex;gap:20px;align-items:flex-start}
+.step i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font:600 19px var(--font);font-style:normal;display:grid;place-items:center;margin-top:2px}
+.step div{font-size:27px;line-height:1.35;color:var(--ink-2)}
+.step div b{color:var(--ink);font-weight:600}
+.say{border-left:4px solid var(--blue);padding:6px 0 6px 24px;font-size:28px;line-height:1.38;color:var(--ink);font-weight:500;letter-spacing:-.015em}
+.callout{position:absolute;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px;box-shadow:0 18px 50px rgba(11,42,91,.16);font-size:21px;line-height:1.3;color:var(--ink);display:flex;gap:14px;align-items:center;max-width:420px}
+.callout .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font:600 17px var(--font);display:grid;place-items:center}
+.ring{position:absolute;border:3px solid var(--blue);border-radius:16px;box-shadow:0 0 0 8px rgba(21,82,208,.12)}
+.timeline{position:absolute;left:120px;right:120px;top:150px;display:flex;gap:10px}
+.timeline span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.timeline span.on{background:var(--blue)}
+
+/* eval */
+.vgrid{display:grid;grid-template-columns:340px 1fr 1fr 1fr}
+.vgrid>div{padding:26px 30px;border-top:1px solid var(--line)}
+.vgrid .hd{border-top:0;padding-bottom:20px}
+.vgrid .v3{background:var(--rain)}
+.vgrid .hd.v3{border-radius:24px 24px 0 0}
+.vgrid .last.v3{border-radius:0 0 24px 24px}
+.vgrid .rl b{display:block;font-size:28px;font-weight:600}
+.vgrid .rl span{font-size:20px;color:var(--faint)}
+.big{font-size:104px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.big small{font:500 30px var(--mono);color:var(--faint);letter-spacing:0;margin-left:4px}
+.bar{height:12px;border-radius:6px;background:#e7eaf1;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:#475467;transition:width 1.4s var(--ease) .5s}
+.bar.b i{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.slide.on .bar i{width:var(--w)}
+.stat{font-size:200px;font-weight:600;letter-spacing:-.06em;line-height:.9}
+.stat.bad{color:var(--bad)}.stat.good{color:var(--good)}.stat.blue{color:var(--blue)}
+
+/* money */
+.cost{display:flex;height:120px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.cost div{display:flex;flex-direction:column;justify-content:center;padding:0 24px;font-size:20px;color:var(--ink-2);border-right:1px solid var(--line);width:0;transition:width 1.2s var(--ease)}
+.cost div b{font-size:30px;color:var(--ink);font-weight:600}
+.cost .keep{background:var(--blue);color:#dfe7ff;border:0}.cost .keep b{color:#fff}
+
+/* close */
+.qr{background:#fff;border-radius:28px;padding:30px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.qr img{display:block;width:100%}
+
+
+/* opener */
+.open-mark{width:150px;height:150px;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px rgba(21,82,208,.25);transform:scale(.6) rotate(-12deg);opacity:0;transition:transform 1.1s var(--spring) .2s,opacity .6s var(--ease) .2s}
+.open-mark img{width:100%;height:100%;display:block}
+.slide.on .open-mark{transform:none;opacity:1}
+.open-word{display:flex;font-size:120px;font-weight:500;letter-spacing:-.05em;line-height:1}
+.open-word span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(8px);transition:all .8s var(--spring)}
+.open-word span:nth-child(1){transition-delay:.7s}.open-word span:nth-child(2){transition-delay:.8s}.open-word span:nth-child(3){transition-delay:.9s}.open-word span:nth-child(4){transition-delay:1s}
+.slide.on .open-word span{opacity:1;transform:none;filter:none}
+/* need */
+.bigq{font-size:120px;font-weight:500;letter-spacing:-.045em;line-height:1.02}
+.wavebars{display:flex;align-items:center;gap:6px;height:56px}
+.wavebars i{width:6px;border-radius:3px;background:var(--blue);height:30%;opacity:.8}
+.slide.on .wavebars i{animation:wb 1.3s ease-in-out infinite;animation-delay:calc(var(--k) * -.11s)}
+@keyframes wb{0%,100%{height:20%}50%{height:100%}}
+.transcript{display:flex;flex-direction:column;gap:30px}
+.tl-line{position:absolute;left:31px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.tq{position:relative;display:flex;gap:22px;align-items:flex-start}
+.tq .who{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font:500 18px var(--mono);color:var(--faint);z-index:1}
+.tq>div{background:#fff;border:1px solid var(--line);border-radius:6px 24px 24px 24px;padding:24px 28px;box-shadow:0 14px 40px rgba(11,42,91,.06)}
+.tq p{font-size:28px;line-height:1.25;color:var(--ink);font-weight:500;letter-spacing:-.015em}
+.tq .label{font-size:15px;display:block;margin-top:12px}
+.tq.key>div{background:#fdecea;border-color:#f5c8c2}.tq.key .label{color:var(--bad)}.tq.key .who{color:var(--bad);border-color:#f5c8c2}
+/* today */
+.frag{position:absolute;display:flex;gap:16px;align-items:center;background:#fff;border:1px dashed var(--line-strong);border-radius:20px;padding:16px 22px 16px 16px;box-shadow:0 14px 40px rgba(11,42,91,.07);max-width:420px}
+.frag img{width:64px;height:64px;border-radius:14px;flex:none;object-fit:cover}
+.frag b{display:block;font-size:22px;font-weight:600}.frag span{font-size:18px;color:var(--faint)}
+.dash{fill:none;stroke:var(--line-strong);stroke-width:2;stroke-dasharray:6 8}
+.thread{margin-top:26px;display:flex;flex-direction:column;gap:12px;position:relative;padding-left:26px;border-left:3px solid var(--blue-soft)}
+.thread>div{display:flex;flex-direction:column;gap:4px;background:var(--bg);border-radius:16px;padding:14px 18px}
+.thread .k{font:500 14px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.thread>div>span:last-child{font-size:23px;color:var(--ink)}
+.thread .hot{background:var(--rain)}.thread .hot .k{color:var(--blue)}
+/* features v2 */
+.ft{gap:16px}
+.shotmini{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#fff}
+.shotmini img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform 6s var(--ease)}
+.slide.on .shotmini img{transform:scale(1.06)}
+.io2{display:flex;flex-direction:column;gap:8px;font-size:22px;color:var(--ink-2)}
+.io2 i{font-style:normal;color:var(--line-strong)}
+.io2 b{font-weight:500;color:var(--blue-deep);background:var(--rain);border-radius:14px;padding:12px 16px}
+/* sam */
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:600 24px var(--font);flex:none}
+/* film */
+.film{position:absolute;inset:0;background:#fff;overflow:hidden}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .7s var(--ease);pointer-events:none}
+.sc.on{opacity:1;transform:none;filter:none}
+.ft1{font-size:150px;font-weight:500;letter-spacing:-.05em}
+.sc.dev .cap{font-size:72px;font-weight:500;letter-spacing:-.04em;margin-bottom:40px}
+.sc.dev .frame{width:1280px;aspect-ratio:16/10;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f4f5f8}
+.sc.dev .frame img,.sc.dev .frame video{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.sc.dev video{display:block;width:100%}
+.wave2{position:absolute;bottom:90px;display:flex;gap:8px;height:60px;align-items:center}
+.wave2 i{width:8px;border-radius:4px;background:var(--violet);height:30%}
+.sc.on .wave2 i{animation:wb 1s ease-in-out infinite}
+.wave2 i:nth-child(odd){animation-delay:-.3s}.wave2 i:nth-child(3n){animation-delay:-.6s}
+.sc.stack div{font-size:130px;font-weight:500;letter-spacing:-.05em;line-height:1.05;opacity:0;transform:translateY(30px);transition:all .7s var(--spring)}
+.sc.stack.on div{opacity:1;transform:none}.sc.stack.on div:nth-child(2){transition-delay:.5s}.sc.stack.on div:nth-child(3){transition-delay:1s}
+.sc.end img{width:130px;height:130px;border-radius:34px}
+.sc.end .w1{font-size:110px;font-weight:500;letter-spacing:-.05em;margin-top:24px}
+.sc.end .tg{font-size:34px;color:var(--ink-2);margin-top:10px}
+#s-film.started #filmPlay{opacity:0;pointer-events:none}
+.fctl{position:absolute;left:120px;right:120px;bottom:36px;display:flex;align-items:center;gap:22px;padding:12px 26px 12px 12px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none;z-index:6}
+#s-film.started:not(.playing) .fctl{opacity:1;transform:none;pointer-events:auto}
+#fcPlay{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+#fcPlay svg{width:20px;height:20px}
+.fctl .tm{font-family:var(--mono);font-size:18px;color:var(--ink-2);min-width:128px;font-variant-numeric:tabular-nums}
+.fcBar{position:relative;flex:1;height:34px;cursor:pointer;touch-action:none;outline:none}
+.fcBar .trk,#fcFill{position:absolute;left:0;top:14px;height:6px;border-radius:6px}
+.fcBar .trk{right:0;background:var(--line)}
+#fcFill{background:var(--blue)}
+#fcMarks i{position:absolute;top:14px;width:3px;height:6px;margin-left:-1.5px;background:#fff}
+#fcKnob{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(21,82,208,.16);transition:transform .15s}
+.fcBar:hover #fcKnob,.fcBar.drag #fcKnob{transform:scale(1.2)}
+.fcTip{position:absolute;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:17px;line-height:1.3;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.fcTip b{font-family:var(--mono);font-weight:500;margin-right:8px}
+.fcBar:hover .fcTip,.fcBar.drag .fcTip{opacity:1}
+/* live + new */
+.track{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 14px 40px rgba(11,42,91,.06)}
+.vid{background:#f4f5f8;border-bottom:1px solid var(--line);height:360px;overflow:hidden}
+.vid video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tk{padding:20px 28px 22px}
+.tk ol{margin-top:16px;display:flex;flex-direction:column;gap:8px;counter-reset:k}
+.tk li{font-size:21px;color:var(--ink-2);counter-increment:k;display:flex;gap:12px}
+.tk li::before{content:counter(k);font:500 16px var(--mono);color:var(--blue);background:var(--blue-soft);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.tk li b{color:var(--ink);font-weight:600}
+.nw{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 14px 40px rgba(11,42,91,.06);display:flex;flex-direction:column}
+.nw:not(.big){flex-direction:row}
+.nw.big .vid{flex:1;height:auto;min-height:0}
+.nw .vid.sm{height:auto;width:46%;border-bottom:0;border-right:1px solid var(--line)}
+.nw .nb{padding:22px 28px}
+.nw h3{font-size:34px;margin-top:14px}.nw p{font-size:21px;margin-top:10px}
+/* dots */
+.dotcard{padding:30px 34px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:22px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#dfe3ea;transform:scale(0);transition:transform .5s var(--spring),background .4s}
+.slide.on .dots i{transform:none}
+.dots i.p{background:var(--blue)}.dots i.x{background:#f2b8b0}
+.dl{margin-top:20px;font-size:22px;color:var(--ink-2);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dl b{font-size:44px;font-weight:600;color:var(--ink);letter-spacing:-.03em}
+.dl span{margin-left:auto;font:500 15px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.dl .bad{color:var(--bad)}.dl .good{color:var(--good)}
+.lg{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:-1px}
+
+
+.sc.prac{justify-content:flex-start;padding-top:120px}
+.sc.prac .cap{font-size:72px;font-weight:500;letter-spacing:-.04em;margin-bottom:40px}
+.room{width:1180px;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.rbar{display:flex;align-items:center;gap:18px;padding:22px 30px;border-bottom:1px solid var(--line)}
+.rbar b{display:block;font-size:24px;font-weight:600}.rbar span{font-size:18px;color:var(--faint)}
+.rtag{margin-left:auto;font:500 14px var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)!important;background:#f1ecfe;border-radius:99px;padding:8px 14px}
+.rav{width:56px;height:56px;border-radius:50%;background:#fbe9ef;color:#a2365f;display:grid;place-items:center;font:600 22px var(--font);flex:none}
+.rav.sm{width:46px;height:46px;font-size:19px}
+.msgs{padding:30px 34px;display:flex;flex-direction:column;gap:22px;min-height:430px}
+.msgs .me,.msgs .her{opacity:0;transform:translateY(14px);transition:all .45s var(--ease)}
+.msgs .on{opacity:1;transform:none}
+.me{align-self:flex-end;max-width:70%}
+.me span{display:inline-block;background:var(--blue);color:#fff;border-radius:22px 22px 6px 22px;padding:16px 22px;font-size:28px;line-height:1.3;white-space:pre-wrap}
+.me span:empty{display:none}
+.her{display:flex;gap:16px;align-items:flex-start;max-width:85%}
+.her p{font-size:34px;line-height:1.3;font-weight:500;letter-spacing:-.015em;margin-top:6px}
+.her p span{opacity:.18;transition:opacity .18s}.her p span.said{opacity:1}
+.wv{display:flex;gap:5px;height:24px;align-items:center}
+.wv i{width:5px;border-radius:3px;background:var(--violet);height:25%}
+.her.talk .wv i{animation:wb .9s ease-in-out infinite}.wv i:nth-child(2n){animation-delay:-.3s}.wv i:nth-child(3n){animation-delay:-.6s}
+.her:not(.talk) .wv{opacity:.25}
+
+
+.car{height:620px}
+.ci{position:absolute;inset:0;display:grid;grid-template-columns:1.55fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(11,42,91,.08);opacity:0;transform:translateX(60px) scale(.98);pointer-events:none;transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.ci.prev{transform:translateX(-60px) scale(.98)}
+.ci.on{opacity:1;transform:none;pointer-events:auto}
+.cm{background:#f4f5f8;border-right:1px solid var(--line);overflow:hidden}
+.cm video,.cm img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.cm img{transition:transform 7s var(--ease)}.ci.on .cm img{transform:scale(1.08)}
+.ct{padding:48px 46px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.cn{font:500 20px var(--mono);color:var(--blue);letter-spacing:.06em}.cn span{color:var(--faint)}
+.ct h3{font-size:52px;line-height:1.05;letter-spacing:-.035em;margin-top:6px}
+.ct p{font-size:26px;line-height:1.4}
+.cnav{display:flex;justify-content:space-between;align-items:center}
+.dots2{display:flex;gap:10px}.dots2 i{width:12px;height:12px;border-radius:99px;background:var(--line-strong);transition:all .35s var(--ease);cursor:pointer}
+.dots2 i.on{width:40px;background:var(--blue)}
+
+.sc.dev .cap{font-size:64px;margin-bottom:34px}
+.sc.intro .ft0{font-size:56px;font-weight:500;color:var(--ink-2);letter-spacing:-.03em;opacity:0;transition:opacity .8s var(--ease) .2s}
+.sc.intro.on .ft0{opacity:1}
+.lockup{display:flex;align-items:center;gap:30px;margin-top:26px;opacity:0;transition:opacity .9s var(--ease) 1.2s}
+.sc.intro.on .lockup{opacity:1}
+.lockup img{width:130px;height:130px;border-radius:34px}
+.lockup span{font-size:150px;font-weight:500;letter-spacing:-.05em}
+/* live overlay */
+#live{position:fixed;inset:0;z-index:2000;background:#fff;display:none}
+#live.on{display:block}
+#live iframe{border:0;width:100%;height:100%;display:block}
+#live .exit{position:absolute;right:24px;top:24px;z-index:3;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:rgba(11,18,32,.6);color:#fff;border:0;cursor:pointer;opacity:.5}
+#live .exit:hover,#live .exit:focus{opacity:1}
+#live .stat{position:absolute;inset:0;display:grid;place-items:center;font:500 22px var(--font);color:var(--ink-2);pointer-events:none;transition:opacity .4s}
+#live .stat.hide{opacity:0}
+
+/* chrome */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--ease);z-index:1002}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.92);color:#334762;box-shadow:0 6px 20px rgba(0,0,0,.12);font:13px var(--mono);letter-spacing:.04em;z-index:1002;transition:opacity .8s,transform .8s var(--ease)}
+#hint.gone{opacity:0;transform:translate(-50%,40px)}
+#hint kbd{border:1px solid #c5cedb;border-radius:5px;padding:1px 6px;font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.15s!important}.r,.w>span,.f{transform:none!important;filter:none!important}}
+@media print{html,body{overflow:visible;height:auto}.viewport{position:static}.stage{position:static;transform:none!important}
+  .slide{position:relative;visibility:visible!important;opacity:1!important;transform:none!important;width:1920px;height:1080px;break-after:page}
+  .r,.f,.w>span{opacity:1!important;transform:none!important;filter:none!important}.progress,#hint{display:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="viewport" id="viewport"><main class="stage" id="stage">
+
+<!-- 0 · OPENING SCREEN (unnumbered) -->
+<section class="slide zoom" id="s-open" style="--sb:#fff">
+  <div class="fx"><div class="blob b1" style="opacity:.45"></div><div class="blob b2" style="opacity:.45"></div><div class="grain"></div></div>
+  <div class="abs" style="left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;gap:40px">
+    <div class="open-mark"><img src="assets/grid-icon.svg" alt=""></div>
+    <div class="open-word"><span>g</span><span>r</span><span>i</span><span>d</span></div>
+  </div>
+  <div class="abs label r" style="--d:1.6s;left:0;right:0;top:760px;text-align:center">INF2573 · Team 6 · Final Demo Day</div>
+  <div class="abs r" style="--d:2.2s;left:0;right:0;top:960px;text-align:center;font:500 18px var(--mono);letter-spacing:.1em;color:var(--faint);text-transform:uppercase">Press → to begin</div>
+</section>
+
+<!-- 1 · TITLE -->
+<section class="slide zoom" style="--sb:linear-gradient(160deg,#ffffff,#eef3ff 55%,#dbe7ff)">
+  <div class="fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+  <div class="abs r" style="left:124px;top:78px;display:flex;align-items:center;gap:20px"><img src="assets/grid-icon.svg" alt="" style="width:72px;height:72px"><span style="font-size:58px;font-weight:500;letter-spacing:-.035em">grid</span></div>
+  <h1 class="abs split" style="left:120px;top:300px;width:860px;font-size:128px">The connection is just the <span class="blue">beginning.</span></h1>
+  <p class="abs r" style="--d:.6s;left:124px;top:720px;width:760px;font-size:34px">Prepare for a career conversation, capture what mattered, and follow through.</p>
+  <span class="abs label r" style="--d:.7s;left:124px;top:930px">INF2573 · Team 6</span>
+  <div class="abs shot float r" style="--d:.3s;left:1010px;top:190px;width:1040px"><img src="assets/home.jpg" alt="Grid Home"></div>
+  <div class="abs phone float r" style="--d:.5s;--fd:-2s;left:880px;top:470px;width:250px"><img src="assets/m-home.jpg" alt="Grid on a phone"></div>
+</section>
+
+<!-- 2 · THE MOMENT -->
+<section class="slide">
+  <div class="top label r"><b>00</b> · Opening · The moment</div>
+  <h2 class="abs split" style="left:120px;top:170px;width:1500px">Twenty minutes with someone doing the work <span class="blue">you want to do.</span></h2>
+  <div class="abs" style="left:120px;right:120px;top:470px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+    <div class="card r" style="--d:.3s;padding:36px 38px"><div class="ico b"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div class="label" style="margin-top:26px">Before</div><h3 style="margin-top:8px">A question worth asking</h3><p style="font-size:24px;margin-top:12px">You want to ask something they can actually answer.</p></div>
+    <div class="card r" style="--d:.45s;padding:36px 38px"><div class="ico b"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="label" style="margin-top:26px">During</div><h3 style="margin-top:8px">Good advice, and a promise</h3><p style="font-size:24px;margin-top:12px">It goes well. You say you’ll do something with it.</p></div>
+    <div class="card r f" data-step="1" style="--d:.6s;padding:36px 38px;border-style:dashed;background:#fafbfd"><div class="ico" style="color:var(--bad);background:#fdecea"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="label" style="margin-top:26px;color:var(--bad)">A week later</div><h3 style="margin-top:8px">How much can you still use?</h3><p style="font-size:24px;margin-top:12px">The question, the advice, the promise: scattered or gone.</p></div>
+  </div>
+  <p class="abs f" data-step="2" style="left:120px;top:880px;width:1500px;font-size:36px;color:var(--ink)">We built <b class="blue">Grid</b> for students and early-career professionals in exactly that moment.</p>
+  <div class="pg">02</div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="slide" id="s-who">
+  <div class="top label r"><b>00</b> · Opening · Who it’s for</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1680px">Three people. <span class="blue">Three conversations.</span></h2>
+  <div class="abs" style="left:120px;right:120px;top:360px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+    <div class="card r" style="--d:.2s;padding:44px 44px 48px"><span class="tag">Preparing for an interview</span><h3 style="margin-top:24px;font-size:40px">“I want to walk in confident.”</h3><p style="font-size:24px;margin-top:18px">Needs: practise out loud and know what to say first.</p><p style="font-size:24px;margin-top:14px;color:var(--ink)"><b>Grid:</b> rehearse with a voice partner, then a debrief with next steps.</p></div>
+    <div class="card r" style="--d:.32s;padding:44px 44px 48px"><span class="tag ai">Building a mentor relationship</span><h3 style="margin-top:24px;font-size:40px">“I can’t forget what they told me.”</h3><p style="font-size:24px;margin-top:18px">Needs: remember the advice, do it, and report back.</p><p style="font-size:24px;margin-top:14px;color:var(--ink)"><b>Grid:</b> notes become takeaways and promises, then a follow-up in your words.</p></div>
+    <div class="card r" style="--d:.44s;padding:44px 44px 48px"><span class="tag neutral">Keeping a network for later</span><h3 style="margin-top:24px;font-size:40px">“I don’t want to only reach out when I need something.”</h3><p style="font-size:24px;margin-top:18px">Needs: stay in touch without a spreadsheet.</p><p style="font-size:24px;margin-top:14px;color:var(--ink)"><b>Grid:</b> Home brings back who to check in with, and why now.</p></div>
+  </div>
+  <div class="abs label r" style="--d:.7s;left:124px;top:960px">Students first · anyone building a career through conversations next</div>
+  <div class="pg">03</div>
+</section>
+
+<!-- 3 · PRODUCT -->
+<section class="slide">
+  <div class="top label r"><b>01</b> · Product overview · What Grid does</div>
+  <h2 class="abs split" style="left:120px;top:170px;width:1680px">Prepare. Capture. <span class="blue">Follow through.</span></h2>
+  <div class="abs flow" style="left:120px;right:120px;top:430px">
+    <div class="fc r" style="--d:.2s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg></div><b>Add a person</b><span>From LinkedIn, an export, or by hand</span></div>
+    <div class="ar r" style="--d:.28s">→</div>
+    <div class="fc ai r" style="--d:.36s"><div class="ico b"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg></div><b>Plan a chat</b><span>Your goal in, an opener and questions out</span></div>
+    <div class="ar r" style="--d:.44s">→</div>
+    <div class="fc r" style="--d:.52s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><b>Have the chat</b><span>Phone away. Nothing is recorded</span></div>
+    <div class="ar r" style="--d:.6s">→</div>
+    <div class="fc ai r" style="--d:.68s"><div class="ico b"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><b>Capture</b><span>Messy notes in, takeaways and promises out</span></div>
+    <div class="ar r" style="--d:.76s">→</div>
+    <div class="fc r" style="--d:.84s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></div><b>Follow through</b><span>Home brings it back when it matters</span></div>
+  </div>
+  <div class="abs r" style="--d:1s;left:120px;top:830px;display:flex;gap:44px;font-size:23px;color:var(--ink-2);align-items:center">
+    <span><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--blue);margin-right:12px"></i>Grid suggests</span>
+    <span><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#fff;border:1.5px solid var(--line-strong);margin-right:12px"></i>You decide and act</span>
+    <span class="tag good" style="margin-left:20px">Grid never sends, posts or records for you</span>
+  </div>
+  <div class="pg">04</div>
+</section>
+
+<!-- 4 · USER NEED -->
+<section class="slide">
+  <div class="top label r"><b>02</b> · User need · What we heard</div>
+  <div class="abs r" style="--d:.15s;left:120px;top:190px;width:980px">
+    <div class="bigq">“I forget what <span class="blue">they told me.”</span></div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:40px">
+      <div class="wavebars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="label">Interview 1 · 05:36</span>
+    </div>
+    <p style="margin-top:70px;width:900px">Meeting people is one thing. Remembering what they said, and doing something with it, is harder.</p>
+  </div>
+  <div class="abs transcript" style="left:1200px;top:150px;width:600px">
+    <div class="tl-line"></div>
+    <div class="tq r" style="--d:.4s"><span class="who">P2</span><div><p>“They’re so messy because you’re not focusing on the laptop.”</p><span class="label">09:51 · notes after a chat</span></div></div>
+    <div class="tq r" style="--d:.6s"><span class="who">P2</span><div><p>“The pain point is staying connected… I didn’t get a response.”</p><span class="label">06:40 · keeping it going</span></div></div>
+    <div class="tq key r" style="--d:.8s"><span class="who">P1</span><div><p>“I would never pull out an AI note taker during the conversation.”</p><span class="label">08:42 · so Grid never records</span></div></div>
+  </div>
+  <div class="src">Two exploratory interviews. They gave us one specific problem to build around.</div>
+  <div class="pg">05</div>
+</section>
+
+<!-- THE GAP -->
+<section class="slide" id="s-gap">
+  <div class="top label r"><b>02</b> · User need · The gap</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1680px">Career centres get you <span class="blue">into the room.</span><br>Nobody helps with the conversation.</h2>
+  <div class="abs" style="left:120px;right:120px;top:450px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card r" style="--d:.25s;padding:44px 48px"><div class="label">What schools already pay for</div>
+      <ul style="font-size:30px;line-height:1.7;margin-top:18px;padding-left:30px"><li>Career fairs</li><li>Industry reps and info sessions</li><li>Networking events</li><li>Mentorship matching</li></ul></div>
+    <div class="card r" style="--d:.4s;padding:44px 48px;background:var(--rain);border-color:#c9d8f7"><div class="label" style="color:var(--blue)">What’s still missing</div>
+      <ul style="font-size:30px;line-height:1.7;margin-top:18px;padding-left:30px;color:var(--ink)"><li><b>Before:</b> what to ask this person</li><li><b>During:</b> being present, not taking notes</li><li><b>After:</b> remembering, doing it, following up</li></ul></div>
+  </div>
+  <div class="src">From our own co-op and internship searches, and our interviews.</div>
+  <div class="pg">06</div>
+</section>
+
+<!-- 5 · TODAY VS GRID -->
+<section class="slide" style="--sb:#fff">
+  <div class="top label r"><b>02</b> · Value · Today vs. Grid</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1680px">Three apps hold the pieces. <span class="blue">Grid holds the thread.</span></h2>
+  <!-- left: scattered -->
+  <div class="abs r" style="--d:.2s;left:120px;top:360px;width:760px;height:560px">
+    <div class="label" style="position:absolute;left:0;top:0">Today</div>
+    <div class="frag float" style="left:0;top:70px;--fd:-1s"><img src="assets/t-linkedin.png" alt=""><div><b>Maya Patel</b><span>Product designer · Notion</span></div></div>
+    <div class="frag float" style="left:300px;top:220px;--fd:-3s"><img src="assets/t-chatgpt.png" alt=""><div><b>“10 questions to ask a designer”</b><span>Generic, not about Maya</span></div></div>
+    <div class="frag float" style="left:40px;top:380px;--fd:-5s"><img src="assets/t-notes.png" alt=""><div><b>“send portfolio??”</b><span>Written in a hurry, a week ago</span></div></div>
+    <svg class="abs" style="left:0;top:0;width:760px;height:560px;pointer-events:none" viewBox="0 0 760 560"><path d="M250 150 C 330 190, 330 200, 360 230" class="dash"/><path d="M400 330 C 330 360, 300 370, 250 395" class="dash"/></svg>
+  </div>
+  <div class="abs r" style="--d:.45s;left:900px;top:600px;font-size:60px;color:var(--line-strong)">→</div>
+  <!-- right: one thread -->
+  <div class="abs card r" style="--d:.55s;left:1020px;top:360px;width:780px;padding:34px 38px">
+    <div style="display:flex;align-items:center;gap:18px"><img src="assets/grid-icon.svg" alt="" style="width:46px;height:46px"><div><div style="font-size:28px;font-weight:600">Coffee chat with Maya</div><div style="font-size:19px;color:var(--faint)">Thursday · 30 min</div></div><span class="tag ai" style="margin-left:auto">One thread</span></div>
+    <div class="thread">
+      <div><span class="k">Your goal</span><span>Learn how Maya moved into product design</span></div>
+      <div><span class="k">Ask</span><span>“What do you wish you’d known when you started?”</span></div>
+      <div><span class="k">You learned</span><span>Show the decisions behind one project</span></div>
+      <div class="hot"><span class="k">You said you’d</span><span>Send your portfolio draft · due Friday</span></div>
+    </div>
+  </div>
+  <div class="abs r" style="--d:.8s;left:1020px;top:920px;font-size:22px;color:var(--ink-2)"><b style="color:var(--violet)">Why AI earns its place:</b> it drafts questions and pulls out promises. You edit and decide.</div>
+  <div class="pg">07</div>
+</section>
+
+<!-- 6 · FEATURES -->
+<section class="slide">
+  <div class="top label r"><b>03</b> · What Grid does · Input and output</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1680px">Your input in. <span class="blue">Something you can use out.</span></h2>
+  <div class="abs feat" style="left:120px;right:120px;top:320px">
+    <div class="ft r" style="--d:.2s"><div class="shotmini"><img src="assets/chat-prep.jpg" alt="Plan"></div><h3>Prep brief</h3><div class="io2"><span>Your goal</span><i>→</i><b>An opener and questions to adapt</b></div></div>
+    <div class="ft r" style="--d:.32s"><div class="shotmini"><img src="assets/chat-notes.jpg" alt="Notes"></div><h3>Capture</h3><div class="io2"><span>Your notes</span><i>→</i><b>Takeaways, and who promised what</b></div></div>
+    <div class="ft r" style="--d:.44s"><div class="shotmini"><img src="assets/voice-last.jpg" alt="Rehearse"></div><h3>Practice debrief</h3><div class="io2"><span>What you said</span><i>→</i><b>A rules-based score, and next steps for Home</b></div></div>
+    <div class="ft r" style="--d:.56s"><div class="shotmini"><img src="assets/home.jpg" alt="Home"></div><h3>Home · Next up</h3><div class="io2"><span>Timing, promises</span><i>→</i><b>One next action, and why now</b></div></div>
+  </div>
+  <div class="pg">08</div>
+</section>
+
+<!-- 7 · P01 TRACE -->
+<section class="slide" style="--sb:#fff">
+  <div class="top label r"><b>03</b> · What Grid does · A real output</div>
+  <h2 class="abs split" style="left:120px;top:160px;width:1680px">Questions a student <span class="hl">would actually say.</span></h2>
+  <div class="abs card r" style="--d:.2s;left:120px;top:370px;width:1680px;padding:26px 40px;display:flex;gap:30px;align-items:center;background:var(--bg);box-shadow:none"><span class="tag">Case P01</span><span style="font-size:30px"><span style="color:var(--faint)">Student’s goal:</span> Learn how RBC hires UX research interns</span></div>
+  <div class="abs cmp" style="left:120px;right:120px;top:520px">
+    <div class="card bad r" style="--d:.35s"><span class="tag neutral">Post eval · earlier version</span><div class="q">“What surprised you most about <span class="strike">UX Researcher</span>?”</div><p style="font-size:23px;margin-top:22px">The job title pasted straight into the question.</p></div>
+    <div class="card r f" data-step="1" style="border-color:#c9d8f7;background:var(--rain)"><span class="tag">Grid - Final · today</span><div class="q">“What surprised you most about <span class="mark">working as a UX researcher</span>?”</div><p style="font-size:23px;margin-top:22px;color:var(--ink)">Said the way a student would. They still choose what to ask, keep and send.</p></div>
+  </div>
+  <div class="src">Actual eval trace, December 2 report, case P01. Whether mentors prefer these questions is a pilot question.</div>
+  <div class="pg">09</div>
+</section>
+
+<!-- HUMAN vs AI -->
+<section class="slide" id="s-agency">
+  <div class="top label r"><b>03</b> · What Grid does · You decide</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1680px">The AI shows its work. <span class="blue">Your experience takes over.</span></h2>
+  <div class="abs" style="left:120px;right:120px;top:350px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+    <div class="card r" style="--d:.2s;padding:40px 44px"><span class="tag ai">Why this?</span><h3 style="margin-top:22px">Every suggestion shows its source</h3><p style="font-size:24px;margin-top:14px">“From your note on Nov 12” · “You said you’d send it Friday.” Built from your own words, not a generic chat.</p></div>
+    <div class="card r" style="--d:.32s;padding:40px 44px"><span class="tag ai">Talk back</span><h3 style="margin-top:22px">Tell it when it’s wrong</h3><p style="font-size:24px;margin-top:14px">Edit anything, mark “not right”, or say “not enough info”. Nothing is sent, posted or recorded for you.</p></div>
+    <div class="card r" style="--d:.44s;padding:40px 44px"><span class="tag good">Over time</span><h3 style="margin-top:22px">Prompts fade as you grow</h3>
+      <div style="display:flex;align-items:flex-end;gap:14px;height:120px;margin-top:22px">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><i style="height:78px;background:var(--blue);border-radius:6px"></i><i style="height:20px;background:var(--line-strong);border-radius:6px"></i></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><i style="height:50px;background:var(--blue);border-radius:6px"></i><i style="height:48px;background:var(--line-strong);border-radius:6px"></i></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><i style="height:22px;background:var(--blue);border-radius:6px"></i><i style="height:80px;background:var(--line-strong);border-radius:6px"></i></div>
+      </div>
+      <p style="font-size:20px;margin-top:12px"><span style="color:var(--blue)">■</span> Grid suggests &nbsp; <span style="color:#b4bdcc">■</span> You do on your own</p></div>
+  </div>
+  <div class="abs card r" style="--d:.6s;left:120px;right:120px;top:800px;padding:30px 44px;display:flex;gap:28px;align-items:center">
+    <span class="tag neutral" style="white-space:nowrap">Conversations meander</span><p style="font-size:26px;color:var(--ink)">Prep gives a goal and two questions, not a script. Afterwards, rough notes or a 30-second voice note are enough to capture what mattered.</p>
+  </div>
+  <div class="pg">10</div>
+</section>
+
+<!-- 8 · SAM -->
+<section class="slide zoom" style="--sb:linear-gradient(160deg,#ffffff,#eef3ff 55%,#dbe7ff)">
+  <div class="fx"><div class="blob b1"></div><div class="blob b3"></div><div class="grain"></div></div>
+  <div class="top label r"><b>04</b> · Demo · Sam’s week</div>
+  <h2 class="abs split" style="left:120px;top:220px;width:860px;font-size:96px">Sam is moving into UX research. On Thursday, <span class="blue">coffee with Maya.</span></h2>
+  <p class="abs r" style="--d:.6s;left:124px;top:640px;width:780px">A resume, a handful of LinkedIn connections, and twenty minutes that could matter. Here’s how Grid helps before, during and after.</p>
+  <!-- calendar + chips -->
+  <div class="abs card float r" style="--d:.3s;left:1080px;top:200px;width:560px;padding:0;overflow:hidden">
+    <div style="background:var(--blue);color:#fff;padding:18px 28px;font:500 18px var(--mono);letter-spacing:.1em;text-transform:uppercase">Thursday</div>
+    <div style="padding:28px 30px;display:flex;gap:22px;align-items:center"><div class="av" style="background:#e3ecfd;color:var(--blue)">MP</div><div><div style="font-size:30px;font-weight:600">Coffee with Maya Patel</div><div style="font-size:21px;color:var(--faint)">Product designer · Notion · 2:00–2:30</div></div></div>
+    <div style="padding:0 30px 28px;display:flex;gap:10px;flex-wrap:wrap"><span class="tag ai">✦ Plan ready</span><span class="tag neutral">3 questions</span><span class="tag neutral">Rehearsed</span></div>
+  </div>
+  <div class="abs card float r" style="--d:.5s;--fd:-2s;left:1240px;top:560px;padding:22px 26px;display:flex;gap:18px;align-items:center"><div class="ico b" style="width:58px;height:58px;border-radius:16px"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></div><div><b style="font-size:23px;font-weight:600">Test resume - Sam Taylor.pdf</b><div style="font-size:18px;color:var(--faint)">Operations → UX research</div></div></div>
+  <div class="abs card float r" style="--d:.65s;--fd:-4s;left:1000px;top:760px;padding:22px 26px;display:flex;gap:18px;align-items:center"><img src="assets/t-linkedin.png" alt="" style="width:58px;height:58px;border-radius:14px"><div><b style="font-size:23px;font-weight:600">12 connections</b><div style="font-size:18px;color:var(--faint)">Read-only, through the LinkedIn connector</div></div></div>
+  <div class="pg">11</div>
+</section>
+
+<!-- 9 · PROMO FILM -->
+<section class="slide" id="s-film" style="--sb:#fff">
+  <div class="film" id="film">
+    <div class="sc intro" data-in="0" data-out="4.5"><div class="ft0">Introducing</div><div class="lockup"><img src="assets/grid-icon.svg" alt=""><span>Grid AI</span></div></div>
+    <div class="sc dev" data-in="4.5" data-out="15.2"><div class="cap">Bring in <span class="blue">the people you know.</span></div><div class="frame"><video muted playsinline preload="auto" src="assets/film-s1.webm" data-t="0" data-rate="1.36"></video></div></div>
+    <div class="sc dev" data-in="15.2" data-out="19.4"><div class="cap">We’ll walk you <span class="blue">through Grid.</span></div><div class="frame"><video muted playsinline preload="auto" src="assets/film-s2.webm" data-t="0" data-rate="1.6"></video></div></div>
+    <div class="sc dev" data-in="19.4" data-out="25.2"><div class="cap">Plan what you’ll ask.</div><div class="frame"><img src="assets/chat-prep.jpg" alt=""></div></div>
+    <div class="sc dev" data-in="25.2" data-out="31.7"><div class="cap">Capture <span class="blue">what mattered.</span></div><div class="frame"><img src="assets/chat-notes.jpg" alt=""></div></div>
+    <div class="sc dev" data-in="31.7" data-out="37.2"><div class="cap">Follow through.</div><div class="frame"><video muted playsinline preload="auto" src="assets/film-s5.webm" data-t="0"></video></div></div>
+    <div class="sc dev" data-in="37.2" data-out="41.7"><div class="cap">Grow with <span class="blue">every conversation.</span></div><div class="frame"><img src="assets/skills.jpg" alt=""></div></div>
+    <div class="sc prac" data-in="41.7" data-out="58.6">
+      <div class="cap">Practise <span class="blue">before it counts.</span></div>
+      <div class="room">
+        <div class="rbar"><span class="rav">P</span><div><b>Priya Shah</b><span>practice version · UX researcher at Shopify</span></div><span class="rtag">Rehearse</span></div>
+        <div class="msgs">
+          <div class="me" data-type-at="45" data-type-end="46.4"><span>I have an interview Friday. Where do I start?</span></div>
+          <div class="her" data-voice="1" data-at="46.8"><span class="rav sm">P</span><div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span data-w="0">Oh, </span><span data-w="0.48">congratulations! </span><span data-w="2.32">Lead </span><span data-w="2.56">with </span><span data-w="2.88">one </span><span data-w="3.12">project </span><span data-w="3.68">where </span><span data-w="3.96">your </span><span data-w="4.24">work </span><span data-w="4.48">changed </span><span data-w="4.88">a </span><span data-w="4.96">decision. </span><span data-w="5.92">Which </span><span data-w="6.16">one </span><span data-w="6.32">would </span><span data-w="6.48">you </span><span data-w="6.72">pick? </span></p></div></div>
+          <div class="me" data-type-at="54.1" data-type-end="54.8"><span>My capstone. It changed the booking flow.</span></div>
+          <div class="her" data-voice="2" data-at="55.05"><span class="rav sm">P</span><div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span data-w="0">That’s </span><span data-w="0.313">a </span><span data-w="0.395">great </span><span data-w="0.65">one. </span><span data-w="1.057">Keep </span><span data-w="1.324">it </span><span data-w="1.405">to </span><span data-w="1.486">three </span><span data-w="1.718">minutes, </span><span data-w="2.125">and </span><span data-w="2.322">you’re </span><span data-w="2.485">ready. </span></p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sc end" data-in="58.6" data-out="999"><img src="assets/grid-icon.svg" alt=""><div class="w1">Grid AI</div><div class="tg">The connection is just the beginning.</div></div>
+  </div>
+  <audio id="filmAudio" preload="auto" src="assets/promo64.mp3"></audio>
+  <audio id="v1" preload="auto" src="assets/priya-1.mp3"></audio>
+  <audio id="v2" preload="auto" src="assets/priya-2.mp3"></audio>
+  <audio class="nar" preload="auto" src="assets/nar-1.mp3" data-at="1.2"></audio><audio class="nar" preload="auto" src="assets/nar-3.mp3" data-at="5.2"></audio><audio class="nar" preload="auto" src="assets/nar-2.mp3" data-at="15.5"></audio><audio class="nar" preload="auto" src="assets/nar-4.mp3" data-at="19.7"></audio><audio class="nar" preload="auto" src="assets/nar-5.mp3" data-at="25.8"></audio><audio class="nar" preload="auto" src="assets/nar-6.mp3" data-at="32.3"></audio><audio class="nar" preload="auto" src="assets/nar-7.mp3" data-at="37.8"></audio><audio class="nar" preload="auto" src="assets/nar-8.mp3" data-at="42.2"></audio><audio class="nar" preload="auto" src="assets/nar-9.mp3" data-at="59.4"></audio>
+  <button class="btn ghost" id="filmPlay" style="position:absolute;right:120px;bottom:60px;font-size:20px;padding:16px 28px">▶ Play film</button>
+  <div class="fctl" id="filmCtl">
+    <button type="button" id="fcPlay" aria-label="Pause film"></button>
+    <span class="tm" id="fcTime">0:00 / 1:04</span>
+    <div class="fcBar" id="fcBar" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="64" aria-valuenow="0"><div class="trk"></div><div id="fcFill"></div><div id="fcMarks"></div><div id="fcKnob"></div><div class="fcTip" id="fcTip"></div></div>
+  </div>
+</section>
+
+<!-- 10 · LIVE WALKTHROUGH -->
+<section class="slide" id="s-live" style="--sb:#fff">
+  <div class="top label r"><b>04</b> · Live walkthrough</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1100px">Now, <span class="blue">live.</span></h2>
+  <div class="abs r" style="--d:.3s;left:1180px;top:170px;display:flex;gap:16px"><button class="btn primary" id="goLive">Open Grid live →</button><a class="btn ghost" href="https://thegrid-ai.vercel.app/" target="_blank" rel="noopener">New tab</a></div>
+  <div class="abs" style="left:120px;right:120px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:32px">
+    <div class="track r" style="--d:.35s"><div class="vid"><video muted playsinline loop preload="auto" src="assets/new.webm" data-from="0" data-to="44"></video></div>
+      <div class="tk"><span class="tag">New user · Sam</span><ol><li>Create an account with LinkedIn</li><li>Upload a resume → first steps</li><li><b>LinkedIn connector (MCP)</b> → pick 3 people</li><li>Plan a chat with Maya</li></ol></div></div>
+    <div class="track r" style="--d:.5s"><div class="vid"><video muted playsinline loop preload="auto" src="assets/existing.webm" data-from="0" data-to="22.8"></video></div>
+      <div class="tk"><span class="tag ai">Existing user · sample workspace</span><ol><li>Home: Next up, and why now</li><li>Notes → promises pulled out</li><li>Follow-up draft from the note</li><li><b>Rehearse out loud</b>, then a score and next steps</li></ol></div></div>
+  </div>
+  <div class="abs label r" style="--d:.7s;left:124px;top:1000px">thegrid-ai.vercel.app · built-in sample AI · Esc to come back</div>
+  <div class="pg">13</div>
+</section>
+
+<!-- 10 · CHANGES + FEATURES CAROUSEL -->
+<section class="slide" id="s-car">
+  <div class="top label r"><b>04</b> · What’s new, and what Grid does</div>
+  <h2 class="abs split" style="left:120px;top:140px;width:1680px">What’s new, and <span class="blue">what Grid does.</span></h2>
+  <div class="abs car r" style="--d:.25s;left:120px;right:120px;top:300px" data-n="7">
+      <div class="ci" data-k="0"><div class="cm"><video muted playsinline preload="auto" src="assets/car-linkedin.webm" data-a="0" data-b="9.9"></video></div><div class="ct"><div class="cn">01 <span>/ 07</span></div><span class="tag">New · Onboarding</span><h3>LinkedIn, through a real MCP connector</h3><p>Grid’s own LinkedIn MCP server reads your sign-in and the Connections export you choose, saved to your account. You pick who to add, nothing is posted, and Claude can read it with your token.</p></div></div>
+      <div class="ci" data-k="1"><div class="cm"><video muted playsinline preload="auto" src="assets/car-voice.webm" data-a="0" data-b="14"></video></div><div class="ct"><div class="cn">02 <span>/ 07</span></div><span class="tag ai">New · Practice</span><h3>Voice rehearsal that listens</h3><p>Rehearse out loud with a partner that knows your goal and who you’re meeting. Misheard words (“park designer”) are caught and fixed only if you accept. The debrief scores your answers and adds next steps to Home.</p></div></div>
+      <div class="ci" data-k="2"><div class="cm"><video muted playsinline preload="auto" src="assets/car-firstrun.webm" data-a="0" data-b="24.9"></video></div><div class="ct"><div class="cn">03 <span>/ 07</span></div><span class="tag">New · First run</span><h3>Resume in, first plan out</h3><p>Create an account with LinkedIn or Google. Grid reads a resume into a starting plan, then a walk-through sits next to each step while the rest of the page blurs. Returning users go straight to Home.</p></div></div>
+      <div class="ci" data-k="3"><div class="cm"><img src="assets/chat-prep.jpg" alt=""></div><div class="ct"><div class="cn">04 <span>/ 07</span></div><span class="tag neutral">Before the chat</span><h3>Prep brief</h3><p>Your goal in; an opener and questions to adapt out. Said the way a student would say them, never sent for you.</p></div></div>
+      <div class="ci" data-k="4"><div class="cm"><video muted playsinline preload="auto" src="assets/car-capture.webm" data-a="0" data-b="4.7"></video></div><div class="ct"><div class="cn">05 <span>/ 07</span></div><span class="tag neutral">After the chat</span><h3>Capture</h3><p>Messy notes in; takeaways and who promised what out. Nothing is recorded during the conversation.</p></div></div>
+      <div class="ci" data-k="5"><div class="cm"><video muted playsinline preload="auto" src="assets/car-follow.webm" data-a="0" data-b="4.8"></video></div><div class="ct"><div class="cn">06 <span>/ 07</span></div><span class="tag neutral">Follow through</span><h3>Follow-up draft</h3><p>A draft built from your own note, with the source shown. You edit it and you send it.</p></div></div>
+      <div class="ci" data-k="6"><div class="cm"><video muted playsinline preload="auto" src="assets/car-home.webm" data-a="0" data-b="7.2"></video></div><div class="ct"><div class="cn">07 <span>/ 07</span></div><span class="tag neutral">Every day</span><h3>Home · Next up</h3><p>One next action, and why now: the promise that is due, the chat that needs prep, or the person to check in with.</p></div></div>
+  </div>
+  <div class="abs cnav" style="left:120px;right:120px;top:960px"><div class="dots2"><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i><i data-k="3"></i><i data-k="4"></i><i data-k="5"></i><i data-k="6"></i></div><div style="display:flex;gap:12px"><button class="btn ghost" id="carPrev">← Back</button><button class="btn primary" id="carNext">Next →</button></div></div>
+  <div class="pg">14</div>
+</section>
+
+<!-- 15 · EVAL 1 -->
+<section class="slide" style="--sb:#fff">
+  <div class="top label r"><b>05</b> · How we know it works · Evaluation</div>
+  <h2 class="abs split" style="left:120px;top:160px;width:1680px">Same 38 inputs. <span class="blue">Three versions.</span></h2>
+  <p class="abs r" style="--d:.3s;left:122px;top:290px;width:1500px;font-size:27px">12 prep · 10 capture · 8 practice · 8 Home. A written rubric of 19 pass/fail criteria: 133 checks per version.</p>
+  <div class="abs" style="left:120px;right:120px;top:430px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+    <div class="card r" style="--d:.3s;padding:40px 44px"><div class="label">Grid - Midpoint</div><div class="big" style="margin-top:20px"><span class="counter" data-count="93">93</span><small>/133</small></div><div class="bar"><i style="--w:70%"></i></div><p style="font-size:22px;margin-top:22px">The first build. Questions often generic.</p></div>
+    <div class="card r" style="--d:.45s;padding:40px 44px"><div class="label">Post eval</div><div class="big" style="margin-top:20px"><span class="counter" data-count="112">112</span><small>/133</small></div><div class="bar"><i style="--w:84%"></i></div><p style="font-size:22px;margin-top:22px">Better, with 21 failed checks left.</p></div>
+    <div class="card r" style="--d:.6s;padding:40px 44px;background:var(--rain);border-color:#c9d8f7"><div class="label" style="color:var(--blue)">Grid - Final</div><div class="big blue" style="margin-top:20px"><span class="counter" data-count="133">133</span><small>/133</small></div><div class="bar b"><i style="--w:100%"></i></div><p style="font-size:22px;margin-top:22px;color:var(--ink)">Every check on this set.</p></div>
+  </div>
+  <div class="src">Built-in sample AI, deterministic. Grid - Final was revised against these cases, so this shows the fixes worked on them.</div>
+  <div class="pg">15</div>
+</section>
+
+<!-- 16 · EVAL 2 -->
+<section class="slide">
+  <div class="top label r"><b>05</b> · How we know it works · What changed</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1680px">Every dot is one input. <span class="blue">Watch them turn blue.</span></h2>
+  <div class="abs" style="left:120px;right:120px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+    <div class="card r dotcard" style="--d:.2s"><div class="label">Grid - Midpoint</div><div class="dots" data-pass="12" data-fail="10"></div><div class="dl"><b>12</b>/38 fully passing<span class="bad">10 hard failures</span></div></div>
+    <div class="card r dotcard" style="--d:.35s"><div class="label">Post eval</div><div class="dots" data-pass="22" data-fail="2"></div><div class="dl"><b>22</b>/38 fully passing<span class="bad">2 hard failures</span></div></div>
+    <div class="card r dotcard" style="--d:.5s;background:var(--rain);border-color:#c9d8f7"><div class="label" style="color:var(--blue)">Grid - Final</div><div class="dots" data-pass="38" data-fail="0"></div><div class="dl"><b class="blue">38</b>/38 fully passing<span class="good">0 hard failures</span></div></div>
+  </div>
+  <div class="abs" style="left:120px;top:800px;display:flex;gap:30px;font-size:20px;color:var(--ink-2)"><span><i class="lg" style="background:var(--blue)"></i>Fully passing</span><span><i class="lg" style="background:#f2b8b0"></i>Hard failure</span><span><i class="lg" style="background:#dfe3ea"></i>Some checks missed</span></div>
+  <div class="abs card f" data-step="1" style="left:120px;right:120px;top:870px;padding:24px 34px;display:grid;grid-template-columns:auto 1fr 1fr;gap:34px;align-items:center">
+    <span class="tag">Case H05 · Home</span>
+    <div style="font-size:24px"><span class="tag bad" style="font-size:13px;margin-right:10px">Post eval</span>“Prepare for your chat” after its time had passed.</div>
+    <div style="font-size:24px"><span class="tag good" style="font-size:13px;margin-right:10px">Grid - Final</span>Skips prep, asks if the chat happened.</div>
+  </div>
+  <div class="pg">16</div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="slide" id="s-integ">
+  <div class="top label r"><b>06</b> · Strategy · Not another destination</div>
+  <h2 class="abs split" style="left:120px;top:150px;width:1680px">Grid works <span class="blue">where you already are.</span></h2>
+  <p class="abs r" style="--d:.25s;left:122px;top:290px;width:1500px">Grid is the memory of your conversations. The connections live in the tools you already use.</p>
+  <div class="abs" style="left:120px;right:120px;top:420px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+    <div class="card r" style="--d:.3s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">LinkedIn</h3><p style="font-size:23px;margin-top:12px">Sign in with LinkedIn, and bring in your connections through Grid’s LinkedIn MCP connector.</p></div>
+    <div class="card r" style="--d:.4s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">Claude</h3><p style="font-size:23px;margin-top:12px">Grid as an MCP server: ask Claude what you promised Maya, with your own token.</p></div>
+    <div class="card r" style="--d:.5s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">Google</h3><p style="font-size:23px;margin-top:12px">Sign in with your school or work Google account. Microsoft is next.</p></div>
+    <div class="card r" style="--d:.6s;padding:36px 40px"><span class="tag neutral">Next</span><h3 style="margin-top:20px">Calendar, Slack, Teams</h3><p style="font-size:23px;margin-top:12px">Prep appears before the meeting, and capture right after it.</p></div>
+  </div>
+  <div class="pg">17</div>
+</section>
+
+<!-- 17 · PILOT -->
+<section class="slide" style="--sb:#fff">
+  <div class="top label r"><b>06</b> · Pilot · First buyer</div>
+  <h2 class="abs split" style="left:120px;top:160px;width:1100px">One career centre. <span class="blue">One cohort.</span></h2>
+  <p class="abs r" style="--d:.3s;left:122px;top:380px;width:900px">A university career centre or alumni office that already runs a mentorship program.</p>
+  <div class="abs card r" style="--d:.35s;left:1180px;top:170px;width:620px;padding:40px 44px;background:var(--rain);border-color:#c9d8f7">
+    <div class="label" style="color:var(--blue)">Pilot price</div>
+    <div class="big" style="margin-top:14px;font-size:120px">$<span class="counter" data-count="1500">1500</span><small>CAD</small></div>
+    <p style="font-size:24px;margin-top:14px;color:var(--ink)">Up to 50 student mentees · $30 a seat at full enrolment</p>
+    <p style="font-size:21px;margin-top:10px">Onboarding, Grid access for the cohort, an end-of-pilot report</p>
+  </div>
+  <div class="abs" style="left:120px;right:120px;top:620px">
+    <div class="label r" style="--d:.4s">Where the $1,500 goes</div>
+    <div class="cost r" id="cost" style="--d:.5s;margin-top:20px">
+      <div data-w="26.7%"><b>$400</b>Onboarding &amp; support · 8 h × $50</div>
+      <div data-w="13%"><b>$50</b>AI usage</div>
+      <div data-w="13%"><b>$50</b>Hosting</div>
+      <div class="keep" data-w="47.3%"><b>$1,000 left · 67%</b>of the fee</div>
+    </div>
+  </div>
+  <p class="abs r" style="--d:.8s;left:122px;top:900px;font-size:24px;color:var(--ink-2)"><b style="color:var(--ink)">Then:</b> alumni networks, company mentorship programs and career changers. The need doesn’t stop after school.</p>
+  <div class="src">Planning assumptions we’d test with the first buyer.</div>
+  <div class="pg">18</div>
+</section>
+
+<!-- 18 · NORTH STAR + RISKS -->
+<section class="slide">
+  <div class="top label r"><b>06</b> · Pilot · What we’d measure</div>
+  <div class="abs card r" style="--d:.1s;left:120px;top:170px;width:1680px;padding:50px 56px;display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center">
+    <div class="ico b" style="width:120px;height:120px;border-radius:34px"><svg viewBox="0 0 24 24" style="width:60px;height:60px"><path d="M12 2l2.6 6.9L22 9.3l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-8.1L2 9.3l7.4-.4z"/></svg></div>
+    <div><div class="label" style="color:var(--blue)">North Star</div><div style="font-size:52px;font-weight:500;letter-spacing:-.03em;line-height:1.12;margin-top:12px">Share of conversations where students <span class="hl">prepare, save a reflection and confirm a follow-up</span> within 7 days.</div></div>
+  </div>
+  <div class="abs" style="left:120px;right:120px;top:520px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card f" data-step="1" style="padding:40px 44px"><span class="tag bad">Risk 1</span><h3 style="margin-top:20px">Commitments at the wrong moment</h3><p style="font-size:24px;margin-top:14px">We’d watch snoozes and dismissals on Next up, and adjust timing.</p></div>
+    <div class="card f" data-step="1" style="padding:40px 44px"><span class="tag bad">Risk 2</span><h3 style="margin-top:20px">Suggested questions feel scripted</h3><p style="font-size:24px;margin-top:14px">Every suggestion is editable, and practice is in the student’s own words.</p></div>
+  </div>
+  <div class="pg">19</div>
+</section>
+
+<!-- 19 · CLOSE -->
+<section class="slide zoom" style="--sb:linear-gradient(160deg,#ffffff,#eef3ff 55%,#dbe7ff)">
+  <div class="fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+  <div class="top label r"><b>The ask</b></div>
+  <p class="abs r" style="--d:.1s;left:124px;top:200px;width:1060px;font-size:36px;color:var(--ink)">We’re looking for <b class="blue">one program</b> to try Grid with its next mentorship cohort. The next time a student speaks to their mentor, they can say:</p>
+  <h1 class="abs split" style="left:120px;top:440px;width:1100px;font-size:108px;line-height:1.04">“I tried what you suggested. <span class="blue">Here’s what I found.”</span></h1>
+  <div class="abs r" style="--d:.8s;left:124px;top:880px;display:flex;align-items:center;gap:18px"><img src="assets/grid-icon.svg" alt="" style="width:48px;height:48px"><span style="font-size:32px;font-weight:500;letter-spacing:-.03em">grid</span><span style="font-size:24px;color:var(--faint);margin-left:16px">The connection is just the beginning.</span></div>
+  <div class="abs r" style="--d:.5s;left:1360px;top:260px;width:440px;text-align:center"><div class="qr"><img src="assets/qr.svg" alt="QR code for thegrid-ai.vercel.app"></div><div class="label" style="margin-top:24px">thegrid-ai.vercel.app</div><div style="font-size:22px;color:var(--ink-2);margin-top:10px">Sign in with LinkedIn or Google</div></div>
+</section>
+
+<!-- AFTER THE FINAL DEMO -->
+<section class="slide" id="s-after" style="--sb:#fff">
+  <div class="top label r"><b>After the final demo</b> · What we changed</div>
+  <h2 class="abs split" style="left:120px;top:140px;width:1680px">After the final demo, <span class="blue">from your feedback.</span></h2>
+  <div class="abs feat" style="left:120px;right:120px;top:300px">
+    <div class="ft r" style="--d:.2s"><div class="shotmini"><img src="assets/signup.jpg" alt="Create your account with LinkedIn or Google"></div><span class="tag good" style="align-self:flex-start">Live</span><h3>Real sign-in</h3><div class="io2"><b>LinkedIn and Google, for real.</b><span>An existing email is told to log in, not make a second account. New accounts always get onboarding and the walk-through.</span></div></div>
+    <div class="ft r" style="--d:.32s"><div class="shotmini"><img src="assets/connectors.jpg" alt="Settings, Connectors: LinkedIn MCP connector"></div><span class="tag good" style="align-self:flex-start">Live</span><h3>LinkedIn MCP connector</h3><div class="io2"><b>A working MCP server, not a mock-up.</b><span>Four tools over your sign-in and your Connections export, saved to your account. Claude can use it too.</span></div></div>
+    <div class="ft r" style="--d:.44s"><div class="shotmini"><img src="assets/fix.jpg" alt="Did you mean product designer?" style="object-position:center"></div><span class="tag ai" style="align-self:flex-start">Practice</span><h3>It listens better</h3><div class="io2"><b>A partner that knows your context.</b><span>It waits for you to finish a thought, catches “park designer” for “product designer”, and only fixes it if you say yes.</span></div></div>
+    <div class="ft r" style="--d:.56s"><div class="shotmini"><img src="assets/score.jpg" alt="Your score, 83 out of 100"></div><span class="tag ai" style="align-self:flex-start">Practice</span><h3>Score and next steps</h3><div class="io2"><b>Five criteria, scored by rules.</b><span>Professional, on topic, thorough, structured, engaged. Next steps go to My actions on Home in one tap.</span></div></div>
+  </div>
+  <p class="abs r" style="--d:.7s;left:122px;top:950px;width:1680px;font-size:22px;color:var(--ink-2)">Also: interview prep follows a script but adapts to what you say · Claude Haiku through the Vercel AI Gateway · ElevenLabs voices · a softer purple AI surface and clearer buttons.</p>
+  <div class="pg">20</div>
+</section>
+
+<section class="slide" id="s-after2" style="--sb:#fff">
+  <div class="top label r"><b>After the final demo</b> · Demo, plans and polish</div>
+  <h2 class="abs split" style="left:120px;top:140px;width:1680px">Try it, then <span class="blue">pick a plan.</span></h2>
+  <div class="abs feat" style="left:120px;right:120px;top:300px">
+    <div class="ft r" style="--d:.2s"><div class="shotmini"><img src="assets/demo-form.jpg" alt="Your demo is ready: Open the demo, Talk to our team"></div><span class="tag good" style="align-self:flex-start">Live</span><h3>Try our demo today</h3><div class="io2">Enter an email and Grid sends a demo link with a way to talk to our team. Or open the demo right away.</div></div>
+    <div class="ft r" style="--d:.32s"><div class="shotmini"><img src="assets/demo-skills.jpg" alt="Learn, Skills: Mentor level reached"></div><span class="tag good" style="align-self:flex-start">Demo</span><h3>A lived-in Pro account</h3><div class="io2">Alex, two months in: 16 people, 12 scored practice sessions, introductions that worked, Mentor level.</div></div>
+    <div class="ft r" style="--d:.44s"><div class="shotmini"><img src="assets/plans.jpg" alt="Settings, Plan: Starter and Pro, current plan marked"></div><span class="tag ai" style="align-self:flex-start">Plans</span><h3>Starter and Pro</h3><div class="io2">Starter is free: 3 prep cycles a month, 5 people. Pro is $9 a month or $79 a year: unlimited, full memory, coaching.</div></div>
+    <div class="ft r" style="--d:.56s"><div class="shotmini"><img src="assets/landing-new.jpg" alt="The landing page: Try our demo today and Start free"></div><span class="tag ai" style="align-self:flex-start">Site</span><h3>A calmer landing page</h3><div class="io2">White page, flat illustrations, blue path cards, a softer hero. No dividers, no purple glow.</div></div>
+  </div>
+  <p class="abs r" style="--d:.7s;left:122px;top:950px;width:1680px;font-size:22px;color:var(--ink-2)">Also: a results screen after every practice · the film now shows LinkedIn sign-in and picking connections, with play, pause and scrubbing · Settings shows your current plan everywhere · contact is grid.ai.toronto@gmail.com.</p>
+  <div class="pg">21</div>
+</section>
+
+<!-- 20 · APPENDIX -->
+<section class="slide" style="--sb:#fff">
+  <div class="top label r"><b>Appendix</b> · For Q&amp;A</div>
+  <h2 class="abs split" style="left:120px;top:160px;width:1680px;font-size:72px">Behind the numbers</h2>
+  <div class="abs" style="left:120px;top:330px;width:780px;display:flex;flex-direction:column;gap:26px">
+    <div class="card r" style="--d:.2s;padding:32px 36px"><div class="label">Post eval’s 21 failed checks</div><div style="display:flex;gap:30px;margin-top:18px;align-items:baseline"><span class="big" style="font-size:80px">14</span><span style="font-size:23px;color:var(--ink-2)">titles or goals pasted into prep questions</span></div><div style="display:flex;gap:30px;margin-top:6px;align-items:baseline"><span class="big" style="font-size:80px">5</span><span style="font-size:23px;color:var(--ink-2)">practice notes that didn’t explain the opener</span></div><div style="display:flex;gap:30px;margin-top:6px;align-items:baseline"><span class="big bad" style="font-size:80px;color:var(--bad)">2</span><span style="font-size:23px;color:var(--ink-2)">hard failures</span></div></div>
+    <div class="card r" style="--d:.3s;padding:28px 36px"><div class="label">The earlier 338/338</div><p style="font-size:23px;margin-top:10px">Came from a separate suite. The December 2 inputs found problems it missed.</p></div>
+  </div>
+  <div class="abs shot r" style="--d:.35s;left:980px;top:330px;width:820px"><img src="assets/n6-people.jpg" alt="Walk-through on People"></div>
+  <p class="abs r" style="--d:.45s;left:980px;top:880px;width:820px;font-size:22px">New accounts get a walk-through: LinkedIn first, then plan a chat. The card sits next to the step; the rest of the page blurs.</p>
+</section>
+
+</main></div>
+
+<div id="live"><iframe id="liveFrame" title="Grid live" allow="clipboard-write; microphone"></iframe><div class="stat" id="liveStat">Loading Grid…</div><button class="exit" id="liveExit">Esc · back to slides</button></div>
+<div id="hint"><kbd>←</kbd> <kbd>→</kbd> or click · <kbd>F</kbd> full screen</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('#stage'),slides=$$('.slide');
+// masked word rise for headings
+$$('.split').forEach(h=>{let n=0;const walk=node=>[...node.childNodes].forEach(c=>{
+  if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(' '));return}
+    const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.style.setProperty('--wd',(0.05+n++*0.07).toFixed(2)+'s');i.textContent=t;w.appendChild(i);fr.appendChild(w)});node.replaceChild(fr,c)}
+  else if(c.nodeType===1)walk(c)});walk(h)});
+let cur=0,step=0;
+const frags=s=>[...new Set($$('.f[data-step]',s).map(e=>+e.dataset.step))].sort((a,b)=>a-b);
+function scale(){const f=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`}
+addEventListener('resize',scale);scale();
+function counters(s){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$$('.counter',s).forEach(el=>{const end=+el.dataset.count,t0=performance.now()+350;const fmt=v=>end>=1000?v.toLocaleString('en-US'):v;
+  const tick=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1200));el.textContent=fmt(Math.round(end*(1-Math.pow(2,-10*p))));if(p<1)requestAnimationFrame(tick);else el.textContent=fmt(end)};el.textContent='0';requestAnimationFrame(tick)})}
+function cost(s){const c=$('#cost',s);if(!c)return;$$('div',c).forEach(d=>d.style.width='0');setTimeout(()=>$$('div',c).forEach(d=>d.style.width=d.dataset.w),650)}
+function show(n,back){n=Math.max(0,Math.min(n,slides.length-1));cur=n;const s=slides[n];
+  slides.forEach((x,k)=>x.classList.toggle('on',k===n));
+  const fs=frags(s);step=back?fs.length:0;$$('.f',s).forEach(e=>e.classList.toggle('in',back||!e.dataset.step));
+  $('#progress').style.transform=`scaleX(${(n+1)/slides.length})`;history.replaceState(null,'','#'+(n+1));counters(s);cost(s);slides.forEach(x=>clips(x,x===s));if($('.car',s))carGo(s,back?+$('.car',s).dataset.n-1:0);if(s.id==='s-film')setTimeout(filmPlay,500);else if(typeof filmStop==='function')filmStop()}
+function go(d){const s=slides[cur],fs=frags(s);
+  const c=$('.car',s);if(c){const i=+c.dataset.i,n=+c.dataset.n;if(d>0&&i<n-1){carGo(s,i+1);return}if(d<0&&i>0){carGo(s,i-1);return}}
+  if(d>0&&step<fs.length){const k=fs[step++];$$(`.f[data-step="${k}"]`,s).forEach(e=>e.classList.add('in'));return}
+  if(d<0&&step>0){const k=fs[--step];$$(`.f[data-step="${k}"]`,s).forEach(e=>e.classList.remove('in'));return}
+  if(cur+d>=0&&cur+d<slides.length)show(cur+d,d<0)}
+document.addEventListener('keydown',e=>{
+  if($('#live').classList.contains('on')){if(e.key==='Escape')closeLive();return}
+  if((e.key==='k'||e.key==='K')&&slides[cur].id==='s-film'){e.preventDefault();filmOn?filmPause():filmResume();return}
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  hide()});
+$('#viewport').addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(slides[cur].id==='s-film'&&$('#s-film').classList.contains('started')){filmOn?filmPause():filmResume();return}go(e.clientX>innerWidth/2?1:-1);hide()});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(d<0?1:-1);x0=null});
+function hide(){$('#hint').classList.add('gone')}setTimeout(hide,6000);
+// live demo: the hosted app in a full-window frame; falls back to a local build when offline
+const LIVE='https://thegrid-ai.vercel.app/',LOCAL='http://127.0.0.1:3107/';
+async function reach(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);try{await fetch(u,{mode:'no-cors',cache:'no-store',signal:c.signal});return true}catch{return false}finally{clearTimeout(t)}}
+async function openLive(){const o=$('#live'),f=$('#liveFrame');o.classList.add('on');$('#liveExit').focus();if(f.src)return;
+  const url=(await reach(LIVE))?LIVE:LOCAL;f.onload=()=>$('#liveStat').classList.add('hide');f.src=url}
+function closeLive(){$('#live').classList.remove('on')}
+$('#goLive').addEventListener('click',openLive);$('#liveExit').addEventListener('click',closeLive);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#live').classList.contains('on')){e.preventDefault();closeLive()}},true);
+$('#live').addEventListener('mousemove',()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME')$('#liveExit').focus({preventScroll:true})});
+
+// wave bar stagger
+$$('.wavebars i').forEach((e,k)=>e.style.setProperty('--k',k));
+// dot matrices: 38 inputs each
+$$('.dots').forEach(d=>{const p=+d.dataset.pass,x=+d.dataset.fail;for(let k=0;k<38;k++){const i=document.createElement('i');if(k<p)i.className='p';else if(k>=38-x)i.className='x';i.style.transitionDelay=(0.4+k*0.025)+'s';d.appendChild(i)}});
+// looping clip segments
+function clips(s,on){$$('video[data-from]',s).forEach(v=>{if(!on){v.pause();return}const a=+v.dataset.from,b=+v.dataset.to;v.playbackRate=1.15;
+  const go=()=>{v.currentTime=a;v.play().catch(()=>{})};v.ontimeupdate=()=>{if(v.currentTime>=b)v.currentTime=a};if(v.readyState>0)go();else v.onloadedmetadata=go})}
+// the film: narrator over music, music dips under speech and under the practice session
+// The film runs on one clock (filmT, in seconds). Everything (scenes, clips, narration, voices,
+// typing, music) is placed from that clock, so it can pause, resume and jump to any moment.
+let filmRaf=null,filmT=0,filmOn=false,filmT0=0,filmVol=1;
+const FILM_END=64.8;
+const filmVoices=()=>[...$$('#s-film audio')].filter(x=>x.id!=='filmAudio');
+$$('#film .me').forEach(m=>{const sp=$('span',m);m.dataset.full=m.dataset.full||sp.textContent;sp.textContent=''});
+$$('#film .her').forEach(h=>{const au=$('#v'+h.dataset.voice);au.onended=()=>h.classList.remove('talk')});
+function filmReset(){$$('#film .sc').forEach(x=>x.classList.remove('on'));$$('#film video').forEach(v=>v.pause());
+  $$('#film .msgs > *').forEach(m=>{m.classList.remove('on','talk');delete m.dataset.done;if(m.classList.contains('me'))$('span',m).textContent=''});
+  $$('#film .her p span').forEach(w=>w.classList.remove('said'));filmVoices().forEach(a=>{a.pause();a.currentTime=0;delete a.dataset.done})}
+// Put every part of the film where it belongs at time t. seek=true moves media to match; otherwise only start what is due.
+function filmMedia(t,seek){
+  const mus=$('#filmAudio');if(seek)try{mus.currentTime=t}catch(e){}
+  if(filmOn&&t<FILM_END){if(mus.paused)mus.play().catch(()=>{})}else mus.pause();
+  $$('#film .sc').forEach(sc=>{const i=+sc.dataset.in,o=+sc.dataset.out,on=t>=i&&t<o,v=$('video',sc);
+    if(on){const fresh=!sc.classList.contains('on');sc.classList.add('on');
+      if(v&&(fresh||seek)){const r=+(v.dataset.rate||1);v.playbackRate=r;try{v.currentTime=Math.max(0,+v.dataset.t+(t-i)*r)}catch(e){}filmOn?v.play().catch(()=>{}):v.pause()}}
+    else if(sc.classList.contains('on')){sc.classList.remove('on');if(v)setTimeout(()=>{if(!sc.classList.contains('on'))v.pause()},800)}});
+  $$('#s-film audio.nar').forEach(n=>{const at=+n.dataset.at,d=n.duration||6,inside=t>=at&&t<at+d;
+    if(seek){n.pause();if(inside){n.currentTime=t-at;n.volume=1;if(filmOn)n.play().catch(()=>{})}n.dataset.done=t>=at?'1':''}
+    else if(t>=at&&!n.dataset.done){n.dataset.done='1';n.currentTime=0;n.volume=1;if(filmOn)n.play().catch(()=>{})}});
+  $$('#film .her').forEach(h=>{const at=+h.dataset.at,au=$('#v'+h.dataset.voice),d=au.duration||8,inside=t>=at&&t<at+d;
+    if(seek){au.pause();h.classList.toggle('on',t>=at);h.classList.toggle('talk',inside);if(inside){au.currentTime=t-at;au.volume=1;if(filmOn)au.play().catch(()=>{})}h.dataset.done=t>=at?'1':''}
+    else if(t>=at&&!h.dataset.done){h.dataset.done='1';h.classList.add('on','talk');au.currentTime=0;au.volume=1;if(filmOn)au.play().catch(()=>{})}
+    const vt=t>=at?Math.min(t-at,d):-1;$$('p span',h).forEach(w=>w.classList.toggle('said',vt>=0&&+w.dataset.w<=vt+.05))});
+  $$('#film .me').forEach(m=>{const s0=+m.dataset.typeAt,s1=+m.dataset.typeEnd,full=m.dataset.full;m.classList.toggle('on',t>=s0-.35);
+    const n=t<s0?0:Math.min(full.length,Math.round(full.length*(t-s0)/(s1-s0)));$('span',m).textContent=full.slice(0,n)})}
+function filmTick(now){filmT=(now-filmT0)/1000;if(filmT>=FILM_END){filmT=FILM_END;filmPause();return}
+  filmMedia(filmT,false);
+  // music level: full between lines, lower under the narrator, quiet under the practice session, fade at the end
+  const talking=filmVoices().some(x=>!x.paused&&!x.ended);let target=talking?.32:1;if(filmT>=41.5&&filmT<58.4)target=.12;if(filmT>63.6)target=0;
+  filmVol+=(target-filmVol)*(target<filmVol?.12:.05);$('#filmAudio').volume=Math.max(0,Math.min(1,filmVol));
+  filmUI();filmRaf=requestAnimationFrame(filmTick)}
+function filmResume(){if(filmT>=FILM_END)filmT=0;filmOn=true;$('#s-film').classList.add('playing','started');filmT0=performance.now()-filmT*1000;
+  filmVol=(filmT>=41.5&&filmT<58.4)?.12:1;$('#filmAudio').volume=filmVol;filmMedia(filmT,true);cancelAnimationFrame(filmRaf);filmRaf=requestAnimationFrame(filmTick);filmUI()}
+function filmPause(){filmOn=false;cancelAnimationFrame(filmRaf);$('#s-film').classList.remove('playing');$('#filmAudio').pause();filmVoices().forEach(a=>a.pause());$$('#film video').forEach(v=>v.pause());filmUI()}
+function filmSeek(t){filmT=Math.max(0,Math.min(FILM_END-.05,t));filmT0=performance.now()-filmT*1000;$('#s-film').classList.add('started');filmMedia(filmT,true);filmUI()}
+function filmStop(){filmPause();filmT=0;$('#s-film').classList.remove('started');try{$('#filmAudio').currentTime=0}catch(e){}filmReset();filmUI()}
+function filmPlay(){filmStop();filmResume()}
+// controls: show on mouse move, scrub the timeline, pause and play
+const fmtT=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
+function filmUI(){const p=Math.min(1,filmT/FILM_END)*100;$('#fcFill').style.width=p+'%';$('#fcKnob').style.left=p+'%';
+  $('#fcTime').textContent=fmtT(filmT)+' / '+fmtT(FILM_END);$('#fcBar').setAttribute('aria-valuenow',Math.round(filmT));
+  $('#fcPlay').innerHTML=filmOn?ICON_PAUSE:ICON_PLAY;$('#fcPlay').setAttribute('aria-label',filmOn?'Pause film':'Play film')}
+const sceneAt=t=>{const sc=$$('#film .sc').find(x=>t>=+x.dataset.in&&t<+x.dataset.out);if(!sc)return'';const c=$('.cap',sc);return c?c.textContent.trim():sc.classList.contains('intro')?'Introducing Grid AI':'Grid AI'};
+$$('#film .sc').forEach(sc=>{const i=+sc.dataset.in;if(i>0&&i<FILM_END){const m=document.createElement('i');m.style.left=(i/FILM_END*100)+'%';$('#fcMarks').appendChild(m)}});
+(()=>{const bar=$('#fcBar'),tip=$('#fcTip'),s=$('#s-film');let wasOn=false;
+  const at=e=>{const r=bar.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*FILM_END};
+  const showTip=e=>{const t=at(e),r=bar.getBoundingClientRect();tip.style.left=((t/FILM_END)*100)+'%';tip.innerHTML='<b>'+fmtT(t)+'</b>'+sceneAt(t)};
+  $('#filmCtl').addEventListener('click',e=>e.stopPropagation());
+  $('#fcPlay').addEventListener('click',e=>{e.stopPropagation();filmOn?filmPause():filmResume()});
+  bar.addEventListener('pointermove',e=>{showTip(e);if(bar.classList.contains('drag'))filmSeek(at(e))});
+  bar.addEventListener('pointerdown',e=>{e.stopPropagation();wasOn=filmOn;if(filmOn)filmPause();bar.classList.add('drag');bar.setPointerCapture(e.pointerId);showTip(e);filmSeek(at(e))});
+  const end=e=>{if(!bar.classList.contains('drag'))return;bar.classList.remove('drag');if(wasOn)filmResume()};
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  bar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();filmSeek(filmT+(e.key==='ArrowRight'?5:-5));if(filmOn)filmResume()}});
+  filmUI()})();
+// Load film and carousel clips into memory, so jumping around works on any server (some can't serve parts of a file).
+if(location.protocol!=='file:')$$('#film video, #s-car video').forEach(v=>{fetch(v.getAttribute('src')).then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;
+  const t=v.currentTime,playing=!v.paused;v.src=URL.createObjectURL(b);v.addEventListener('loadeddata',()=>{try{v.currentTime=t}catch(e){}if(playing)v.play().catch(()=>{})},{once:true})}).catch(()=>{})});
+// carousel: one item at a time; only the visible one plays
+function carGo(s,k){const c=$('.car',s);if(!c)return;const n=+c.dataset.n;k=Math.max(0,Math.min(n-1,k));c.dataset.i=k;
+  $$('.ci',c).forEach((x,j)=>{x.classList.toggle('on',j===k);x.classList.toggle('prev',j<k);const v=$('video',x);if(!v)return;
+    if(j===k&&s.classList.contains('on')){const a=+v.dataset.a,b=+v.dataset.b;v.playbackRate=1.15;const g=()=>{v.currentTime=a;v.play().catch(()=>{})};v.ontimeupdate=()=>{if(v.currentTime>=b)v.currentTime=a};v.readyState>0?g():v.onloadedmetadata=g}else v.pause()});
+  $$('.dots2 i',s).forEach((d,j)=>d.classList.toggle('on',j===k))}
+$('#carNext').addEventListener('click',e=>{e.stopPropagation();const s=$('#s-car');const c=$('.car',s);if(+c.dataset.i<+c.dataset.n-1)carGo(s,+c.dataset.i+1);else go(1)});
+$('#carPrev').addEventListener('click',e=>{e.stopPropagation();const s=$('#s-car');carGo(s,+$('.car',s).dataset.i-1)});
+$$('#s-car .dots2 i').forEach(d=>d.addEventListener('click',e=>{e.stopPropagation();carGo($('#s-car'),+d.dataset.k)}));
+
+$('#filmPlay').addEventListener('click',e=>{e.stopPropagation();filmPlay()});
+
+const h=parseInt(location.hash.slice(1),10);show(h?h-1:0);
+</script>
+</body>
+</html>

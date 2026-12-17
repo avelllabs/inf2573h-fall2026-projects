@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid AI · Final Demo Day · Written report</title>
+<link rel="icon" href="assets/grid-icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Figtree',system-ui,sans-serif;color:#0b1526;background:#f4f5f8;line-height:1.6;font-size:17px;margin:0}
+.page{max-width:880px;margin:0 auto;background:#fff;padding:64px 72px 96px}
+.mono{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5b6577}
+h1{font-size:42px;letter-spacing:-.03em;line-height:1.05;margin:12px 0 8px}
+.lede{font-size:20px;color:#344054;margin:10px 0 28px}
+h2{font-size:26px;letter-spacing:-.02em;margin:56px 0 12px;padding-top:18px;border-top:1.5px solid #0b1526}
+h2 .n{font-family:'Geist Mono',monospace;font-size:13px;color:#1552d0;font-weight:500;letter-spacing:.06em;display:block;margin-bottom:6px}
+h3{font-size:18px;margin:26px 0 6px}
+p{margin:10px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.box{background:#f8faff;border-left:3px solid #1552d0;border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0}
+.fb{background:#fbf3e3;border-left:3px solid #b7791f;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;font-size:16px}
+.fb b{color:#7a4f0e}
+.src{font-size:13px;color:#6b7586;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+td,th{border-bottom:1px solid #e4e7ee;padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5b6577;font-weight:500}
+.toc{columns:2;font-size:15px;margin:8px 0 0}
+.toc a{color:#1552d0;text-decoration:none}
+a{color:#1552d0}
+@media (max-width:700px){.page{padding:36px 22px 64px}.toc{columns:1}}
+</style></head><body><div class="page">
+<p class="mono">INF2573 · Team 6 · Final Demo Day</p>
+<h1>Grid AI: written report</h1>
+<p class="lede">The connection is just the beginning. Grid helps you prepare for a career conversation, keep what mattered, and follow through. This report goes with the <a href="./">slides</a>, section by section, and adds the detail and evidence behind each one.</p>
+
+<div class="box"><b>Try it:</b> <a href="https://thegrid-ai.vercel.app">thegrid-ai.vercel.app</a>. Sign in with LinkedIn or Google, or choose <i>Try it with sample data</i> to explore a workspace that's already filled in.</div>
+
+<p class="mono" style="margin-top:28px">Contents</p>
+<ol class="toc">
+<li><a href="#summary">Summary</a></li>
+<li><a href="#problem">The problem</a></li>
+<li><a href="#who">Who it's for</a></li>
+<li><a href="#research">What we heard</a></li>
+<li><a href="#gap">The gap</a></li>
+<li><a href="#product">What Grid does</a></li>
+<li><a href="#ai">Where the AI ends and you begin</a></li>
+<li><a href="#demo">Product walkthrough</a></li>
+<li><a href="#new">What's new since the midpoint</a></li>
+<li><a href="#eval">Evaluation</a></li>
+<li><a href="#integ">Integrations</a></li>
+<li><a href="#pilot">Pilot and business model</a></li>
+<li><a href="#measure">What we'd measure</a></li>
+<li><a href="#feedback">Panel feedback and our response</a></li>
+<li><a href="#limits">Limits and next steps</a></li>
+<li><a href="#faq">Technical notes</a></li>
+</ol>
+
+<h2 id="summary"><span class="n">1 · Summary</span>One conversation, kept and followed through</h2>
+<p>Students and early-career people get rare, valuable conversations: an interview, twenty minutes with a mentor, a coffee chat with someone doing the job they want. What happens around those conversations is poorly supported. Before, it's hard to know what to ask this specific person. During, taking notes pulls you out of the conversation. Afterwards, the advice and the promises you made fade within a week.</p>
+<p>Grid is a career-conversation companion. You add a person, plan the chat, have the conversation with your phone away, drop in rough notes afterwards, and Grid turns them into takeaways, promises and a follow-up drafted in your own words. Home then brings back the right thing at the right time. A voice practice partner lets you rehearse out loud before a conversation that counts.</p>
+<p>One rule runs through the product: <b>Grid suggests, you decide.</b> It never records a conversation, and it never sends or posts anything for you.</p>
+<p>We evaluated three versions of Grid on the same 38 inputs against a 19-criterion rubric. Passing checks rose from 93 of 133 (Grid - Midpoint) to 112 (Post eval) to 133 (Grid - Final). We propose a CAD $1,500 pilot with one university mentorship program of up to 50 students.</p>
+
+<h2 id="problem"><span class="n">2 · The problem</span>The moment after a good conversation</h2>
+<p>Picture a student who finally gets twenty minutes with someone doing the work they want to do. Beforehand, they want a question worth asking, one this person can actually answer. The conversation goes well. They get good advice, and they say they'll do something with it.</p>
+<p>A week later, how much of that can they still use? The question, the advice and the promise are scattered across a LinkedIn tab, a generic AI chat and a hurried note on their phone, or they're gone. The relationship stalls not because the conversation went badly, but because nothing carried it forward.</p>
+<p class="src">The scenario is illustrative and is based on the interview findings in section 4.</p>
+
+<h2 id="who"><span class="n">3 · Who it's for</span>Three people, three conversations</h2>
+<p>Grid serves people facing one conversation that matters. We designed around three situations, each with a distinct need:</p>
+<table>
+<tr><th>Situation</th><th>What they're thinking</th><th>What Grid does</th></tr>
+<tr><td><b>Preparing for an interview</b></td><td>"I want to walk in confident."</td><td>Rehearse out loud with a voice partner that responds to what you say, then get a debrief with next steps to prepare.</td></tr>
+<tr><td><b>Building a mentor relationship</b></td><td>"I can't forget what they told me."</td><td>Rough notes become takeaways and promises, and Grid drafts the follow-up in your own words.</td></tr>
+<tr><td><b>Keeping a network for later</b></td><td>"I don't want to only reach out when I need something."</td><td>Home suggests who to check in with, and explains why now.</td></tr>
+</table>
+<p>We start with students because career centres and mentorship programs give us a clear first buyer (section 12). The need doesn't end at graduation, though. Alumni, people in company mentorship programs and career changers have the same problem, and they're the next audiences.</p>
+
+<h2 id="research"><span class="n">4 · What we heard</span>Interview findings</h2>
+<p>The project started with exploratory interviews. Three findings shaped the product:</p>
+<ul>
+<li><b>Memory fades.</b> One participant said plainly, "I forget what they told me."</li>
+<li><b>Notes are messy by design.</b> During a conversation, attention goes to the person, not the laptop, so notes are rough and incomplete.</li>
+<li><b>Staying connected is the hardest part.</b> When participants did follow up, they often got no reply. Following up well, and at the right time, was the pain point.</li>
+</ul>
+<p>One quote set a design rule: <i>"I would never pull out an AI note taker during the conversation."</i> That's why Grid never records. Capture happens after the conversation, from your own notes or a short voice note.</p>
+<p class="src">These were two exploratory interviews. They gave us a specific problem to build around, not proof of demand at scale; the pilot in section 12 is designed to test that.</p>
+
+<h2 id="gap"><span class="n">5 · The gap</span>Career centres get you into the room. Nobody helps with the conversation.</h2>
+<p>As co-op and internship students ourselves, we've seen how much institutions invest in getting students in front of professionals:</p>
+<ul>
+<li>career fairs</li>
+<li>industry reps and info sessions</li>
+<li>networking events</li>
+<li>mentorship matching</li>
+</ul>
+<p>Each of these creates a conversation. None of them helps with the conversation itself:</p>
+<table>
+<tr><th>Stage</th><th>What's missing</th></tr>
+<tr><td>Before</td><td>Knowing what to ask <i>this</i> person, not generic questions for "a designer".</td></tr>
+<tr><td>During</td><td>Being present instead of taking notes.</td></tr>
+<tr><td>After</td><td>Remembering what they said, doing it, and following up on time.</td></tr>
+</table>
+<p>That gap is where Grid fits. It adds to what career centres already pay for; it doesn't compete with it.</p>
+
+<h2 id="product"><span class="n">6 · What Grid does</span>The product in one line</h2>
+<p><b>Add a person → plan the chat → have the conversation → capture what mattered → follow through.</b></p>
+<p>Today the pieces live in three places: the person on LinkedIn, the questions in a generic AI chat ("ten questions to ask a designer", not about <i>this</i> designer), and the promise in a phone note reading "send portfolio??". Grid holds the whole thread: your goal, the question to ask, what you learned, and what you said you'd do, with a due date.</p>
+<h3>Every feature has a clear input and output</h3>
+<table>
+<tr><th>Feature</th><th>You put in</th><th>Grid gives back</th></tr>
+<tr><td>Prep brief</td><td>Your goal for the chat</td><td>An opener and questions you can adapt</td></tr>
+<tr><td>Capture</td><td>Your rough notes, typed or as a voice note</td><td>Takeaways, and who promised what</td></tr>
+<tr><td>Practice</td><td>What you say, out loud or typed</td><td>A spoken conversation, then a debrief with next steps</td></tr>
+<tr><td>Home</td><td>Your timing and promises</td><td>One next action, and why now</td></tr>
+</table>
+<p>AI does two jobs: drafting questions and pulling out promises. Everything it produces can be edited, and nothing leaves Grid without you.</p>
+<h3>A real output</h3>
+<p>One trace from our evaluation: a student wants to learn how RBC hires UX research interns. The earlier version pasted the job title straight into the question, giving <i>"What surprised you most about UX Researcher?"</i> The current version reads the way a student would say it: <i>"What surprised you most about working as a UX researcher?"</i> The student still chooses what to ask, keep and send.</p>
+
+<h2 id="ai"><span class="n">7 · Where the AI ends and you begin</span>The AI shows its work, and your experience takes over</h2>
+<ol>
+<li><b>Every suggestion shows its source.</b> Prompts cite where they came from, for example "from your note on November 12" or "you said you'd send it Friday". Suggested prep questions have a <i>Why this?</i> link that explains the reasoning. Suggestions are built from your own words, not a generic chat.</li>
+<li><b>You can talk back.</b> Edit anything, mark a suggestion as not right, or say there isn't enough information. Grid never sends, posts or records for you.</li>
+<li><b>Prompts fade as you grow.</b> Early on, Grid suggests more. As you log your own reflections, you do more on your own and Grid steps back.</li>
+</ol>
+<p><b>Real conversations meander.</b> Grid doesn't hand you a script. Prep gives you a goal and two questions to steer by, and afterwards rough notes or a 30-second voice note are enough for Grid to work with. Nothing is recorded during the conversation.</p>
+
+<h2 id="demo"><span class="n">8 · Product walkthrough</span>Sam's week</h2>
+<p>The demo follows Sam, who works in operations and is moving into UX research. On Thursday, Sam has coffee with Maya, a product designer at Notion. Sam has a resume, a handful of LinkedIn connections, and twenty minutes that could matter.</p>
+<h3>The film</h3>
+<p>A 64-second film introduces the product. It goes through these steps:</p>
+<ol>
+<li>Bring in the people you know: create an account with LinkedIn and sign in on LinkedIn's own page.</li>
+<li>Grid walks you through: a few onboarding questions, then your resume becomes a first plan.</li>
+<li>Plan what you'll ask before a coffee chat.</li>
+<li>Capture what you learned and promised afterwards.</li>
+<li>Follow through with a follow-up drafted in your own words.</li>
+<li>Grow with every conversation.</li>
+<li>Practise out loud: a voice partner, Priya, responds to an interview-prep conversation.</li>
+</ol>
+<h3>New user: first run</h3>
+<ol>
+<li>Sam creates an account with LinkedIn (or Google) and signs in on LinkedIn's own page. There's no new password. A new account always gets onboarding and the walk-through; if the email already has a Grid account, Grid says to log in instead of making a second one.</li>
+<li>Sam uploads a resume. Grid reads it into a short summary, keeps the summary and never the file, and suggests first steps: who to talk to and why.</li>
+<li>Sam connects LinkedIn through Grid's own LinkedIn MCP server (four tools, in Settings › Connectors). It reads Sam's sign-in and the Connections export Sam chooses, Sam picks three people to add, and nothing is posted.</li>
+<li>Sam plans a chat with Maya. A guided walk-through sits next to each step while the rest of the page blurs, and the plan gives a goal, an opener and questions to adapt.</li>
+</ol>
+<h3>Existing user: a few weeks in</h3>
+<ul>
+<li><b>Home</b> picks one next action and says why now.</li>
+<li><b>After a chat,</b> messy notes become takeaways and a promise, for example "send the portfolio draft".</li>
+<li><b>The follow-up</b> is drafted from the user's own note, each line shows its source, and the user sends it, not Grid.</li>
+</ul>
+<h3>Voice rehearsal</h3>
+<p>In Learn › Rehearse, the user practises a conversation out loud with Priya, who speaks with an ElevenLabs voice and responds to what the user actually says. For interview prep, Priya moves one topic at a time: the role, a project that changed a decision, company research, stories, and questions to ask. Grid waits for the user to finish a thought, and if it mishears a word ("park designer" for "product designer") it asks <i>Did you mean…?</i> and only changes it if the user agrees. After a short reflection, a results screen shows a rules-based score on five criteria (professional language, staying on topic, thoroughness, structure, engagement) and next steps the user can add to My actions on Home. Typing works the same way if a microphone isn't available.</p>
+
+<h2 id="new"><span class="n">9 · What's new since the midpoint</span>Changes to the product</h2>
+<table>
+<tr><th>Change</th><th>What it does</th></tr>
+<tr><td>LinkedIn, through MCP</td><td>New users bring in people they already know through a read-only LinkedIn connector (names and headlines). They choose who to add, and nothing is posted. Uploading LinkedIn's export works too.</td></tr>
+<tr><td>Voice rehearsal that listens</td><td>Practice is a real spoken conversation in a natural ElevenLabs voice, with a debrief that gives next steps.</td></tr>
+<tr><td>Resume in, first plan out</td><td>Sign in with LinkedIn or Google, upload a resume, and get a starting plan with a guided walk-through.</td></tr>
+<tr><td>Prep brief</td><td>The goal becomes an opener and questions phrased the way a student would say them.</td></tr>
+<tr><td>Capture</td><td>Messy notes become takeaways and who promised what.</td></tr>
+<tr><td>Follow-up draft</td><td>Drafted from your own note, with the source of each line shown.</td></tr>
+<tr><td>Home · Next up</td><td>One next action and why now: a promise that's due, a chat that needs prep, or a person to check in with.</td></tr>
+</table>
+
+<h2 id="eval"><span class="n">10 · Evaluation</span>Three versions, one test set</h2>
+<p>We ran the same 38 inputs through three versions of Grid: 12 prep, 10 capture, 8 practice and 8 Home. A written rubric of 19 pass/fail criteria gave 133 checks per version.</p>
+<table>
+<tr><th>Version</th><th>Checks passed</th><th>Inputs fully passing</th><th>Hard failures</th></tr>
+<tr><td>Grid - Midpoint</td><td>93 / 133</td><td>12 / 38</td><td>10</td></tr>
+<tr><td>Post eval</td><td>112 / 133</td><td>22 / 38</td><td>2</td></tr>
+<tr><td>Grid - Final</td><td>133 / 133</td><td>38 / 38</td><td>0</td></tr>
+</table>
+<p><b>Post eval's 21 failed checks:</b> 14 were titles or goals pasted into prep questions, 5 were practice notes that didn't explain the opener, and 2 were hard failures. One of those hard failures: Post eval's Home said "prepare for your chat" after the chat's time had already passed. Grid - Final skips prep in that case and asks whether the chat happened.</p>
+<p><b>Limits.</b> This used Grid's built-in sample AI, and Grid - Final was revised against these same cases. The result shows the fixes worked on this set, not that they generalize. An earlier 338/338 came from a separate suite; the December 2 inputs found problems that suite missed. Next we need fresh inputs, repeated runs with the live model, and real users.</p>
+
+<h2 id="integ"><span class="n">11 · Integrations</span>Grid works where you already are</h2>
+<p>Grid isn't meant to be one more place you have to go. It's the memory of your conversations, and it connects to the tools you already use.</p>
+<table>
+<tr><th>Tool</th><th>What it does</th><th>Status</th></tr>
+<tr><td>LinkedIn</td><td>Sign in with LinkedIn; bring in your connections through MCP (read-only) or by uploading your export.</td><td>Live</td></tr>
+<tr><td>Claude</td><td>Grid is an MCP server: ask Claude what you promised Maya, using your own token.</td><td>Live</td></tr>
+<tr><td>Google</td><td>Sign in with your Google, or school or work Google, account. Microsoft is next.</td><td>Live</td></tr>
+<tr><td>Calendar, Slack, Teams</td><td>Prep shows up before the meeting, and capture right after it.</td><td>Next</td></tr>
+</table>
+
+<h2 id="pilot"><span class="n">12 · Pilot and business model</span>One program, one cohort</h2>
+<p>Our first buyer is a university career centre or alumni office that already runs a mentorship program. We propose a <b>CAD $1,500 pilot for up to 50 student mentees</b>, which is $30 a seat at full enrolment. It covers onboarding, Grid access for the cohort, and an end-of-pilot report.</p>
+<table>
+<tr><th>Item</th><th>Cost</th></tr>
+<tr><td>Onboarding and support (8 hours at $50)</td><td>$400</td></tr>
+<tr><td>AI usage</td><td>$50</td></tr>
+<tr><td>Hosting</td><td>$50</td></tr>
+<tr><td><b>Margin</b></td><td><b>$1,000 (67% of the fee)</b></td></tr>
+</table>
+<p class="src">These are planning assumptions we'd test with the first buyer.</p>
+<p>After the first pilot, the same model extends to alumni networks, company mentorship programs and career changers.</p>
+
+<h2 id="measure"><span class="n">13 · What we'd measure</span>North Star and risks</h2>
+<p><b>North Star:</b> the share of conversations where a student prepares, saves a reflection, and confirms a follow-up within seven days.</p>
+<p><b>Risks we'd watch:</b></p>
+<ul>
+<li><b>Commitments surfacing at the wrong moment.</b> We'd track snoozes and dismissals on Next up.</li>
+<li><b>Suggested questions feeling scripted.</b> Every suggestion is editable, and practice uses the student's own words.</li>
+</ul>
+<p><b>The outcome we want:</b> the next time a student speaks to their mentor, they can say, "I tried what you suggested. Here's what I found."</p>
+
+<h2 id="feedback"><span class="n">14 · Panel feedback and our response</span>What we changed after the final demo</h2>
+<p>The panel's feedback on the final demo led to these changes in the product and the deck:</p>
+<div class="fb"><b>"Segment the user types, with strong messaging."</b><br>Added the "Who it's for" section and slide (interview prep, mentor relationship, keeping a network), and a matching section on the website: <i>Which conversation are you getting ready for?</i></div>
+<div class="fb"><b>"Articulate the gap: career centres invest, but don't help with the conversation itself."</b><br>Added "The gap" (section 5): what schools already pay for, set against what's still missing before, during and after.</div>
+<div class="fb"><b>"Think about a wider audience than students."</b><br>The website's hero and footer now speak to anyone building a career through conversations. The pilot names alumni networks, company mentorship programs and career changers as next audiences.</div>
+<div class="fb"><b>"Clarify the human vs AI role: transparency, giving the AI feedback, and building experience over time."</b><br>Added "Where the AI ends and you begin" (section 7). In the product, suggested prep questions now have <i>Why this?</i> with the reason and a prompt to edit or ask for another angle.</div>
+<div class="fb"><b>"Plan for unplanned, meandering conversations; capture without recording."</b><br>Prep gives a goal and two questions rather than a script, and capture accepts rough notes or a 30-second voice note after the conversation.</div>
+<div class="fb"><b>"Integrate with existing tools rather than being a destination app."</b><br>Added "Grid works where you already are" (section 11) to the deck, and a matching section on the website.</div>
+<div class="fb"><b>"Lead with a LinkedIn connection as sign-in, pulling in the user's data."</b><br>Continue with LinkedIn is now the first sign-in option and is connected for real through Supabase, alongside Google. Connections then come in through the LinkedIn connector or the export.</div>
+
+<div class="fb"><b>After the final demo: further changes.</b><br>Real LinkedIn and Google sign-in with existing-account and new-user handling; a real LinkedIn MCP connector; a practice partner that knows your goal and who you're meeting (Claude Haiku through the Vercel AI Gateway, ElevenLabs voices); "Did you mean…?" corrections the user approves; a results screen with a rules-based score and next steps; a softer purple AI surface and clearer buttons.</div>
+<div class="fb"><b>Try it, then pick a plan.</b><br><i>Try our demo today</i> asks only for an email. Grid sends a demo link and a way to talk to our team (from grid.ai.toronto@gmail.com), and the demo also opens straight away. The demo is a lived-in Pro account: Alex, two months in, with 16 people, 12 scored practice sessions across every scenario, introductions that worked out and the Mentor skill level. Settings now has a <i>Plan</i> page in every account: <b>Starter</b> is free (3 prep and debrief cycles a month, 5 people, prep briefs, follow-up drafts, export), and <b>Pro</b> is $9 a month or $79 a year (unlimited chats and people, full relationship memory, progress coaching, follow-up reminders, JSON and Markdown export). Your current plan is marked, Starter shows what you've used this month, and upgrades and billing go through Stripe. The landing page is calmer: a white page, flat illustrations, blue path cards and a softer hero. The film now shows LinkedIn sign-in, choosing connections and the walk-through, with play, pause and scrubbing.</div>
+
+<h2 id="limits"><span class="n">15 · Limits and next steps</span>What this doesn't show yet</h2>
+<ul>
+<li><b>Research.</b> Two exploratory interviews framed the problem. The pilot needs to test demand and the North Star with real users.</li>
+<li><b>Evaluation.</b> The 133/133 result is on cases Grid - Final was revised against, using the sample AI. Next: fresh inputs, repeated runs with the live model, and user testing.</li>
+<li><b>LinkedIn data.</b> In the prototype, the MCP connector returns a fixed set of sample connections so the flow runs end to end without a LinkedIn partner app. The export upload reads a real <code>Connections.csv</code>.</li>
+<li><b>Integrations.</b> Calendar, Slack and Teams are planned, not built.</li>
+</ul>
+
+<h2 id="faq"><span class="n">16 · Technical notes</span>How it's built</h2>
+<ul>
+<li><b>App:</b> Next.js, deployed on Vercel at <a href="https://thegrid-ai.vercel.app">thegrid-ai.vercel.app</a>.</li>
+<li><b>Accounts and data:</b> Supabase, with sign-in through LinkedIn (OpenID Connect), Google or email, and row-level security on every table so each user sees only their own data.</li>
+<li><b>Voice:</b> the practice partner speaks with ElevenLabs and falls back to the browser's voice without a key. Nothing you say is recorded; only the rehearsal transcript is kept, and you can delete it.</li>
+<li><b>AI:</b> the live site runs Grid's built-in sample AI, which is deterministic. With a model key, the same prompts run on Claude.</li>
+<li><b>Privacy:</b> Grid keeps a short summary of your resume, never the file. It never records conversations and never sends or posts on your behalf.</li>
+</ul>
+</div></body></html>

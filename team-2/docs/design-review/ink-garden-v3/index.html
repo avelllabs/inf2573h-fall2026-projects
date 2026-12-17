@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom · ink garden v3 · design preview</title>
+<!-- Bloom's own fonts, nothing new -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f5efe4; --card: #fbf8f2; --ink: #1e2a5a; --ink-2: #4a5280; --muted: #6c6886; --line: #e2d8c8; --cobalt: #3155c9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 48px 28px 96px; display: grid; gap: 72px; }
+  h1, h2 { font-family: "Gaegu", cursive; font-weight: 700; margin: 0; letter-spacing: 0.02em; }
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 1.9rem; }
+  p { margin: 6px 0 0; color: var(--ink-2); max-width: 70ch; line-height: 1.55; }
+  .eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+
+  /* Contact sheet: species down, stages across, lots of paper around each plant */
+  .sheet { display: grid; grid-template-columns: 150px repeat(4, 1fr); column-gap: 8px; row-gap: 4px; align-items: end; margin-top: 20px; }
+  .sheet .head { font-size: 0.8rem; color: var(--muted); text-align: center; padding-bottom: 6px; }
+  .sheet .name { align-self: center; }
+  .sheet .name b { display: block; font-weight: 600; }
+  .sheet .name span { font-size: 0.8rem; color: var(--muted); }
+  .sheet .cell { display: flex; justify-content: center; padding: 6px 0 14px; border-bottom: 1px dashed var(--line); }
+  .sheet .rowlabel { border-bottom: 1px dashed var(--line); padding: 6px 0 14px; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .tag { display: inline-block; font-size: 0.7rem; color: var(--ink-2); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; margin-top: 4px; }
+
+  .colors { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 16px; }
+  .colors figure { margin: 0; text-align: center; }
+  .colors figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* Phone mocks on Bloom's paper: only the garden changes */
+  .phones { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 20px; align-items: flex-start; }
+  .phone { width: 375px; background: var(--paper); border: 1px solid var(--line); border-radius: 36px; padding: 54px 20px 28px; box-shadow: 0 1px 0 rgba(30,42,90,0.04); }
+  .phone .count { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .phone h3 { font-family: "Gaegu", cursive; font-size: 2.2rem; margin: 2px 0 14px; }
+  .seg { display: flex; background: #ebe3d5; border-radius: 99px; padding: 4px; font-size: 0.9rem; margin-bottom: 18px; }
+  .seg span { flex: 1; text-align: center; padding: 7px 0; border-radius: 99px; color: var(--ink-2); }
+  .seg span.on { background: var(--card); color: var(--ink); font-weight: 500; }
+  .garden { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 18px; padding: 6px 0 8px; }
+  .garden figure { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .garden figcaption { font-size: 0.86rem; font-weight: 500; line-height: 1.3; margin-top: 6px; padding: 0 4px; }
+  .garden figcaption small { display: block; font-weight: 400; color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+  /* A resting plant leans and fades a little, as in the app */
+  .resting svg { filter: saturate(0.45); opacity: 0.8; }
+  .resting .plant-body { transform: rotate(10deg); transform-origin: 60px 150px; }
+
+  /* Collection: unlocked flowers in colour, locked ones as a faint pencil ghost */
+  .collection { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 26px 18px; margin-top: 22px; }
+  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+  .card .art { position: relative; }
+  .card b { font-weight: 600; font-size: 0.95rem; }
+  .card .how { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .card.locked .plant { filter: grayscale(1) contrast(0.8); opacity: 0.28; }
+  .card.locked b { color: var(--muted); }
+  ul.notes { margin: 10px 0 0; padding-left: 1.2em; color: var(--ink-2); line-height: 1.6; max-width: 76ch; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main>
+  <header>
+    <p class="eyebrow">Design preview · v3 · not in the app yet</p>
+    <h1>Ink garden</h1>
+    <p>Builds on the watercolour flowers in <code>design-review/watercolor-garden-v2</code>. The app's background, type and layout stay as they are; only the garden changes. Every plant is drawn in code, so we can keep adding species, each with all four stages, and no two plants come out exactly alike.</p>
+    <ul class="notes">
+      <li><b>Brush ink, not outlines.</b> Lines swell and taper and only touch some edges, in Bloom's indigo ink rather than black.</li>
+      <li><b>Real watercolour behaviour.</b> Uneven washes, a darker rim where pigment pools, granulation, and salt speckle on the darker leaves.</li>
+      <li><b>Hand marks.</b> Ink dots along lotus stalks, coloured-pencil grain on the ground, a few quick grass ticks.</li>
+      <li><b>Room.</b> Plants lean, turn and nod instead of facing front, with plenty of paper around each one.</li>
+    </ul>
+  </header>
+
+  <section>
+    <p class="eyebrow">1 · Every species, every stage</p>
+    <h2>Contact sheet</h2>
+    <p>The first five are the kinds the app already gives each idea, redrawn. The other seven are new and could be unlocked.</p>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">2 · Bloom's five petal colours</p>
+    <h2>Same flower, different idea colours</h2>
+    <p>Flowers that take the idea's colour (cosmos, tulip, aster, bellflower) use these pigments. Lotus, plum blossom and orchid keep their own colours.</p>
+    <div class="colors" id="colors"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">3 · In the app</p>
+    <h2>The garden on Bloom's paper</h2>
+    <p>Same screens as v2, for comparison. Only the plants changed: no garden backdrop, no sky wash.</p>
+    <div class="phones" id="phones"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">4 · Collection</p>
+    <h2>Flowers to unlock</h2>
+    <p>A proposal for the team: keep growing and new species unlock. Locked ones show as a faint pencil ghost so people can see what's coming. The unlock rules are placeholders to discuss.</p>
+    <div class="collection" id="collection"></div>
+  </section>
+</main>
+
+<script type="module">
+  import { SPECIES, STARTERS, STAGES, filterDefs, plantSvg, plantMarkup, VIEWBOX } from "./flowers.js";
+
+  document.getElementById("defs").innerHTML = filterDefs();
+
+  const STAGE_LABEL = { seed: "Seed", sprout: "First bud", bud: "Growing", bloom: "In bloom" };
+
+  // 1 · contact sheet
+  const sheet = document.getElementById("sheet");
+  sheet.insertAdjacentHTML("beforeend", `<div></div>${STAGES.map((s) => `<div class="head">${STAGE_LABEL[s]}</div>`).join("")}`);
+  SPECIES.forEach((sp) => {
+    const starter = STARTERS.includes(sp.id);
+    sheet.insertAdjacentHTML("beforeend", `<div class="rowlabel"><b>${sp.name}</b><span>${sp.zh}</span><span><span class="tag">${starter ? "in the app today" : "new · unlockable"}</span></span></div>`);
+    STAGES.forEach((st) => sheet.insertAdjacentHTML("beforeend", `<div class="cell">${plantSvg({ species: sp, stage: st, id: "sheet" }, { width: 132, garden: true, label: `${sp.name}, ${STAGE_LABEL[st]}` })}</div>`));
+  });
+
+  // 2 · colours
+  const colors = document.getElementById("colors");
+  for (const sp of ["cosmos", "tulip", "aster"]) {
+    for (const col of ["cobalt", "blush", "periwinkle", "plum", "butter"]) {
+      colors.insertAdjacentHTML("beforeend", `<figure>${plantSvg({ species: sp, stage: "bloom", color: col, id: `c-${col}` }, { width: 96, garden: true })}<figcaption>${sp} · ${col}</figcaption></figure>`);
+    }
+  }
+
+  // 3 · phones
+  const phone = (count, tabOn, plants) => `
+    <div class="phone">
+      <p class="count">${count}</p>
+      <h3>Garden</h3>
+      <div class="seg">${["Growing", "Bloomed", "Together"].map((t) => `<span class="${t === tabOn ? "on" : ""}">${t}</span>`).join("")}</div>
+      <div class="garden">${plants.map((p) => `<figure class="${p.resting ? "resting" : ""}">${plantSvg(p, { width: 108, garden: true, label: p.title })}<figcaption>${p.title}<small>${p.note}</small></figcaption></figure>`).join("")}</div>
+    </div>`;
+  document.getElementById("phones").innerHTML =
+    phone("5 growing · 3 bloomed", "Bloomed", [
+      { species: "dandelion", stage: "bloom", id: "sourdough", title: "Bake sourdough from scratch", note: "In bloom · 6 of 6" },
+      { species: "bellflower", stage: "bloom", color: "periwinkle", id: "le-guin", title: "Read 3 books by Ursula K. Le Guin", note: "In bloom · 3 of 3" },
+      { species: "lotus", stage: "bloom", id: "5k", title: "Run my first 5K", note: "In bloom · 5 of 5" },
+    ]) +
+    phone("5 growing · 3 bloomed", "Growing", [
+      { species: "tulip", stage: "bud", color: "blush", id: "zine", title: "A tiny zine about my walks", note: "Growing · 2 of 5" },
+      { species: "cosmos", stage: "sprout", color: "cobalt", id: "spanish", title: "Learn Spanish for March", note: "First bud · 0 of 3" },
+      { species: "aster", stage: "bud", color: "plum", id: "portfolio", title: "Portfolio website", note: "Growing · 1 of 4" },
+      { species: "iris", stage: "seed", id: "garage", title: "Organise the garage", note: "Seed · no steps yet" },
+      { species: "orchid", stage: "bud", id: "knit", title: "Knit a scarf for my brother", note: "Resting · 7 days", resting: true },
+    ]) +
+    phone("A week in", "Bloomed", [
+      { species: "plum", stage: "bloom", id: "streak", title: "Seven days in a row", note: "Unlocked plum blossom" },
+      { species: "chrysanthemum", stage: "bloom", id: "back", title: "Came back to a resting idea", note: "Unlocked chrysanthemum" },
+      { species: "poppy", stage: "bloom", id: "early", title: "Finished a step before 9 am", note: "Unlocked poppy" },
+    ]);
+
+  // 4 · collection
+  const unlock = {
+    cosmos: "Yours from the start", dandelion: "Yours from the start", tulip: "Yours from the start", bellflower: "Yours from the start", aster: "Yours from the start",
+    lotus: "Bring your first idea into bloom", plum: "Water a plant seven days in a row", orchid: "Finish ten small steps",
+    iris: "Plant three ideas", chrysanthemum: "Come back to an idea that rested", poppy: "Finish a step before 9 am",
+    "morning-glory": "Grow an idea in a team garden",
+  };
+  const unlocked = new Set([...STARTERS, "lotus", "plum", "iris"]);
+  document.getElementById("collection").innerHTML = SPECIES.map((sp) => {
+    const open = unlocked.has(sp.id);
+    return `<div class="card ${open ? "" : "locked"}">
+      <div class="art"><div class="plant">${plantSvg({ species: sp, stage: "bloom", id: "collection" }, { width: 116, garden: true, label: sp.name })}</div></div>
+      <b>${sp.name}</b><span class="how">${open ? (STARTERS.includes(sp.id) ? unlock[sp.id] : "Unlocked · " + unlock[sp.id].toLowerCase()) : "Locked · " + unlock[sp.id].toLowerCase()}</span>
+    </div>`;
+  }).join("");
+</script>
+</body>
+</html>

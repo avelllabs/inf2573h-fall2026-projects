@@ -1,0 +1,61 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+
+
+# Native source is versioned; build outputs and signing stay local.
+*.keystore
+*.apk
+*.aab
+*.ipa
+/android/.gradle/
+/android/.kotlin/
+/android/local.properties
+/android/**/build/
+/ios/Pods/
+/ios/build/
+/ios/DerivedData/
+/ios/.xcode.env.local
+/ios/**/*.xcuserstate
+/ios/**/xcuserdata/
+credentials.json
+coach-eval-results/
+
+# Firebase client configuration is supplied locally or by an EAS file variable.
+/google-services.json
+/android/app/google-services.json

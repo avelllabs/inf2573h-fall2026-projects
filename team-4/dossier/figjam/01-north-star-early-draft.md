@@ -1,0 +1,87 @@
+# North Star: early draft (finalized version in ../north-star.md)
+
+_Exported from the team FigJam board (text only). See the board for the visual layout._
+
+- Engagement
+- Level of
+- interaction
+- personalization
+- Continuity of
+- the Shared
+- Experience
+- The North Star statement exercise
+- Measurement Options:
+- • Ideally customer-centric
+- • Less directly addressable
+- • Stable
+- • Mid/long term oriented
+- • Specific and descriptive
+- • Not revenue
+- • More addressable
+- • “Part of the formula”
+- • A variable, “puzzle piece”
+- • Not work related
+- • Persistent
+- • Lasts quarters, years
+- • Leverage point
+- • Inspires multiple options
+- • Months, quarters
+- • Solution agnostic
+- • But directional/opinionated
+- • More work-like
+- • More experiment-like
+- • Will change
+- • Time bound
+- North Star
+- Inputs
+- Opportunities
+- Interventions
+- ...which is a function of our ability to:
+- ...we believe the key opportunities and leverage
+- points to influence these inputs are:
+- Our path to medium-to long- term sustainable
+- (and defensible or differentiated) growth is a function of our ability to:
+- Friend groups can engage in meaningful shared interactions and
+- experiences through the product.
+- Number of group interactions completed per session, Percentage of interactions in which all
+- members of each friend group participated, Number of times the same friend group returns to
+- participate in interactions, User ratings regarding etting to know each other better / having
+- more shared experiences” after the session ends
+- Make it easier for all players to participate, rather than having “someone just sitting on the
+- sidelines.” Ensure that votes and choices genuinely influence subsequent characters and the
+- plot. Increase opportunities for reveals, surprises, and group discussions. Save part of the
+- group history so that the next experience builds on the previous one.
+- Ensure that every player makes a choice at least once per round. Dynamically adjust the plot
+- based on the previous round’s voting results. Incorporate reveals at key plot points. Save
+- character outcomes or group history. First, test the entire process using a single alternate
+- universe (AU), then decide whether to expand into additional universes.
+- Number of participants per session,
+- Number of interactions completed
+- by each player, Percentage of
+- rounds with full participation
+- Ensure the experience truly originates
+- from the friend group itself, rather
+- than generic content. Number of
+- group inputs used to shape
+- subsequent plot developments.
+- Repeat session rate for the same
+- group, Percentage of users who re-
+- enter a new universe,Number of
+- shared results/moments saved or
+- replayed
+- and some representative options to
+- make tangible progress include:
+- 20
+- THE NORTH STAR PLAYBOOK
+- Engagement / % of acts where every player submits a choice; drop-off by act
+- Personalization / Share of acts with a Majority or Divided split (choices really differ)
+- Continuity / % of groups that start another universe; same group back within 7 days
+- Built: scan-to-join, secret choice on phones / Measure: time from QR scan to Act 1; join drop-off
+- Built: outcomes by split, simultaneous reveal, neutral recap. Spike: AI line / Measure: % of games reaching the recap
+- Built: 4 universes + "Play another universe". Later: saved group history / Measure: universes played per room
+- DRAFT (By Claude)
+- Proposed North Star metric (one number) / Completed episodes per week in which every player made every choice. / Why one number: the template asks for one metric. This combines "finishing a shared experience together" with "nobody sitting on the sidelines" (OST Opportunity 3).
+- Sharper statement (optional) / Friend groups finish shared story episodes together, with everyone taking part, and leave knowing something new about how their friends think.
+- How "getting to know each other" is checked / Not by a click. The testing-round form ("What were you trying to do? / Where did it fight you? / Would you come back?") and later a post-game question cover it.
+- PostHog key event for the testing round / episode_completed, with full_participation = true / false. / Maps to Input 1 (Engagement) and directly to the North Star metric.
+- Small fix to make / North Star measurement text: "etting to know" should be "getting to know". / Yellow notes in the Opportunities and Interventions rows are drafts; edit or delete freely.

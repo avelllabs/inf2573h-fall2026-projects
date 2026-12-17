@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+Instagram-API/
+sketch1/data/db.json
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+
+# Importer caches and downloads (re-created by events/run.js and events/instagram.js)
+events/data/.cache/
+events/data/instagram-images/
+events/data/instagram-raw.json
+events/data/instagram-events.json
+events/data/posters/
+events/data/geocode.json
+sketch-1/data/posters/
+
+# Sketch 2 local database and generated files
+sketch-2/data/
+sketch-2/test/.timings.json
+sketch-2/claude.md

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-12-03",
+  "name": "Forme standalone Fold tab mark",
+  "authorship": "Existing project FoldGlyph paths, rasterized without the launcher tile for UIKit template icons.",
+  "source": "src/components/FormMark.tsx",
+  "generator": "scripts/render-form-mark.ps1",
+  "rendering": "Transparent RGBA, 32 point canvas, native template tint; Android/web use FormMark SVG directly.",
+  "outputs": [
+    { "file": "form-mark.png", "width": 32, "height": 32, "sha256": "5979f9c13b49651e5d09b63b97f979a2cebbf78f3b22ec0999f0fbdc576179e3" },
+    { "file": "form-mark@2x.png", "width": 64, "height": 64, "sha256": "ce82dd343c41b809b1103ecb468470635c0b2ac56982d1c4b9d31a8b193b06ee" },
+    { "file": "form-mark@3x.png", "width": 96, "height": 96, "sha256": "ddcda6394aba47120985bd3c4cbd3f451d2fabb223e942d3306bb2a83894be36" }
+  ]
+}

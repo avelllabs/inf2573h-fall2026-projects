@@ -1,0 +1,2289 @@
+# final prez + demo planning
+
+## Summary
+### Flow Summary
+Fridge Pal final presentation will lean on the demo over slides, monetize via ads integrated into recipes, and pitch scan time cut from 15 to 3 seconds plus 14 smart notification triggers.
+
+### Presentation Format
+- No skit this time: the audience is the persona ("You get home at 7:00 PM"), so slides avoid a specific user.
+- To fix midterm feedback that the middle felt technical, app mechanics move into the demo, with fewer slides and a key-points demo script.
+- Busy people as the target user should be emphasized early in the deck.
+
+### Monetization and Ads
+- Main revenue: targeted product ads and sponsored recipes, paid through impressions and clicks; fits a savings and sustainability focused user group better than tiers.
+- Featured recipe card variants: brand products, and brand-collab content creator recipes (e.g. "As seen on YouTube"); the app would not pay or recruit creators itself.
+- Ads should target items already in the user's fridge, otherwise click odds are low.
+- Restock offers debated: Junaid Rana doubted users would visit a different store for a missing item; Jacklyn Chen saw them as general ads based on purchase history.
+- A "pay $2 to remove ads" option was floated; David James Dimalanta opposed ever removing ads because of lost revenue.
+- David James Dimalanta suggested demoing only one ad type and discussing others if asked, since ad appeal to users is untested.
+
+### Slide Structure and Evaluation Story
+- Slides were mapped to the six required questions; slides 3 and 4 stay quick and question order need not match slide order.
+- No user testing or quantitative eval was done, so the evaluation answer leans on qualitative feedback and addressing midterm feedback.
+- Speed story: on-device Google OCR sends only receipt text, cutting scan time from 15 seconds to 3 seconds (about 80% reduction), framed as "time is money".
+- Retention story: smart notifications with 13 on-phone triggers plus 1 server-side trigger when a housemate adds groceries (14 total).
+- Ideal notification metric: whether the item gets used after a notification, A/B tested with vs. without; not measured yet.
+- North Star slide restored into slide 9 as "Our North Star metric": items rescued per week, use vs. rescue rate.
+
+### Plus Membership and MCP Idea
+- Jacklyn Chen argued a tiered subscription conflicts with the app's goal; Junaid Rana suggested framing it as optional, which she accepted for now.
+- MCP/ChatGPT integration was pitched by David James Dimalanta; Junaid Rana questioned why users would then still open the app.
+
+### Week at a Glance Slide
+- Debated as redundant with the demo; David James Dimalanta argued a weekly grocery cycle relates well to busy users, just poorly executed.
+- Redesign as a calendar with widget visuals: Sunday grocery photo, notifications midweek, "Rescued" plus 10 XP at week end; presenter narrates the week.
+- UI wording issue found: "Use today" should mean expiring that day; items with 1 to 2 days left should say "Use soon".
+
+### Rehearsal and Demo Logistics
+- David James Dimalanta runs the demo; smart notifications can be triggered from Settings via a test notification, but showing a real push notification is still unclear.
+
+### Next Steps
+- (David James Dimalanta) Change widget wording from "Use today" to "Use soon" for items with 1 to 2 days left
+- (David James Dimalanta) Figure out how to trigger push notifications and dynamic island live in the demo
+- (James Gao) Design featured recipe card variants (brand product, creator collab) over the next 3 days; show the better one
+- (Jacklyn Chen) Send James Gao example cooking blogs and recipe websites
+- (Jacklyn Chen) Rework the feedback slide and add notes on busy target users and the UX wait-time principle
+- (Jacklyn Chen) Book rehearsal for Wednesday at 9:30 after class to assign speakers and run through
+- (Junaid Rana) Fetch widget images for the calendar week slide
+
+### Decisions Made
+- Ads are integrated into recipes only; no separate app space is used for ads
+- Business model slide stays, but the "never push you to buy what's in your fridge" promise is removed
+- Speed and notifications are presented on one feedback slide; old slide 11 is removed
+- Plus membership drops limited scans and offers shared fridges plus ChatGPT/MCP integration, framed as optional
+- Week-at-a-glance slide stays, redesigned as a calendar with widget visuals
+- Deck will claim scan time dropped from 15 seconds to 3 seconds
+
+## Transcript
+[0:01] David James Dimalanta: Yeah, that'd be great.
+[0:03] Jacklyn Chen: Okay, I just—
+[0:05] Jacklyn Chen:  Okay.
+[0:05] Speaker 3:  Okay.
+[0:07] David James Dimalanta:  Oh, there we go.
+[0:09] Jacklyn Chen:  Purpose of meeting is— oh, okay.
+[0:11] David James Dimalanta:  There we go, I got it.
+[0:15] Jacklyn Chen:  Purpose of meeting is go through what we want to present next week.
+[0:38] Jacklyn Chen:  And we have the slides, the demo, the narrative— or we won't have a skit anymore, so we're relying on the user profile being the audience themselves. Hence why the slides are— like, instead of cheddar, we have just— you get home at 7:00 p.
+[0:46] Jacklyn Chen: m. and, like, you do this, and then we all have this so we don't have a specific persona. It's just the audience.
+[0:58] Jacklyn Chen:  And my thinking reflecting on— I forget whose feedback it was— on some parts of the
+[1:05] David James Dimalanta:  Mm-hm, yeah.
+[1:18] Jacklyn Chen:  midterm presentation being technical in the middle, I think a way to address that is to not talk about how the app works on slides, but try to show as much as possible within the demo itself.
+[1:21] David James Dimalanta:  Mm-hm.
+[1:27] Jacklyn Chen:  And I think that would make it feel a little less dry.
+[1:29] David James Dimalanta:  Yeah.
+[1:30] Speaker 3:  I agree.
+[1:34] David James Dimalanta:  To the demo part?
+[1:35] David James Dimalanta:  You were saying?
+[1:37] Jacklyn Chen:  Yeah.
+[1:39] David James Dimalanta:  Like, okay, yeah, that makes sense.
+[1:49] David James Dimalanta:  Like, instead of separate slides on this, we actually go through the demo step by step, and this just covers when we're talking about it.
+[1:50] David James Dimalanta:  Instead,
+[1:55] Jacklyn Chen:  Yeah, so we would have less slides.
+[1:56] David James Dimalanta:  yeah, makes sense.
+[2:00] Speaker 3:  Mm-hm.
+[1:57] Jacklyn Chen:  And we would have a little bit
+[2:01] David James Dimalanta:  Mm-hm.
+[2:03] Jacklyn Chen:  of a script on the demo to make sure at least— like, not word by word, but at least the key points to mention.
+[2:06] Jacklyn Chen:  I don't forget.
+[2:12] Jacklyn Chen:  And I think business values are already added to the slides.
+[2:21] Speaker 3:  To— I don't think they are, yet. Or do you have a separate slide deck?
+[2:23] Jacklyn Chen:  Hmm.
+[2:25] Jacklyn Chen:  Are they not?
+[2:29] Speaker 3:  I don't think we added our business model yet to the slide.
+[2:36] Jacklyn Chen:  I swear to God I— wait, hold on.
+[2:38] Speaker 3:  Unless you added something.
+[2:42] Jacklyn Chen:  Mm, it's slide 12.
+[2:47] Speaker 3:  Oh, okay, yeah. Okay.
+[2:52] Jacklyn Chen:  Yeah.
+[3:05] Jacklyn Chen:  I saw Claude did this, so please, um, kind of review it.
+[3:28] Speaker 3:  Did you guys wanted to— I kind of liked the idea of, like, um, Oh, wait, actually, sorry, maybe that's the one where it's like we just have advertisements on it?
+[3:34] Speaker 3:  Or is that a part of, like, the use it up and the restock offers?
+[3:38] David James Dimalanta:  Oh, and then, like, pay— pay, like, a dollar to, like, remove ads?
+[3:39] Speaker 3:  Yeah.
+[3:43] David James Dimalanta:  I think that's its own thing.
+[3:47] Speaker 3:  Did you guys want to add that on there, or?
+[3:52] Jacklyn Chen:  Um.
+[3:54] David James Dimalanta:  I—
+[3:58] David James Dimalanta:  I'm— I'm cool, yeah, I'm cool with that.
+[4:05] David James Dimalanta:  Yeah.
+[4:06] David James Dimalanta:  Same.
+[4:06] Jacklyn Chen:  Yeah, it don't feel strongly about it.
+[4:22] David James Dimalanta:  The two that we just, like, we were really sure about were partnerships with supermarkets.
+[4:30] David James Dimalanta:  And limiting, actions, or adding tiers, right?
+[5:00] Speaker 3:  Because I thought when we were talking about it with Mazi, our thing was, like, with, like, the tiered thing, was like, oh, would people actually pay? Like, our user group, if we're focused on, like, saving money and sustainability, is, like, having a tiered program where they'd pay for, like, things, would that be aligned with the group?
+[5:14] Speaker 3:  And then instead, the rev— the main revenue thing was to do, like, the ads for products, and then we'd get the— what's it called, like, the impressions?
+[5:14] David James Dimalanta:  Mm-hm.
+[5:26] David James Dimalanta:  Oh, with Mazi, we also talked about ads in the sense we—
+[5:27] Speaker 3:  Yeah, like just a general—
+[5:28] David James Dimalanta:  Suggest products.
+[5:31] David James Dimalanta:  General ads and then also suggested products, yeah.
+[5:35] Speaker 3:  Yeah. And then we'd get paid through, like, impressions or, like, clicks.
+[5:35] David James Dimalanta:  Yes.
+[5:45] Speaker 3:  From those things. Because I think— I think that model just fits better with our user group.
+[5:45] David James Dimalanta:  Yeah.
+[5:49] Speaker 3:  And then it could be, like, if you want to remove ads, you could do it for, like, $2.
+[5:56] David James Dimalanta:  Mm-hm.
+[6:23] David James Dimalanta:  Sorry, I— I've been checked out. What happened?
+[6:26] David James Dimalanta:  What are we deciding?
+[6:28] Speaker 4:  We were just talking about the
+[6:29] David James Dimalanta:  monetization stuff.
+[6:31] Speaker 3:  And how—
+[6:33] David James Dimalanta:  Oh, want to run targeted ads.
+[6:34] David James Dimalanta:  Yeah.
+[6:36] Speaker 3:  Targeted.
+[6:41] David James Dimalanta:  Targeted ads. Like, in the app?
+[6:46] Speaker 3:  Like, you remember when Mazi was talking about he was like, oh, it has like—
+[6:47] David James Dimalanta:  For recipes?
+[6:52] Speaker 3:  Yeah, like the recipes, but then also just having, like, general product ads.
+[7:02] Speaker 3:  Like, we could make it, like, food-based or whatever, grocery store-based or whatever, and then we'd gain revenue through, like, clicks and impressions.
+[7:02] David James Dimalanta:  Yeah.
+[7:04] Speaker 3:  On those things.
+[7:09] Speaker 3:  And then what we could do is offer, like, pay $2 to remove ads.
+[7:10] David James Dimalanta:  Mm-hm.
+[7:14] David James Dimalanta:  Oh, yeah.
+[7:15] David James Dimalanta:  Oh, yeah.
+[7:17] David James Dimalanta:  Wait, before—
+[7:17] Speaker 3:  I forgot about that.
+[7:21] David James Dimalanta:  Should we have these, like, ads in the, uh, in our—
+[7:22] Speaker 3:  In the recipe.
+[7:23] David James Dimalanta:  Or no?
+[7:23] Speaker 3:  Yeah.
+[7:27] David James Dimalanta:  I was also going to say—
+[7:28] Speaker 3:  We should— we should show it in the demo.
+[7:29] David James Dimalanta:  Yeah.
+[7:30] David James Dimalanta:  Like, advertisements? Oh, yeah.
+[7:32] David James Dimalanta:  Or, like, pay— pay whatever to unlock.
+[7:35] David James Dimalanta:  Like, pay whatever to— to get rid of ads.
+[7:41] Speaker 3:  I think we can only— we should only show one of them, and if they ask, we can show the other one.
+[7:41] David James Dimalanta:  Yeah.
+[7:47] Speaker 3:  Because the pay to remove ads, I think, is an edge case for the people who don't want it.
+[7:51] David James Dimalanta:  Uh, but the targeted ads are more, like, that's more—
+[7:52] Speaker 3:  That's the bigger feature. Yeah.
+[7:58] David James Dimalanta:  Yeah. I think we can do both of those for monetization, in the sense, like, this can be our primary or secondary—
+[7:59] Speaker 3:  Oh, yeah. I mean, yes.
+[8:01] David James Dimalanta:  We don't have to stick to one or the other.
+[8:01] Speaker 3:  Yeah. Yeah.
+[8:06] Speaker 3:  But I— I just want, like, showing in the featuring in the— in the presentation.
+[8:09] Speaker 3:  Uh, we should only focus on one because it's like—
+[8:10] David James Dimalanta:  Yeah.
+[8:22] Speaker 3:  Uh, I mean, like, it's almost like a— we also haven't, like, tested how much our users actually care about ads, that much. Yeah.
+[8:24] Speaker 3:  So it's like, whatever.
+[8:33] Speaker 3:  Let's just focus, like, cut time down on the slides and cut down what we need to, like, what we need to put in the— in the presentation.
+[8:34] David James Dimalanta:  Okay.
+[8:38] Speaker 3:  The featured recipes, though, like the camp—
+[8:39] David James Dimalanta:  Branded sponsored, yeah.
+[8:42] Speaker 3:  Chicken soup recipe, for example.
+[8:42] David James Dimalanta:  Yeah.
+[8:45] Speaker 3:  Right? We should actually design that.
+[8:46] David James Dimalanta:  Mm-hm.
+[8:48] Speaker 3:  Recipe, uh, UI.
+[8:51] Speaker 3:  Because, like, what is it right now?
+[8:53] Speaker 3:  Let me open my—
+[8:55] David James Dimalanta:  It's a simple recipe.
+[8:57] Speaker 3:  Like, quick one.
+[9:02] Speaker 3:  Let's see.
+[9:08] Speaker 3:  Oh,
+[9:13] Jacklyn Chen:  Let's see.
+[9:14] Speaker 3:  new ideas.
+[9:16] Speaker 3:  Interesting.
+[9:21] Speaker 3:  It is not working for me.
+[9:24] Speaker 3:  Is it because— is it—
+[9:31] Speaker 3:  Is it because all I have in my fridge is frozen longaniza?
+[9:32] David James Dimalanta:  Mango juice.
+[9:34] Speaker 3:  Instant coffee.
+[9:36] Speaker 3:  And rice.
+[9:37] David James Dimalanta:  Okay.
+[9:41] Speaker 3:  There is no recipes. Oh, no, no, no.
+[9:43] Speaker 3:  Okay, okay. It came up with recipes.
+[9:44] David James Dimalanta:  Yeah.
+[9:46] Speaker 3:  Oh, that just took long. Okay, interesting.
+[9:49] David James Dimalanta:  Um,
+[9:52] Jacklyn Chen:  What are you making with instant coffee and—
+[9:55] David James Dimalanta:  sweet mango rice.
+[9:58] David James Dimalanta:  Mango glazed longaniza.
+[10:00] Speaker 3:  Whoa, that sounds good.
+[10:01] David James Dimalanta:  Wait.
+[10:05] Speaker 3:  Yo, AI is cooking.
+[10:09] David James Dimalanta:  Yo, I have fridge— fridge frittata.
+[10:15] Speaker 3:  With eggs, cheese, and leftovers. Mystery leftovers.
+[10:18] David James Dimalanta:  Nice.
+[10:21] Speaker 3:  That's funny. That's funny.
+[10:29] David James Dimalanta:  Okay, so basically, wait, who's going to do the UI for the— I think one person should just focus on this.
+[10:30] Speaker 3:  That should be correct.
+[10:35] David James Dimalanta:  The featured— the featured UI. One person should just do this for the next 3 days.
+[10:35] Speaker 3:  Yeah.
+[10:39] David James Dimalanta:  And then make it part of the— we'll make it part of the slides, like, at the end.
+[10:40] Speaker 3:  Okay.
+[10:41] David James Dimalanta:  I have a question.
+[10:53] Speaker 3:  Are the recipe ads for specific, like, products, or is it, like, people's platforms that make recipes?
+[11:09] David James Dimalanta:  Oh, por qué no es dos? You know, why don't we have brand-featured recipes and then, like, content creator-featured recipes, and then James will just have to design what those cards look like.
+[11:16] Speaker 3:  It's— it's— it's up to your imagination.
+[11:20] David James Dimalanta:  Uh, it's up to the card's imagination.
+[11:27] Speaker 3:  Like, I'm thinking for those, they could just have, like, a link where it's, like, recipe from this.
+[11:31] Speaker 3:  Person's page, and then they can, like, click on and, like, go onto their website.
+[11:38] David James Dimalanta:  Yeah, honestly, honestly, yeah. James, literally, just get the— get the UI from—
+[11:38] Speaker 3:  Yeah.
+[11:50] David James Dimalanta:  From the app. Turn it into, like, Figma frames, and then just clod that shit into, like, variants, one for, like, content creator meals and one for, like, brand—
+[11:50] Speaker 3:  Products.
+[11:51] David James Dimalanta:  Yeah.
+[11:52] Speaker 3:  Products. Yeah.
+[11:55] David James Dimalanta:  So what are content creator, uh, meals?
+[11:57] Speaker 3:  Bro, like, some YouTuber.
+[11:59] Speaker 3:  Some—
+[12:02] Speaker 3:  James, I can— I can actually send you—
+[12:04] David James Dimalanta:  Some example content creators?
+[12:12] Speaker 3:  Well, I have, like, blog— like, people's brand— like, blogs and webs— like, cooking blogs and websites where I actually get their recipes from.
+[12:14] David James Dimalanta:  Yeah. In case— in case of—
+[12:15] Speaker 3:  Wait, wait, wait.
+[12:18] David James Dimalanta:  It's influencers, uh, won't we be paying influencers?
+[12:19] Speaker 3:  No.
+[12:20] David James Dimalanta:  If they want to—
+[12:25] Speaker 3:  Well, it's more so, like, we're basically promoting their stuff.
+[12:25] David James Dimalanta:  Yeah.
+[12:41] Speaker 3:  But I would— so brands, I get, you know, because brands want their products to be sold. But with influencer partnerships, how it usually works is, as a— as an app, we'll hire content creators to be on our app.
+[12:50] David James Dimalanta:  I think— I think we're not— we're not going to be— like, we're not going to be the ones deciding the content creators. I actually think it'll be brands who—
+[12:51] Speaker 3:  Yeah.
+[12:55] David James Dimalanta:  —um, brands who collab with content creators.
+[12:55] Speaker 3:  Okay.
+[13:05] David James Dimalanta:  Like, they'll have a recipe that features their item or whatever as well. I don't think we— I don't think there's a scenario where we reach out.
+[13:05] Speaker 3:  Okay.
+[13:05] David James Dimalanta:  At all.
+[13:06] Speaker 3:  Yeah.
+[13:14] David James Dimalanta:  Um, that's what I was thinking. And then, because, like, also, like, content creators, they don't need our app to—
+[13:15] Speaker 3:  Exactly. Yeah.
+[13:17] David James Dimalanta:  —to market their platform.
+[13:18] Speaker 3:  Right.
+[13:23] David James Dimalanta:  Right. Like, they only need— um, they just need their YouTube.
+[13:39] David James Dimalanta:  But the point is that there are two kinds of featured, um, featured variants of this, uh, recipe card. One is for, like, item-specific, and one is for, like, brand collab-specific.
+[13:42] David James Dimalanta:  Like, content creator-specific.
+[13:45] David James Dimalanta:  Like, as seen on YouTube, for example.
+[13:45] Speaker 3:  Yeah.
+[13:51] David James Dimalanta:  You know, like, hot ones, chicken wings, whatever.
+[14:03] David James Dimalanta:  But the whole point is that, like, there's big corporations behind it that collab with the content creators, and we just feature their recipe.
+[14:07] Speaker 3:  Oh, okay. I see.
+[14:07] Speaker 3:  I see. I see.
+[14:08] David James Dimalanta:  Yeah.
+[14:10] David James Dimalanta:  Yeah.
+[14:11] Speaker 3:  So there's—
+[14:11] David James Dimalanta:  But the—
+[14:17] Speaker 3:  —the recipes, and then there are just, like, re— and then—
+[14:18] David James Dimalanta:  —brand items.
+[14:28] Speaker 3:  —so that's one type. And then there's another type where you might have, like, two of the three ingredients required, but then it just, like, suggests, like, a third one.
+[14:33] Speaker 3:  Or it suggests, like, a missing ingredient. Is that the idea that we have for brand products or no?
+[14:34] David James Dimalanta:  I think for both.
+[14:44] Speaker 3:  It was, like, I think— I thought it was, like, if the recipe has, like, berries in it, they'll be, like, oh, buy Driscoll brand berries.
+[14:50] David James Dimalanta:  It should be, like, whatever's in your— whatever's in your fridge already, though. Like, what is what.
+[15:06] David James Dimalanta:  Like, for example, like, if a recipe calls for, like, okay, back to the hot ones thing, you have frozen chicken wings in your freezer. And then it texts, like, a recipe that goes, like, oh, we have a hot ones brand deal, actually.
+[15:13] David James Dimalanta:  Why don't we suggest them— like, hot ones chicken wings recipe? Because they already have it in their fridge.
+[15:23] David James Dimalanta:  Because, like, if we just— if we just brand, like, random recipes, like, what are the odds that the impressions are actually going to— they're actually going to click on it? Like, it'll just be useless.
+[15:32] David James Dimalanta:  So in both cases, assume that, like, items will already be in their fridge. Okay, yes, lala.
+[15:35] Jacklyn Chen:  Sorry.
+[15:42] Jacklyn Chen:  Um, I'm getting a little lost in the sauce with this ads.
+[15:45] Speaker 3:  I'm kind of getting lost in it too.
+[15:46] Jacklyn Chen:  And also, just.
+[15:56] Jacklyn Chen:  On slide 12, "targeted advertisements for revenue 1 and 2," it is targeted. Already?
+[15:57] Jacklyn Chen:  No?
+[16:04] Jacklyn Chen:  Like the restock-only offers and usage of sponsors.
+[16:08] Jacklyn Chen:  They are targeted towards what they
+[16:13] David James Dimalanta:  Yeah. Yeah.
+[16:13] Jacklyn Chen:  usually buy and what they should need instead of—
+[16:21] David James Dimalanta:  No, that I— yeah, I— I was literally just— I— I didn't even read the slide, but yeah, that I was just explaining exactly that.
+[16:25] Jacklyn Chen:  Okay, so—okay, so that shouldn't be on the slide.
+[16:26] Speaker 3:  No.
+[16:27] David James Dimalanta:  No.
+[16:36] Speaker 3:  That's, uh, like, instead of us showing this slide, we'll just show it to them in-app through the design that James makes.
+[16:37] David James Dimalanta:  Yeah.
+[16:37] Speaker 3:  Yeah.
+[16:40] Jacklyn Chen:  Oh, so this slide should not exist. It's what you're saying.
+[16:45] Speaker 3:  It's for us. It's— it's really for us to— to know what to add.
+[16:48] Speaker 3:  But yeah, this is, like, not an engaging slide at all.
+[16:48] David James Dimalanta:  Yeah.
+[16:51] Speaker 3:  For— for business model.
+[16:56] Jacklyn Chen:  But just testing should we show it anyway?
+[16:56] Jacklyn Chen:  Just—
+[16:57] Junaid Rana:  No?
+[16:59] David James Dimalanta:  Yeah, I think we should show it anyways for the requirement.
+[17:01] Speaker 3:  Yeah, I think let's keep it up for now.
+[17:02] David James Dimalanta:  It's probably a requirement, right?
+[17:04] Speaker 3:  It is a requirement.
+[17:10] David James Dimalanta:  In case— in case they— in case they didn't actually listen to our slides. Okay, cool.
+[17:13] Speaker 3:  So—
+[17:15] Speaker 3:  Yeah.
+[17:18] Jacklyn Chen:  Or even if they do listen to our demo, we can't expect them to remember the three different—
+[17:19] David James Dimalanta:  Yeah, I guess. I guess.
+[17:20] David James Dimalanta:  That's fair.
+[17:28] Speaker 3:  So is our discussion with the demo is whether to show the restock promoted offers versus the recipe promoted offers?
+[17:33] Speaker 3:  Like, we just want to show one of them instead of two? Or we're showing both?
+[17:39] Jacklyn Chen:  Um,.
+[17:42] David James Dimalanta:  Let's show one idea, and then talk about other ways as well.
+[17:48] David James Dimalanta:  Actually, that makes it easier for James too, because you actually only really need to design one of them.
+[17:48] Speaker 3:  Yeah.
+[17:49] David James Dimalanta:  And then we can just—
+[17:52] Speaker 3:  Offers would be more utilized.
+[17:52] David James Dimalanta:  Ways.
+[17:53] Speaker 3:  Wait, sorry.
+[17:54] David James Dimalanta:  The recipe offers.
+[17:55] Speaker 3:  Yeah.
+[17:57] Speaker 4:  Sorry, Jackie, you cut out before you—
+[17:58] David James Dimalanta:  You cut out for a little bit.
+[17:58] Speaker 4:  Like, which one?
+[18:00] Speaker 3:  Oh.
+[18:01] Speaker 4:  Which one did you—
+[18:02] Speaker 3:  Sorry, I was ask—
+[18:03] Speaker 4:  Which one is more useful?
+[18:10] Speaker 3:  I think the restock ones would be more useful than the recipe.
+[18:13] Speaker 3:  Branded offers, in my opinion.
+[18:16] Speaker 3:  I'm open to, like, if it— if you don't think it is.
+[18:30] Speaker 4:  I think it's— I wonder about, like, the restock-only offers. If someone is, like, you know, consistently grocery shopping and, like, I feel like most of us consistently grocery shop at, like, a few places.
+[18:33] Speaker 4:  Maybe, like, one or two places at most.
+[18:33] Speaker 3:  Mm-hmm.
+[18:38] Speaker 4:  So— like, I don't know.
+[18:43] Speaker 4:  Like, wouldn't that have to be really specific to, like, their grocery store then?
+[18:44] Speaker 3:  Yeah.
+[18:48] Speaker 4:  Because if we suggest, like, a restock, like, offer.
+[18:48] Speaker 3:  Yeah.
+[18:54] Speaker 4:  For some, like, other grocery store that we have partnership with, like, what are the odds they actually will go there and buy it?
+[19:00] David James Dimalanta:  Mm, the whole point of marketing is to make you buy something that you don't already want, and in the same way, our
+[19:06] Jacklyn Chen:  When I just had my—
+[19:06] David James Dimalanta:  ads get people to go to groceries stores that they wouldn't normally go to. So it's like—
+[19:07] Speaker 3:  Like, yeah.
+[19:09] Speaker 4:  Right. But if, like, if you're missing,
+[19:13] Jacklyn Chen:  Like, buy this.
+[19:14] Speaker 4:  like a— if you're missing, like, a banana or something, like, if you're miss—
+[19:17] Speaker 3:  Lal, wait, who's mumbling?
+[19:17] Junaid Rana:  Sorry.
+[19:18] David James Dimalanta:  It's just—
+[19:20] Speaker 3:  Who's missing?
+[19:22] Junaid Rana:  Why don't you just—
+[19:29] Speaker 4:  Wait, sorry. I— I mean, like, if— if— if someone's missing, like, some eggs or, like—
+[19:30] Speaker 3:  Yeah.
+[19:33] Speaker 4:  I don't know, a piece of ham for, like, a recipe, like, what—
+[19:33] Speaker 3:  Yeah.
+[19:38] Speaker 4:  —would they— would they go out of their way to go somewhere for— to buy that?
+[19:38] Speaker 3:  Oh, yeah.
+[19:39] Speaker 4:  Or would they just go—
+[19:40] David James Dimalanta:  I don't think it should—
+[19:40] Speaker 4:  To their—
+[19:44] Jacklyn Chen:  Like, what?
+[19:43] David James Dimalanta:  I don't think we should, like, do those items. We should do, like, the crazy items.
+[19:47] David James Dimalanta:  Like, like, specifically, like, Campbell's soup.
+[19:47] Speaker 3:  Yeah.
+[19:48] Junaid Rana:  The first you ordered.
+[19:49] Jacklyn Chen:  Yeah.
+[19:50] David James Dimalanta:  Like, or no, actually, no, that's a bad one. I don't know.
+[19:50] Speaker 3:  Yeah.
+[19:51] Junaid Rana:  The bottom of that.
+[19:51] David James Dimalanta:  Actually, that's a good point.
+[19:57] Junaid Rana:  The bottom of the thing is, this is for the point where they can actually go in person.
+[19:59] Speaker 3:  But I'm getting confused. I thought the restock offers were, like, just general ads that would show up on the app, like, based
+[20:04] Junaid Rana:  It's like orders is.
+[20:05] Speaker 3:  on what the user has bought before. There would be an ad for, like, oh, bay, sell butter.
+[20:05] David James Dimalanta:  Yeah.
+[20:12] Speaker 3:  On sale. Or, like, if they— like, buy oat milk, there'd be, like, a specific ad for, like, oh, Oatly.
+[20:15] David James Dimalanta:  I think—
+[20:15] Jacklyn Chen:  The grocery stores only care about if you buy from them.
+[20:17] Jacklyn Chen:  They don't care if, like,
+[20:20] Speaker 3:  Like, I didn't think there were specific to the recipe. I thought there were two separate ones, like, one that was general and then one that was specific.
+[20:21] David James Dimalanta:  Oh. Okay.
+[20:23] Speaker 3:  Because I think that would be—
+[20:23] Jacklyn Chen:  if you're like the person you met.
+[20:24] Junaid Rana:  The brand. The brand
+[20:27] David James Dimalanta:  Uh, like, deals, you mean, like— you mean, like, it just showcases deals, basically.
+[20:27] Junaid Rana:  grocery store.
+[20:28] Speaker 4:  It just showcases—
+[20:29] David James Dimalanta:  Not restock only.
+[20:28] Jacklyn Chen:  Yeah, so you can—
+[20:29] Junaid Rana:  Partnerships.
+[20:31] Speaker 4:  Like, flyers, like— like grocery shop flyers.
+[20:34] Jacklyn Chen:  Like, okay, why don't you—
+[20:35] Junaid Rana:  Yeah, yeah, yeah. Brand partners.
+[20:36] David James Dimalanta:  Yeah, fly. You're say— you're saying flyer deals, not, like, okay, I think—
+[20:39] Jacklyn Chen:  That's sponsored messages.
+[20:41] Speaker 3:  Flyer deals or, like, just ads, general ads for speci— products that they use.
+[20:43] Speaker 3:  Or have, like, been using.
+[20:47] Jacklyn Chen:  From what's left in your fridge.
+[20:51] Junaid Rana:  Get it.
+[20:47] Speaker 3:  That was
+[20:52] Jacklyn Chen:  I don't know.
+[20:53] Speaker 3:  what I— my impression of when he was talking about, like, the impressions or, like, click rates, since we know what they buy already.
+[20:57] Speaker 3:  And then we'd curate those ads specifically.
+[20:58] David James Dimalanta:  You know what?
+[21:00] Speaker 4:  Oh, yeah, that's a good idea.
+[21:09] David James Dimalanta:  However— however this cookie crumbles, just go for it. I'm pretty sure— I'm pretty sure we're going to make a million dollars anyway.
+[21:09] David James Dimalanta:  It's fine.
+[21:09] Speaker 3:  Yeah.
+[21:15] David James Dimalanta:  Let's— you know what, I like that too.
+[21:18] David James Dimalanta:  Let's just— let's just go for it.
+[21:23] Speaker 3:  I'm open, like, it's— I don't mind whatever one. I'm just thinking which one I think would be—
+[21:24] David James Dimalanta:  Yeah.
+[21:25] Speaker 3:  Like, more common and useful.
+[21:28] Speaker 4:  I can try both.
+[21:30] David James Dimalanta:  Yeah, you know what, why not all of them?
+[21:31] Speaker 3:  Okay.
+[21:38] David James Dimalanta:  Let's— let's design four different kinds of list recipe list item containers.
+[21:38] Speaker 3:  Look at their hearts.
+[21:39] David James Dimalanta:  One is for, like.
+[21:41] Speaker 3:  Hot sauce. I feel like I'm not going to look at it.
+[21:44] David James Dimalanta:  Sorry. I heard hot sauce and that's it.
+[21:46] Speaker 3:  Oh, sorry.
+[21:46] David James Dimalanta:  Yeah.
+[21:53] Speaker 3:  Like, I was thinking if I was looking for a recipe and they were like, oh, get the hot ones, hot sauce. I'm like, probably not going to buy it.
+[21:57] Speaker 3:  Like, I'd probably just buy, like, the usual hot sauce.
+[21:57] David James Dimalanta:  Yeah.
+[21:59] Speaker 3:  Well, that's my opinion. I don't know.
+[22:01] Speaker 3:  It could be, like, you know, it depends on the user.
+[22:03] David James Dimalanta:  You're not tapped in, bro. The—
+[22:04] Speaker 4:  Wait, that— that's all good.
+[22:05] David James Dimalanta:  Freaking the sauce is what they buy.
+[22:07] David James Dimalanta:  Sorry, sorry, sorry, sorry. I'm—
+[22:08] Speaker 4:  Sorry, sorry, sorry.
+[22:08] David James Dimalanta:  Sorry.
+[22:11] David James Dimalanta:  No, no, no. I'm— don't listen to me.
+[22:12] David James Dimalanta:  Sorry, continue.
+[22:12] Speaker 3:  Yeah.
+[22:12] David James Dimalanta:  I was—
+[22:14] Speaker 4:  Oh, oh, sorry. I just meant, like—
+[22:15] David James Dimalanta:  Yeah, man.
+[22:24] Speaker 4:  I feel like, yes, um, but I also think maybe that's also just regular ads in general. Like, I feel like I—
+[22:24] David James Dimalanta:  Yeah.
+[22:39] Speaker 4:  Like, like, if I— if I made some Google searches for, like, hot sauce, I would probably— it won't be too long until, like, the hot ones sauce was, like, recommended to me. Even though, like, I might not go out of my way to buy it, they would still show me, probably.
+[22:41] Speaker 4:  So—
+[22:41] David James Dimalanta:  Yeah.
+[22:41] Speaker 3:  Yeah.
+[22:45] David James Dimalanta:  Jackie, think of— compare apples to apples. Think of, like, things that you actually would buy.
+[22:46] David James Dimalanta:  You know?
+[22:48] David James Dimalanta:  Think of—
+[22:48] Speaker 3:  Yeah.
+[22:50] Junaid Rana:  Hm?
+[22:54] David James Dimalanta:  Think of those— those as being branded to you or being advertised to you.
+[22:56] Junaid Rana:  How cute.
+[22:56] Speaker 3:  Yeah.
+[22:58] Speaker 3:  Okay, Wisu, sorry. They're the same thing, right?
+[23:01] Speaker 3:  It's just, like, one's branded ads and then one's just, like, general.
+[23:02] David James Dimalanta:  Yeah.
+[23:02] Speaker 3:  It's—
+[23:05] David James Dimalanta:  One is— one is flyer deals and one is, like, being pushed to you.
+[23:06] Speaker 3:  Yeah.
+[23:08] David James Dimalanta:  Pushed to your face by companies.
+[23:09] David James Dimalanta:  Actually, I guess they both—
+[23:11] Speaker 3:  And then one of them is through recipes.
+[23:11] David James Dimalanta:  Yeah.
+[23:16] Speaker 3:  The branded ones are through the recipes and then the general flyer ones are just, like, general ads on the app.
+[23:17] David James Dimalanta:  No.
+[23:20] David James Dimalanta:  Both of them are on the recipes.
+[23:26] David James Dimalanta:  We don't want— we don't want any of our app space.
+[23:26] Speaker 3:  Yeah.
+[23:29] David James Dimalanta:  We don't want any more of our app space to be used for ads.
+[23:31] David James Dimalanta:  Like, that's just going to kill the vibe.
+[23:33] Speaker 3:  Okay.
+[23:37] David James Dimalanta:  Like, it needs to be— it needs to be integrated into our app.
+[23:42] Speaker 4:  60-second unskippable ad, uh, every time you open up an app.
+[23:42] David James Dimalanta:  I'm— I'm closing.
+[23:44] Speaker 3:  I'm closing it.
+[23:44] David James Dimalanta:  We're closing.
+[23:45] Speaker 3:  Closing it.
+[23:46] David James Dimalanta:  Yeah.
+[23:47] Speaker 3:  I don't want to do that.
+[23:47] David James Dimalanta:  I'm—
+[23:53] Speaker 3:  I'm deleting— I'm deleting the app, like, on principle.
+[23:53] David James Dimalanta:  Yeah.
+[23:54] Speaker 3:  You know?
+[23:56] David James Dimalanta:  Yeah.
+[23:57] Speaker 3:  That'd be so funny.
+[24:00] David James Dimalanta:  Every time I scan.
+[24:06] Speaker 3:  Okay. So we'll just— we'll— or, James, you'll test out whatever one and we'll just show whatever one.
+[24:06] David James Dimalanta:  Yeah.
+[24:07] Speaker 3:  Looks better.
+[24:07] David James Dimalanta:  Yeah.
+[24:12] Speaker 3:  Okay. Should we go through the slides and kind of talk about exact.
+[24:16] Speaker 3:  How we want to, like, explain things?
+[24:18] David James Dimalanta:  Wait.
+[24:24] David James Dimalanta:  Let's get rid of this promise. We never push you to buy what's already in your frit.
+[24:27] David James Dimalanta:  Oh, we had a promise?
+[24:31] David James Dimalanta:  I don't— I don't think we should— I don't think we should make promises.
+[24:33] Speaker 4:  I don't know. I don't know if that's a good promise.
+[24:34] David James Dimalanta:  Yeah.
+[24:35] Speaker 4:  I feel like we'll break it.
+[24:35] David James Dimalanta:  Yeah.
+[24:36] Speaker 4:  I feel like we're going to break it.
+[24:35] Jacklyn Chen:  I
+[24:39] Speaker 3:  I think— I think I'm crossing— I'm crossing my fingers, you know? Like, I'm not—
+[24:42] David James Dimalanta:  Wisu, we also have to make money, so.
+[24:43] Speaker 3:  Yeah.
+[24:44] Speaker 4:  Yeah.
+[24:46] David James Dimalanta:  No.
+[24:49] Speaker 4:  No, we're going to show what you already have in your fridge down your throat.
+[24:53] Speaker 3:  We should— we should be, like, no promises.
+[24:59] Speaker 4:  No promises to our investors.
+[25:03] David James Dimalanta:  Oh, semicolon looks really bad.
+[25:08] David James Dimalanta:  Anyways.
+[25:10] David James Dimalanta:  Yeah, we should get rid of this.
+[25:10] Speaker 3:  Yeah.
+[25:11] David James Dimalanta:  Lowkey.
+[25:20] David James Dimalanta:  Um,.
+[25:30] Speaker 3:  Okay.
+[25:30] David James Dimalanta:  Okay.
+[25:36] Speaker 3:  First slide we keep.
+[25:38] David James Dimalanta:  Yeah, that answers what is the product.
+[25:43] David James Dimalanta:  Slide 2 is also answering what— what is the need?
+[25:44] Speaker 3:  Yeah, we keep.
+[25:53] David James Dimalanta:  I think we get rid of slide 4.
+[25:58] David James Dimalanta:  Or— or we somehow combine 3 and 4.
+[26:02] David James Dimalanta:  Or we just take, like, 2 seconds on it.
+[26:08] Jacklyn Chen:  cute.
+[26:12] David James Dimalanta:  Um, I think giving the last time we were quick on the— on the slide 4.
+[26:12] David James Dimalanta:  Oh, right.
+[26:12] Speaker 3:  Yeah.
+[26:13] David James Dimalanta:  Were we? Were we?
+[26:14] Speaker 3:  Yeah.
+[26:14] David James Dimalanta:  Yeah.
+[26:15] Speaker 3:  Yeah, these two are pretty quick.
+[26:16] David James Dimalanta:  Yeah.
+[26:17] Speaker 3:  Okay, nice.
+[26:23] David James Dimalanta:  Okay, slides 2 to 5 are pretty much question number 2. Why is it needed and what is the main value proposition?
+[26:24] Speaker 3:  Okay.
+[26:28] David James Dimalanta:  Okay. Slide 6 is answering question 3.
+[26:29] David James Dimalanta:  How does it work?
+[26:30] David James Dimalanta:  Oh, wait.
+[26:33] David James Dimalanta:  It also answers number 1.
+[26:33] Speaker 3:  Yeah.
+[26:37] David James Dimalanta:  So that is keep.
+[26:38] Speaker 3:  Okay.
+[26:38] David James Dimalanta:  Slide 6.
+[26:39] Speaker 3:  And then we go straight into demos.
+[26:42] David James Dimalanta:  Yeah, that's how does it work. Slides number 3.
+[26:45] David James Dimalanta:  How are you sure it works as claimed?
+[26:49] David James Dimalanta:  Uh, shibal. I don't know.
+[26:50] Speaker 3:  Who paid?
+[26:52] David James Dimalanta:  Have you—
+[26:53] Speaker 3:  Have you show works as claimed?
+[26:53] Junaid Rana:  That's the demo.
+[26:56] David James Dimalanta:  How— how are you sure?
+[26:58] Junaid Rana:  You just showed it.
+[27:02] David James Dimalanta:  Oh, that's— yeah, that's question— that's question 3. I'm moving on to slide 8.
+[27:02] Speaker 3:  Okay.
+[27:06] David James Dimalanta:  And I'm looking at question number 4. How are you sure it works as claimed?
+[27:07] David James Dimalanta:  And then the things.
+[27:09] Speaker 3:  They should be this. It should be this.
+[27:09] David James Dimalanta:  Be this, right?
+[27:10] Speaker 3:  Yes.
+[27:10] David James Dimalanta:  Yeah, star.
+[27:11] Junaid Rana:  Yeah, that.
+[27:12] Speaker 3:  It should— it should be this, yeah.
+[27:12] David James Dimalanta:  Yeah.
+[27:14] David James Dimalanta:  Oh.
+[27:15] Speaker 3:  Okay, so I'm going to move to that.
+[27:15] David James Dimalanta:  I know you were showing yourself.
+[27:18] Speaker 3:  What is slide— what is slide— and then this, right?
+[27:21] David James Dimalanta:  Right.
+[27:23] Speaker 3:  It would be these two.
+[27:27] David James Dimalanta:  Also, the order doesn't have to be the same as the question.
+[27:30] Speaker 3:  True.
+[27:30] David James Dimalanta:  Okay.
+[27:31] Speaker 3:  Yeah.
+[27:31] David James Dimalanta:  Okay.
+[27:32] Speaker 3:  Okay, what is this?
+[27:35] David James Dimalanta:  Your week recapped.
+[27:38] David James Dimalanta:  This is another slide about the problem.
+[27:40] Speaker 3:  Oh.
+[27:41] David James Dimalanta:  Oh, wait. Oh, wait.
+[27:44] David James Dimalanta:  No, this is— this is, uh, walkthrough of it working. Happy path.
+[27:47] Speaker 3:  We need this.
+[27:50] David James Dimalanta:  These two risk.
+[28:04] David James Dimalanta:  I think it's, like, after you show the demo, slide 10 is, like, selling a potential outcome, which is this last square here.
+[28:05] Speaker 3:  Rescued!
+[28:10] David James Dimalanta:  Very— or, very's used and you feel growth.
+[28:19] David James Dimalanta:  So it's, like, saving food and growth and money. Like, this is just selling the outcome of our app, essentially.
+[28:22] David James Dimalanta:  I think we can be done better, though.
+[28:22] Speaker 3:  Mm-hmm.
+[28:26] David James Dimalanta:  Yeah. So, wait.
+[28:27] Speaker 3:  But that would be—
+[28:27] David James Dimalanta:  That would be better.
+[28:29] Speaker 3:  What does it actually talking about, though?
+[28:31] Speaker 3:  Yeah, like, what exactly is—
+[28:31] David James Dimalanta:  Yeah.
+[28:43] David James Dimalanta:  It's showing you your week in a glance using our app. You take one photo on Sunday, and then on Monday you get a widget thing that says.
+[28:43] Speaker 3:  Okay.
+[28:44] David James Dimalanta:  Spinach.
+[28:48] David James Dimalanta:  And then on Wednesday, it's, like.
+[28:50] Speaker 3:  Oh, it's like a recipe.
+[28:51] David James Dimalanta:  Spinach pasta?
+[28:51] Speaker 3:  Yeah.
+[28:52] David James Dimalanta:  Thursday is.
+[28:57] Jacklyn Chen:  Wispr.
+[29:00] Speaker 3:  I think can you use this— can you use this weekly guide to guide the demo instead?
+[29:01] David James Dimalanta:  Yeah. Yeah, yeah.
+[29:05] Speaker 3:  Like, talk through the demo using this instead.
+[29:18] David James Dimalanta:  Or maybe not the demo, but if we actually take the screenshots of the product and put them here. Like, instead of them all being on one slide, it can just be quick slides, like, let's say, Sunday.
+[29:21] David James Dimalanta:  You take this one photo. This is where you start.
+[29:21] Speaker 3:  Okay.
+[29:23] David James Dimalanta:  And then it transitions to the next slide.
+[29:26] Speaker 3:  Don't we already do that in the demo, though?
+[29:26] David James Dimalanta:  Yeah.
+[29:27] Speaker 3:  Don't we already do that?
+[29:30] David James Dimalanta:  I'm thinking this is a bit redundant to what we've shown in the demo, no?
+[29:31] Speaker 3:  Mm-hmm.
+[29:38] David James Dimalanta:  Yeah, like I said, it's just, like, the th— the very more— the most important part of this slide is honestly the last one, Friday.
+[29:38] Speaker 3:  Yeah.
+[29:42] David James Dimalanta:  Where it goes, like, you save— you rescue food.
+[29:43] Speaker 3:  Mm-hmm.
+[29:48] David James Dimalanta:  And you get XP. I think this needs to be redone to just.
+[29:54] Speaker 3:  I think— yeah, I think this one should focus purely on this.
+[29:55] David James Dimalanta:  This one.
+[29:57] Speaker 3:  Like, how this works and what does this mean.
+[29:58] David James Dimalanta:  Yeah. Yeah.
+[29:59] David James Dimalanta:  What it mea— like, what it means.
+[30:00] Speaker 3:  On the rescue.
+[30:02] David James Dimalanta:  For our ICPs.
+[30:04] David James Dimalanta:  Yeah. Okay.
+[30:05] Jacklyn Chen:  For you.
+[30:07] Junaid Rana:  That's hard.
+[30:07] Speaker 3:  So, like, focus on.
+[30:09] David James Dimalanta:  I just— okay. Yeah, yeah.
+[30:09] Jacklyn Chen:  Yeah.
+[30:10] Speaker 3:  Oh, okay. Sorry, I did you write something already?
+[30:11] David James Dimalanta:  I did, yes.
+[30:12] Speaker 3:  Okay.
+[30:13] Speaker 3:  Never mind.
+[30:17] David James Dimalanta:  And then that answers what is the business— oh, wait, no.
+[30:20] Speaker 3:  No, no, no. Then it would.
+[30:21] David James Dimalanta:  That answers question number 2.
+[30:22] Jacklyn Chen:  I don't know.
+[30:28] David James Dimalanta:  Yeah. I don't think eval results, your North Star, and other measurements.
+[30:30] Speaker 3:  Can we combine that to one slide?
+[30:32] Speaker 3:  Or it has to be one slide?
+[30:36] David James Dimalanta:  One mega slide.
+[30:40] Speaker 3:  Evals? I don't think— I think evals might be separate, right?
+[30:42] David James Dimalanta:  Yeah, they're two different things.
+[30:42] Speaker 3:  Yeah.
+[30:47] David James Dimalanta:  We're— we're— we're two different measurements that we're, uh, doing.
+[30:47] Speaker 3:  Yeah.
+[30:49] David James Dimalanta:  We didn't even do the North Star metric, though.
+[30:51] Speaker 3:  Should we just get rid of it?
+[30:52] David James Dimalanta:  No, because—
+[30:53] Speaker 3:  Also.
+[30:57] David James Dimalanta:  No, I think we— our overall, like, how we planned it, we used North Star.
+[30:57] Speaker 3:  Yeah.
+[31:00] David James Dimalanta:  Can we combine 9 and 10?
+[31:04] Speaker 3:  I feel like yeah.
+[31:05] David James Dimalanta:  9 and 10.
+[31:06] Speaker 3:  Yeah.
+[31:11] David James Dimalanta:  Uh, but the thing is we didn't even do it.
+[31:12] Speaker 3:  I.
+[31:13] David James Dimalanta:  I mean, we can slides.
+[31:15] Speaker 3:  I think it lie.
+[31:26] David James Dimalanta:  It talks about the same thing in two different steps. So I, uh, the first slide is basically a psycho into how we measure our North Star.
+[31:27] Speaker 3:  Okay. Okay, that's fine.
+[31:28] David James Dimalanta:  It's more.
+[31:29] Speaker 3:  I think it would be good. Yeah.
+[31:30] David James Dimalanta:  Yeah, 9 will be quick anyways.
+[31:31] Speaker 3:  Yeah.
+[31:35] David James Dimalanta:  And then we have to add something for eval.
+[31:41] Speaker 3:  Wait, but this is just, like, how we'll measure it. We didn't measure anything, though.
+[31:46] David James Dimalanta:  I don't think we should have this in the slides at all, because we didn't do any eval or whatsoever.
+[31:47] Speaker 3:  Yeah.
+[31:52] David James Dimalanta:  Um, we did evals on the.
+[31:55] Speaker 3:  Rescue rate? Like, someone actually used the app and.
+[32:00] David James Dimalanta:  Yeah. So eval is on the AI output, right?
+[32:03] Speaker 3:  Yeah, that's a different slide that needs to be made.
+[32:03] David James Dimalanta:  Yeah.
+[32:07] Speaker 3:  None of this— none of— none of these slides are helpful for that, is what I'm saying.
+[32:08] David James Dimalanta:  Yeah.
+[32:08] Speaker 3:  Yeah.
+[32:13] David James Dimalanta:  I think we should— I think we should totally can the whole North Star eval metric, because we didn't do any of that.
+[32:16] David James Dimalanta:  Like, for the how you.
+[32:16] Speaker 3:  Yeah.
+[32:27] David James Dimalanta:  Are sure it works as claimed, a good answer covers eval results, your North Star, and other measurements. We only did one measurement.
+[32:34] David James Dimalanta:  We only made the app, uh, faster to use. Actually, I'm going to be quite honest with you.
+[32:42] David James Dimalanta:  That was more of, like, a nitpick that I had. I don't even think it actually— I don't know how well it serves our.
+[32:45] Speaker 3:  I don't think it's really serves the use.
+[32:48] David James Dimalanta:  Yeah. Like, um, I'll explain what I did.
+[32:50] David James Dimalanta:  Basically, I just, like, Junaid, you know that.
+[32:50] Speaker 3:  Yeah.
+[32:51] David James Dimalanta:  You know that.
+[32:54] Speaker 3:  If I was a—
+[32:54] David James Dimalanta:  The what?
+[32:58] Speaker 3:  You did the comparison of different models, right?
+[33:01] David James Dimalanta:  Oh, no. I added more to it.
+[33:09] David James Dimalanta:  Over the weekend, what I did was I used a Google's OCR.
+[33:10] Speaker 3:  Okay.
+[33:12] David James Dimalanta:  It's— it's like on-device OCR.
+[33:13] Speaker 3:  Nice.
+[33:17] David James Dimalanta:  And it's way better than what the fuck I was building.
+[33:18] Speaker 3:  Yeah.
+[33:23] David James Dimalanta:  At the beginning of the semester. And it cuts it down from.
+[33:23] Speaker 3:  Mm-hmm.
+[33:35] David James Dimalanta:  When it's a recipe, it only scans the text and gives the text as the input, instead of, like, an entire image. So it cuts down your scan time from 15 seconds to, like, 4.
+[33:36] Speaker 3:  Oh, okay.
+[33:39] David James Dimalanta:  Yeah. But it only— it only happens on recipes.
+[33:40] Speaker 3:  Yeah.
+[33:45] David James Dimalanta:  The main idea there was the only reason why I did that was because the feedback was for busy people.
+[33:46] Speaker 3:  Yeah.
+[33:50] David James Dimalanta:  And then I was just like, "Oh, okay." Like, if busy people are too busy.
+[33:50] Speaker 3:  Yeah, that's the main question.
+[33:51] David James Dimalanta:  Then it's got to be quick.
+[33:55] Speaker 3:  We should also mention that, eh? Somewhere in the beginning.
+[33:56] David James Dimalanta:  What?
+[33:59] Speaker 3:  That are, like, our target user.
+[34:01] David James Dimalanta:  Of the busy bodies.
+[34:02] Speaker 3:  Yeah.
+[34:04] David James Dimalanta:  Yeah, it's— it's 7:00 PM. Who goes home at 7?
+[34:05] Speaker 3:  Oh, okay, we do.
+[34:06] David James Dimalanta:  Only.
+[34:06] Speaker 3:  Okay, just kidding.
+[34:09] David James Dimalanta:  Only busy people go home at 7.
+[34:14] Junaid Rana:  Right.
+[34:15] Speaker 3:  Totally.
+[34:16] David James Dimalanta:  7. 7.
+[34:18] Speaker 3:  Um.
+[34:22] David James Dimalanta:  Okay, I'm just going to put a note to, like, for this—
+[34:23] Speaker 3:  Um.
+[34:24] David James Dimalanta:  —that emphasize.
+[34:27] Speaker 3:  But yeah, I'm going to be— I'm going to be completely honest, y'all.
+[34:27] David James Dimalanta:  Yeah.
+[34:33] Speaker 3:  I don't even think— I don't even think that is, like, high value.
+[34:33] David James Dimalanta:  No.
+[34:34] Speaker 3:  Improvement.
+[34:36] David James Dimalanta:  I know. That's why I think we should keep the.
+[34:38] Speaker 3:  That's still an improvement, right? We saw.
+[34:39] David James Dimalanta:  It's still an improvement.
+[34:39] Speaker 3:  But.
+[34:40] David James Dimalanta:  Yeah.
+[34:40] Speaker 3:  Yeah.
+[34:51] David James Dimalanta:  Yeah, but that's— so we might think that 30 seconds to 4 is 4 seconds is not an improvement, but it's a massive leap. Like, we— we are still moving faster.
+[34:53] Speaker 3:  Yeah.
+[35:02] David James Dimalanta:  But I think we should just brag about it. Like, I mean, what are we going to do?
+[35:04] David James Dimalanta:  We— we are still showing results, right?
+[35:18] Speaker 3:  Yeah. How I would have— how I would have framed it was, like, we spin a story of, "Oh, from the— from the midpoint eval, one thing that they talked about was our ICP, our usually people who don't want to use your app at all."
+[35:19] David James Dimalanta:  Yeah.
+[35:26] Speaker 3:  And so it's like, how do we— like, cater to their time? Like, they don't have the time to, like, wait around.
+[35:26] David James Dimalanta:  Yeah.
+[35:27] Speaker 3:  For 15 seconds, for example.
+[35:27] David James Dimalanta:  Yeah.
+[35:28] Speaker 3:  So what.
+[35:28] David James Dimalanta:  We can talk about.
+[35:32] Speaker 3:  We did was we reduced the time from 15 to 4 seconds. Bam.
+[35:32] David James Dimalanta:  Yeah.
+[35:36] Jacklyn Chen:  That's hard.
+[35:36] Speaker 3:  So now you get what you need in an instant. Blah, blah, blah, blah, blah.
+[35:37] Speaker 3:  That's, like, the most I would do.
+[35:37] David James Dimalanta:  Yeah.
+[35:42] Speaker 3:  But I don't think— I don't know how— do you guys think that's, like, that's good enough based on.
+[35:42] David James Dimalanta:  Um.
+[35:43] Speaker 3:  Like.
+[35:47] David James Dimalanta:  Sorry, did we add the voice automation at all or no?
+[35:47] Speaker 3:  No.
+[35:48] David James Dimalanta:  We didn't do voice.
+[35:48] Speaker 3:  No.
+[35:53] David James Dimalanta:  We— oh, final sprint, we add WhatsApp messaging.
+[35:54] Speaker 3:  Uh.
+[35:55] David James Dimalanta:  WhatsApp.
+[35:57] Speaker 3:  We—
+[35:58] David James Dimalanta:  Thoughts?
+[35:59] Speaker 3:  Because.
+[36:00] David James Dimalanta:  We still have.
+[36:02] Speaker 3:  They also recommended the voice automation.
+[36:03] David James Dimalanta:  Mm-hmm.
+[36:05] Speaker 3:  So if that could add to the story.
+[36:07] David James Dimalanta:  Oh, I have an idea. I have an idea.
+[36:16] David James Dimalanta:  What if we create— what if we create an MCP into FridgePal so that your— your ChatGPT can do it instead of creating our own, like, agent?
+[36:17] Speaker 3:  Yeah.
+[36:18] David James Dimalanta:  How hard is that? How hard is that?
+[36:21] David James Dimalanta:  Do you think that's, like, impossible?
+[36:23] David James Dimalanta:  How possible do you guys think that is?
+[36:25] Speaker 3:  I mean, the voice agent or?
+[36:26] Junaid Rana:  Right.
+[36:27] David James Dimalanta:  No, no, no, no, no. No, no, no.
+[36:36] David James Dimalanta:  Just create— open up our FridgePal app to the world of AI. Just let it, like, be manipulated by AI.
+[36:39] Junaid Rana:  At that point, they can also do tracking within chat.
+[36:44] Speaker 3:  What?
+[36:46] Junaid Rana:  That was what I was about to say. MCP came into my mind.
+[36:49] David James Dimalanta:  I was— yo, but they don't got the featured recipes. Like, we do.
+[36:54] Junaid Rana:  I'm not right.
+[36:55] David James Dimalanta:  Our mo— our mo— our mo is limited.
+[36:56] Speaker 3:  No, Chat definitely can.
+[36:57] David James Dimalanta:  All right.
+[36:58] Speaker 3:  Do recipes.
+[37:01] David James Dimalanta:  Our mo— our mo is, um, personality.
+[37:03] Junaid Rana:  I'm always a beautiful UI we have, actually.
+[37:04] David James Dimalanta:  Our mo—
+[37:05] Speaker 3:  Yeah.
+[37:08] David James Dimalanta:  Is, uh, smart notifications.
+[37:09] Speaker 3:  Mm-hmm.
+[37:11] David James Dimalanta:  Yeah, three beautiful UIs, you know?
+[37:21] Junaid Rana:  Okay, with all seriousness, I'm not against that idea because anything these days is hooked up to MCP.
+[37:25] David James Dimalanta:  Yeah, all right. Like, what do— who would be mad?
+[37:26] David James Dimalanta:  Who would be mad?
+[37:27] Junaid Rana:  Then the—
+[37:35] Speaker 3:  So— but then why would people come to our app? We also— like, to justify people coming to our app, right?
+[37:38] David James Dimalanta:  Yeah, I don't think we should. I think they're going to bring that up if we say that.
+[37:39] Speaker 3:  Yeah.
+[37:42] David James Dimalanta:  Because we.
+[37:48] Speaker 3:  Is it super app.
+[37:51] David James Dimalanta:  Do we set it up for them? The super notifications.
+[37:53] David James Dimalanta:  The super notifications are huge.
+[37:55] Junaid Rana:  Super scary.
+[37:55] Speaker 3:  Is it?
+[37:58] David James Dimalanta:  Oh, we added notice, right? Can that not act.
+[38:00] Speaker 3:  The super smart notifications.
+[38:00] David James Dimalanta:  Yeah.
+[38:02] Junaid Rana:  Super scary.
+[38:07] Speaker 3:  Can we not mention the notice? Because that was kind of what they were saying, like, how— how can you incentivize them?
+[38:12] Speaker 3:  And we were like, "Oh, well, we were going to give them notice on this." Can we not add that to this slide?
+[38:12] David James Dimalanta:  Yeah.
+[38:18] Junaid Rana:  But how do you measure—
+[38:22] Speaker 3:  If it's— if it's helpful.
+[38:27] Junaid Rana:  Yeah, like what's the number we keep track of, I guess, to show, to quantify success?
+[38:32] David James Dimalanta:  After every push notif, how.
+[38:32] Speaker 3:  If they go on the app.
+[38:34] David James Dimalanta:  After do people actually go get in the app, yeah.
+[38:35] Speaker 3:  Yeah.
+[38:39] Speaker 3:  Can we— can we spin that to— because that kind of.
+[38:39] David James Dimalanta:  Yeah.
+[38:44] Speaker 3:  Goes off of what they were basically saying. It's like, busy people, how do you keep them from using it?
+[38:44] David James Dimalanta:  Yeah.
+[38:47] Speaker 3:  We improve the speed, and then we gave notifications.
+[38:50] David James Dimalanta:  Yeah, let the system— uh.
+[38:52] Speaker 3:  Like, let the system— yeah, exactly.
+[38:52] David James Dimalanta:  Tell you when to.
+[39:04] Speaker 3:  We built the notifications so we can create a section on the feedback around, uh, speed and put in all of the changes we did to maximize our visibility.
+[39:10] Speaker 3:  Or ease of marking things used or not used.
+[39:28] Speaker 3:  So notifications, dynamic island, our widgets are also the, you know, swipe left or right feature for quickly going to the list. All of that can be just focused on, you know, the speed of making sure.
+[39:28] David James Dimalanta:  Yeah.
+[39:36] Speaker 3:  You're— you're going through in list faster than— you know, just reading through it and realizing, "Oh, I— I was making a recipe I forgot this."
+[39:37] David James Dimalanta:  Yeah.
+[39:41] Speaker 3:  So it'd be, like, measured for people who go onto the app after a notif.
+[39:53] Speaker 3:  This lowkey goes completely against our North Star.
+[39:55] David James Dimalanta:  What?
+[40:07] Speaker 3:  Because our North Star was like, "Oh, we—" like, the problem is if people are, like, using the app, but, like, they're not actually, like, rescuing or reading or, like.
+[40:09] David James Dimalanta:  Okay.
+[40:15] Speaker 3:  And our— this one was like, "We don't give a fuck if they're actually using it or we're measuring it by if they're, like, good at getting."
+[40:15] David James Dimalanta:  No, no, no, no, no.
+[40:22] Speaker 3:  We should— this— we should care. It's just more like, it's more like getting them onto the app is still a huge, like.
+[40:23] David James Dimalanta:  Yeah.
+[40:27] Speaker 3:  It's still a huge benefit to them because the alternative is that they forget.
+[40:30] David James Dimalanta:  And the notifications are.
+[40:30] Speaker 3:  Yeah, no, okay, yeah.
+[40:38] David James Dimalanta:  A supplement notifications are supplemental to our North Star, so we are reminding people to use something.
+[40:38] Speaker 3:  Yeah.
+[40:41] David James Dimalanta:  So that improves our North Star, yeah.
+[40:49] Speaker 3:  Can we— can we— can we say it where it's like, "Are they getting push notifications to— they're getting push notifications to use certain items," right, if they're going bad?
+[40:51] David James Dimalanta:  Yes.
+[40:52] Speaker 3:  Yeah.
+[40:53] Jacklyn Chen:  Right, absolutely.
+[40:59] Speaker 3:  Can we use the data where it's like, if they actually use the item, post notification?
+[41:00] David James Dimalanta:  Yeah.
+[41:00] Jacklyn Chen:  Right, absolutely.
+[41:01] Speaker 3:  Can that be measured?
+[41:01] David James Dimalanta:  Yep.
+[41:02] Jacklyn Chen:  $5,000.
+[41:03] Speaker 3:  Okay.
+[41:03] David James Dimalanta:  Yeah.
+[41:03] Speaker 3:  Okay.
+[41:04] David James Dimalanta:  Yeah.
+[41:04] Jacklyn Chen:  Yeah.
+[41:05] Speaker 3:  So yeah, we can say that.
+[41:06] Jacklyn Chen:  To my.
+[41:12] David James Dimalanta:  We can see the difference in, like, you know, people who saved things.
+[41:12] Speaker 3:  Yeah.
+[41:15] David James Dimalanta:  With notifications versus without, so we can A/B test and.
+[41:15] Speaker 3:  Okay.
+[41:20] David James Dimalanta:  I mean, we don't have that luxury right now, but this is what we would do.
+[41:24] Jacklyn Chen:  TM.
+[42:03] Speaker 3:  Ah, what did we even say here?
+[42:04] Speaker 3:  I don't know.
+[42:10] Speaker 3:  Um, uh.
+[42:20] Speaker 3:  Okay, so basically, it would be like feedback— feedback from midterm was, "How do we target?"
+[42:28] Speaker 3:  Our user group of busy people, our solution is through.
+[42:33] Speaker 3:  One speed by making the process quicker.
+[42:37] Speaker 3:  And second, by notifying users.
+[42:39] David James Dimalanta:  If we want to be more specific, it's low friction.
+[42:40] David James Dimalanta:  It's not the beast.
+[42:41] Speaker 3:  Yeah. Okay, low friction.
+[42:41] Speaker 3:  Yeah.
+[42:42] David James Dimalanta:  That's it.
+[42:46] Speaker 3:  Low friction. And then low friction wouldn't be for notifs, though, right?
+[42:46] David James Dimalanta:  No.
+[42:47] Speaker 3:  That would be something else.
+[42:47] David James Dimalanta:  No.
+[42:48] Speaker 3:  No, notifs is.
+[42:49] David James Dimalanta:  Just reminders.
+[42:54] Speaker 3:  Notifs is, like, um, oh, yeah, what would you call that?
+[42:55] David James Dimalanta:  This will be.
+[42:56] Speaker 3:  It would be like—
+[43:01] David James Dimalanta:  So it's— if you're reducing friction between your.
+[43:08] David James Dimalanta:  Lizing the an app for logging, items versus marking them used or not.
+[43:12] David James Dimalanta:  Yeah.
+[43:19] Speaker 3:  No, but, like, what's the overall, like, value-add, essentially? It's just—
+[43:24] Speaker 3:  It's— it's not less friction. It's kind of like—
+[43:27] David James Dimalanta:  It's like supporting—
+[43:32] David James Dimalanta:  It's engaging users through the journey rather than just leaving them after the first step.
+[43:36] Speaker 3:  Yeah, yeah, yeah, yeah. Keeping, um, what's it called?
+[43:37] Speaker 3:  Keeping, um,—
+[43:38] David James Dimalanta:  In the product.
+[43:38] Speaker 3:  Retention?
+[43:39] David James Dimalanta:  One second.
+[43:39] Speaker 3:  Yeah.
+[43:41] Speaker 3:  Retention, yeah. It's retention.
+[43:41] Speaker 3:  It's retention.
+[43:49] Speaker 3:  So one is, like, lowering— lower— lowering friction.
+[44:24] David James Dimalanta:  Uh, what is that answer? That answer is, "How are you sure it works as claimed?
+[44:24] David James Dimalanta: "
+[44:25] Speaker 3:  Yeah.
+[44:28] David James Dimalanta:  Uh, um.
+[44:34] Speaker 3:  I don't even think we measured that, though.
+[44:46] Speaker 3:  Well, it would be— it would be from encouraging retention the number of people who actually used the item that was pushed through notifs.
+[44:50] Speaker 3:  Because then they— they're rescuing the item, essentially.
+[44:54] David James Dimalanta:  No, no, I'm not— I'm not saying we don't know how to measure it. I'm saying we didn't measure anything.
+[44:55] Speaker 3:  Oh.
+[44:56] David James Dimalanta:  This is more—
+[44:56] Speaker 3:  We don't have any examples.
+[45:00] David James Dimalanta:  This is— this is more like another— this is more like just, like, another speculation.
+[45:00] Speaker 3:  Mm-hmm.
+[45:03] David James Dimalanta:  Honestly. It was more like, honestly, this was more just, like, addressing feedback that we got.
+[45:04] Speaker 3:  Yeah.
+[45:07] Speaker 3:  I'm saying we can make it up because they wouldn't know.
+[45:09] David James Dimalanta:  How are you sure it works as claimed?
+[45:10] David James Dimalanta:  Um.
+[45:11] Speaker 3:  No.
+[45:13] David James Dimalanta:  Ask Claude. How can we—
+[45:25] Speaker 3:  I— I think, yeah, I think it really is just spinning that story, of, like, "Oh, based on feedback, this is, like, the feedback was that it still pretty fric— it's full of friction." We're just like, "Bam.
+[45:25] Speaker 3: "
+[45:26] David James Dimalanta:  Or I think—
+[45:26] Speaker 3:  Address that.
+[45:41] David James Dimalanta:  This is where we talk about why we assure this works is because from start to end, we have made sure that we cover every aspect of the journey. So we.
+[45:45] David James Dimalanta:  Don't lose people through any of the steps.
+[45:47] Speaker 3:  No, but that's still, like, a speculation.
+[45:48] David James Dimalanta:  Yeah.
+[45:51] Speaker 3:  Right? Like, we didn't— we didn't do any measurement.
+[45:51] David James Dimalanta:  Yeah, for sure.
+[45:56] Speaker 3:  This— okay, question 4 is really just, like, a check. Did you evaluate?
+[45:56] David James Dimalanta:  Yeah.
+[46:00] Speaker 3:  Your, um, your solution?
+[46:00] Jacklyn Chen:  It's usually all these other reasons that it behaves differently.
+[46:02] David James Dimalanta:  Uh, the answer is—
+[46:02] Speaker 3:  No.
+[46:03] David James Dimalanta:  Kind of?
+[46:04] Speaker 3:  No, kind of. It would be kind of.
+[46:08] Jacklyn Chen:  I archived the—
+[46:13] Speaker 3:  Because qualitative feedback is still kind of, like, a— I guess, like, a—
+[46:16] Speaker 3:  Like a customer response.
+[46:21] Speaker 3:  It's like, it's like, "Oh, we tried it with people. We showed it to people.
+[46:22] Speaker 3:  This is what they said."
+[46:25] Speaker 3:  I don't know.
+[46:26] David James Dimalanta:  Do we have—
+[46:27] Speaker 3:  I mean, that's a form of value evaluation.
+[46:28] David James Dimalanta:  No, no, yeah, I agree.
+[46:28] Speaker 3:  Yeah.
+[46:32] David James Dimalanta:  I guess— I mean, that's all we can say, really, because we didn't do any user testing.
+[46:32] Speaker 3:  Yeah.
+[46:35] David James Dimalanta:  But, um, do we have a metric for the speed one?
+[46:37] David James Dimalanta:  Or no?
+[46:42] Speaker 3:  What do you mean, the metric? Like, uh, oh, from 15 seconds to 4?
+[46:43] David James Dimalanta:  Yeah.
+[46:44] Jacklyn Chen:  164.
+[46:45] Speaker 3:  Yeah.
+[46:45] David James Dimalanta:  15 to 4.
+[46:46] Speaker 3:  Can we, like—
+[46:46] David James Dimalanta:  15 seconds?
+[46:51] Speaker 3:  Can we— is— do we have something where we can, like, measure if it helps?
+[46:55] David James Dimalanta:  Yeah, they'll see it in the demo when they scan a res— uh, a receipt.
+[46:56] Speaker 3:  Okay.
+[47:02] David James Dimalanta:  Wait, I actually don't even— oh, hold on. Let me actually double-check my numbers.
+[47:03] David James Dimalanta:  Is it actually 4 seconds?
+[47:05] David James Dimalanta:  I feel like I'm lying.
+[47:07] Speaker 3:  Okay.
+[47:07] Jacklyn Chen:  Yeah.
+[47:09] David James Dimalanta:  Let me scan a receipt.
+[47:10] Jacklyn Chen:  But I don't really get one.
+[47:14] David James Dimalanta:  Yeah, that was 4 seconds. Okay, cool.
+[47:14] Junaid Rana:  Move on.
+[47:17] Speaker 3:  Okay, so it went from how what to what? Sorry.
+[47:20] David James Dimalanta:  It went from 15 seconds to 4.
+[47:21] Speaker 3:  Okay.
+[47:24] David James Dimalanta:  Nope.
+[47:25] Speaker 3:  Yeah.
+[47:26] David James Dimalanta:  I think that is a good metric change.
+[47:26] David James Dimalanta:  No, that's a lot.
+[47:27] Junaid Rana:  Because actually it does matter.
+[47:28] Speaker 3:  Yeah, that's a lot of time too.
+[47:28] David James Dimalanta:  Yeah.
+[47:33] Speaker 3:  And then we can do some bullshit, like, "That's— that's at 80%."
+[47:33] David James Dimalanta:  Speed, babies.
+[47:35] Speaker 3:  Yeah.
+[47:39] David James Dimalanta:  The slide is just, like, speed.
+[47:40] Speaker 3:  I am speed.
+[47:47] David James Dimalanta:  I don't know. Like, that's nearly 80% increase in speed.
+[47:47] Speaker 3:  Yeah.
+[47:49] David James Dimalanta:  You can't just say something like bullshit.
+[47:51] Speaker 3:  No, no, no, no, no, no. No, no, no.
+[47:56] Speaker 3:  Let's not— let's not get into the numbers of, like, 80% or whatever. Let's just say why we did it down to 4 seconds.
+[47:56] David James Dimalanta:  Yeah.
+[48:09] Speaker 3:  It was, like, because, like, uh, there's, like, a principle for that. Like, a UX principle for that, where it's, like, anything more than 4 seconds of anticipation and they're hopping off.
+[48:10] Speaker 3:  I forget what that's called.
+[48:14] David James Dimalanta:  Okay, I'm going to put a note, like, "I'll get UX principle."
+[48:22] Speaker 3:  Uh, it's a 3-second rule.
+[48:23] David James Dimalanta:  Yeah.
+[48:23] Speaker 3:  Oh.
+[48:27] David James Dimalanta:  It's fine, whatever. It's close enough.
+[48:28] Speaker 3:  Yeah.
+[48:34] David James Dimalanta:  Actually, David, refigure it. Get it down to 3 seconds.
+[48:35] Speaker 3:  Yeah.
+[48:37] David James Dimalanta:  No.
+[48:38] Speaker 3:  No.
+[48:40] David James Dimalanta:  No.
+[48:41] Speaker 3:  Please.
+[48:43] David James Dimalanta:  Please.
+[48:45] Speaker 3:  Please.
+[48:49] David James Dimalanta:  Don't put me in the dungeons again. Don't put me in the dungeon shit.
+[48:49] Speaker 3:  No, it's fine. We're good.
+[48:51] David James Dimalanta:  Don't put me in my lag chains.
+[48:52] Speaker 3:  Keep it.
+[48:53] David James Dimalanta:  Don't put me.
+[48:53] Speaker 3:  It's fine.
+[48:55] Jacklyn Chen:  Okay.
+[48:57] David James Dimalanta:  Free me from my lag chains, bro. Please.
+[49:00] Speaker 3:  Please.
+[49:06] David James Dimalanta:  Let's just take it or leave it, bro. 4 seconds.
+[49:09] Speaker 3:  Yeah, no, no. We'll keep— no, keep it at 4 seconds.
+[49:09] Speaker 3:  I was just joking.
+[49:12] David James Dimalanta:  Oh, it is 3 seconds. Shit.
+[49:12] Speaker 3:  It's a fuck.
+[49:16] David James Dimalanta:  What if we just say we got it down to 3 seconds? Would they know?
+[49:17] Speaker 3:  No.
+[49:19] David James Dimalanta:  Uh, we're like.
+[49:20] Speaker 3:  Exactly, yeah.
+[49:22] David James Dimalanta:  Like, they wouldn't know. No one's going to tell me the 3.
+[49:24] Speaker 3:  They would be— they'd be counting. They would.
+[49:25] Speaker 3:  I would be counting.
+[49:31] David James Dimalanta:  Because, like, are we really showing how fast it is when we explain it? No.
+[49:31] Speaker 3:  Yeah.
+[49:36] David James Dimalanta:  We're just going to show it in the demo. It's not like they're going to go back and, like, check to see actually how long it was.
+[49:36] Speaker 3:  Yeah.
+[49:37] David James Dimalanta:  Right?
+[49:41] Speaker 3:  Wait, yes! It was 3 seconds!
+[49:41] Speaker 3:  Yes!
+[49:43] David James Dimalanta:  Oh, it is 3 seconds?
+[49:43] Speaker 3:  Yes.
+[49:44] David James Dimalanta:  Yeah.
+[49:45] Speaker 3:  Bang!
+[49:47] David James Dimalanta:  Let's go.
+[49:49] Speaker 3:  It is 3 seconds.
+[49:51] David James Dimalanta:  I— I counted it just now.
+[49:52] Speaker 3:  Okay.
+[49:52] David James Dimalanta:  Okay, fine.
+[49:53] Speaker 3:  It is 3 seconds.
+[49:55] David James Dimalanta:  It's fine. Let's just say it's 3 seconds.
+[49:54] Junaid Rana:  Hello.
+[49:56] Speaker 3:  Let's go. Let's go.
+[49:58] Junaid Rana:  Hello.
+[49:59] Speaker 3:  Let's freaking go.
+[50:03] Junaid Rana:  Hello.
+[50:10] David James Dimalanta:  Okay, so then basically, I'll refigure slide 11. Okay, wait, I.
+[50:16] David James Dimalanta:  Are we having slides for both?
+[50:17] Speaker 3:  Measure.
+[50:16] David James Dimalanta:  It's spoiled.
+[50:20] David James Dimalanta:  Measurements? The one for speed and then one for the push notifs?
+[50:25] Speaker 3:  Yeah, because they address two different—
+[50:26] David James Dimalanta:  Okay.
+[50:27] Speaker 3:  Things, I think. Yeah.
+[50:29] David James Dimalanta:  Okay. So then this north star slide.
+[50:30] Speaker 3:  Oh, actually—
+[50:31] David James Dimalanta:  3.
+[50:31] Speaker 3:  Wait.
+[50:33] David James Dimalanta:  We can refigure this one for speed.
+[50:36] Speaker 3:  No, no, no. We can do— we can do it all in one slide, actually.
+[50:36] David James Dimalanta:  Okay.
+[50:42] Speaker 3:  We'll just frame the slide as, like, uh, for our users.
+[50:42] David James Dimalanta:  Yeah.
+[50:45] Speaker 3:  Like, like, addressing the— I don't know.
+[50:46] Speaker 3:  I don't know.
+[50:47] David James Dimalanta:  Yeah.
+[50:50] Speaker 3:  The feedback. Something to do with addressing the feedback from last time, essentially.
+[50:51] David James Dimalanta:  Yeah.
+[50:54] Speaker 3:  And then the layout of the slide will be a 2-card.
+[50:54] David James Dimalanta:  Okay.
+[51:02] Speaker 3:  The first one is smart notifications. And then the second one is, um, model output eval.
+[51:02] David James Dimalanta:  Okay.
+[51:05] Speaker 3:  And then get it from 15 to 3.
+[51:05] Junaid Rana:  Thank you.
+[51:08] David James Dimalanta:  Okay, can we reuse slide 10 then for that?
+[51:09] Speaker 3:  Yeah. Actually, Lucky, yeah.
+[51:11] Speaker 3:  Let's get rid of that.
+[51:14] David James Dimalanta:  Okay, then I'm hiding. We don't need slide 11 anymore, right?
+[51:15] David James Dimalanta:  Because I'm going to hide it.
+[51:16] Jacklyn Chen:  Do you want me to make it complete?
+[51:20] Speaker 3:  Uh, I.
+[51:22] Speaker 3:  Measure.
+[51:24] Speaker 3:  Feedback.
+[51:27] David James Dimalanta:  Anybody oppose?
+[51:35] David James Dimalanta:  I think feedback could be we want to automate the process and make it as frictionless as possible.
+[51:41] David James Dimalanta:  And time is money. I don't know.
+[51:41] Speaker 3:  No.
+[51:43] David James Dimalanta:  Okay.
+[51:47] Speaker 3:  Time is my— I'm going to put that down. I'm going to put that down.
+[51:48] Speaker 3:  Time is money.
+[51:50] Speaker 3:  Time is money.
+[51:54] David James Dimalanta:  Okay, wait, can I get rid of slide 11? Yeah?
+[51:57] Speaker 3:  Yes. I think so.
+[52:21] David James Dimalanta:  Oh my gosh.
+[52:24] Speaker 3:  Guys, look at the copy. Time is money.
+[52:27] David James Dimalanta:  Uh-oh.
+[52:28] Speaker 3:  Time is money, bro.
+[52:30] David James Dimalanta:  Where did you even write that?
+[52:42] David James Dimalanta:  And then, okay, this one is, um, what is it? Automating the process?
+[52:43] David James Dimalanta:  Can't we just save you hella?
+[52:46] Speaker 3:  Oh, shit. This is too big.
+[52:51] David James Dimalanta:  Um, what's the next size?
+[52:51] Speaker 3:  Down.
+[52:56] David James Dimalanta:  For this. Do we have any text?
+[53:02] David James Dimalanta:  Ah, you know what? Shit.
+[53:05] Speaker 3:  Shit.
+[53:08] David James Dimalanta:  This should just be body.
+[53:10] Speaker 3:  No.
+[53:16] David James Dimalanta:  Well.
+[53:21] Speaker 3:  Oh, that freak.
+[53:46] Jacklyn Chen:  I don't know.
+[53:47] Jacklyn Chen:  Thoughts?
+[53:55] Jacklyn Chen:  Did you guys actually go to my house yesterday?
+[54:00] Jacklyn Chen:  Michael, did you hear?
+[54:09] David James Dimalanta:  We just throw, like, bullshit numbers at them?
+[54:13] Speaker 3:  It's like, it's 100% automated.
+[54:14] David James Dimalanta:  And we went.
+[54:19] Speaker 3:  We— we— we're 80% sure.
+[54:19] David James Dimalanta:  Yeah.
+[54:21] Speaker 3:  You'll get your re— your receipts.
+[54:22] David James Dimalanta:  Okay.
+[54:23] Speaker 3:  In under 3 seconds.
+[54:25] David James Dimalanta:  That'll be really funny.
+[54:28] Speaker 3:  Wait, David, I thought the right one was for automation.
+[54:32] David James Dimalanta:  Oh, okay, okay, okay, okay, okay, okay, okay, okay. My bad.
+[54:38] Speaker 3:  12.
+[54:39] David James Dimalanta:  No. What do I say?
+[54:41] Speaker 3:  3.
+[54:43] David James Dimalanta:  Sec.
+[54:48] Speaker 3:  Whoa.
+[54:52] David James Dimalanta:  Sorry, sorry. Sorry.
+[55:08] Speaker 3:  We get your receipts to you in seconds.
+[55:12] David James Dimalanta:  Seconds.
+[55:15] Jacklyn Chen:  They are close.
+[55:35] Speaker 3:  Do we need to keep this?
+[55:36] David James Dimalanta:  Uh, yeah.
+[55:36] Jacklyn Chen:  Who is that?
+[55:37] Speaker 3:  The art— our idea is not working?
+[55:44] David James Dimalanta:  I don't know.
+[55:47] David James Dimalanta:  I think we can get rid of it.
+[55:49] Speaker 3:  I think we should get rid of it.
+[55:52] David James Dimalanta:  Thoughts?
+[55:55] Speaker 3:  Yeah.
+[55:56] David James Dimalanta:  Get rid of it.
+[55:56] Speaker 3:  Yeah.
+[56:09] David James Dimalanta:  What is that, like a 80% reduction?
+[56:14] Speaker 3:  Oh, I made that number up. I don't know if it's actually 80%.
+[56:15] David James Dimalanta:  And Jacob?
+[56:18] Speaker 3:  Wait, I can look it up. I can look it up.
+[56:19] Speaker 3:  I can look it up.
+[56:21] David James Dimalanta:  Oh, it is! It is reduction.
+[56:22] Speaker 3:  Oh my god, I'm a genius.
+[56:24] David James Dimalanta:  Wait, yeah.
+[56:26] David James Dimalanta:  Are you?
+[56:29] Speaker 3:  12 divi— 12 divided by 15? That is 80%.
+[56:32] David James Dimalanta:  Wow.
+[56:34] Speaker 3:  Ugh.
+[56:37] David James Dimalanta:  I think we're so good at math.
+[56:38] David James Dimalanta:  Are you mathematician?
+[56:40] Speaker 3:  Did you solve—
+[56:41] David James Dimalanta:  I think the math's the—
+[56:41] Speaker 3:  The Riemann—
+[56:42] David James Dimalanta:  Probably younger.
+[56:42] Speaker 3:  Hypothesis?
+[56:44] Speaker 3:  Are you goated?
+[56:46] David James Dimalanta:  You went to Kumon?
+[56:50] Speaker 3:  No, it was like some fucking private—
+[56:50] David James Dimalanta:  Oh.
+[56:51] Speaker 3:  Bullshit.
+[56:52] David James Dimalanta:  Did you go to Olympiad?
+[56:54] Speaker 3:  Olympiad!
+[56:56] David James Dimalanta:  I don't know what that is.
+[56:58] Speaker 3:  Oh.
+[56:59] David James Dimalanta:  Oh.
+[57:02] Speaker 3:  Who is that? Millik and Mills High School on Saturdays?
+[57:05] David James Dimalanta:  Oh.
+[57:06] Speaker 3:  Aww.
+[57:08] David James Dimalanta:  I used to go to Millik and Mills for swimming.
+[57:10] Speaker 3:  From math school?
+[57:13] David James Dimalanta:  No, for swimming.
+[57:14] Speaker 3:  Oh.
+[57:15] David James Dimalanta:  Yeah.
+[57:19] David James Dimalanta:  For swimming classes there.
+[57:21] David James Dimalanta:  I'm looking those. Oh, I'm looking at those.
+[57:30] David James Dimalanta:  Skin.
+[57:40] Speaker 3:  What if we made this banana yellow?
+[57:43] David James Dimalanta:  Oh.
+[57:46] David James Dimalanta:  I'm going to make a cheddar yellow.
+[57:49] Speaker 3:  Like, yeah, cheddar yellow.
+[57:52] David James Dimalanta:  Oh, never mind. Bad.
+[57:53] David James Dimalanta:  I skinned how many of.
+[58:00] David James Dimalanta:  I don't know what I saw, but I don't think that was yellow.
+[58:04] David James Dimalanta:  What orange?
+[58:07] Speaker 3:  I like the orange.
+[58:10] David James Dimalanta:  Nice.
+[58:13] Speaker 3:  Although I don't think it nee— I actually don't think it needs to be a different color.
+[58:14] David James Dimalanta:  To be honest.
+[58:17] Speaker 3:  It's already big.
+[58:19] David James Dimalanta:  Actually.
+[58:21] David James Dimalanta:  Also, I think this needs to be—
+[58:23] Speaker 3:  There you go. That's better.
+[58:26] David James Dimalanta:  I think it's not skin time. It's AI.
+[58:28] David James Dimalanta:  Processing time?
+[58:41] David James Dimalanta:  Time to f— no, we should use the AI trademark. Time to first receipt.
+[58:43] David James Dimalanta:  What the fuck?
+[58:47] Speaker 3:  The AI— AI likes to use time to first blank.
+[58:52] David James Dimalanta:  It's like a— it's such a stupid, like, AI tell.
+[58:56] Speaker 3:  It's like, um, the—
+[58:56] David James Dimalanta:  Oh, why did you do that?
+[59:01] David James Dimalanta:  Oh, I don't actually want to call it that. I don't want to sound like an AI bot.
+[59:05] Speaker 3:  But you know.
+[59:16] David James Dimalanta:  It's something about reduction in AI.
+[59:21] David James Dimalanta:  I don't know what just AI skinned.
+[59:23] David James Dimalanta:  We can call it processing.
+[59:34] Speaker 3:  Or you can call it— you can— don't have to even call it AI. Just make it, like, just make it, like, scan time.
+[59:39] David James Dimalanta:  Production and scanning.
+[59:40] Speaker 3:  Production and—
+[59:45] David James Dimalanta:  Reduction and downtime? I don't know.
+[59:49] David James Dimalanta:  Smart skin.
+[59:55] Speaker 3:  Oh.
+[59:59] David James Dimalanta:  Whoa, whoa, whoa.
+[60:00] Speaker 3:  I'm not the right for this.
+[60:02] David James Dimalanta:  Something is going on.
+[60:06] Speaker 3:  How do you even frame this form?
+[60:11] David James Dimalanta:  Rescue rate.
+[60:17] Speaker 3:  It's not rescue rate retention. That's how we're measuring it.
+[60:20] David James Dimalanta:  Wait, I thought this was about the smart notifs.
+[60:21] Speaker 3:  This.
+[60:21] David James Dimalanta:  It is.
+[60:22] Speaker 3:  The one on the right.
+[60:25] David James Dimalanta:  This is like the metric. This is the metric of the smart.
+[60:28] Speaker 3:  Wait, we didn't measure sh— oh, okay, okay.
+[60:36] David James Dimalanta:  But, like, should we not frame it around the met— well, like, we should mention it, but, like, should this more—
+[60:41] Speaker 3:  Yo, good metric.
+[60:43] David James Dimalanta:  Good metric.
+[60:46] Speaker 3:  100% automated, 80—
+[60:56] David James Dimalanta:  Wait, that's actually not even true, because you have to scan manually, so.
+[60:59] Speaker 3:  It's like, it's.
+[61:01] Speaker 3:  Not even understood.
+[61:18] David James Dimalanta:  I don't think there is a quantifiable measurement of adding notifications.
+[61:21] Speaker 3:  Yeah, it's more like—
+[61:26] David James Dimalanta:  So how do we frame this? It'd be like, yeah, 100% automated, you know?
+[61:30] David James Dimalanta:  Or, uh, something— something to, like.
+[61:32] Speaker 3:  Oh, wait, not 100%.
+[61:35] David James Dimalanta:  100% is such a stupid metric.
+[61:37] Speaker 3:  I just—
+[61:39] David James Dimalanta:  Oh my god.
+[61:40] Speaker 3:  Automated.
+[61:41] David James Dimalanta:  Automate retention?
+[61:45] Speaker 3:  That is so big.
+[61:47] David James Dimalanta:  I don't think we frame it.
+[62:00] Speaker 3:  Oh, I think— I think the me— I think this— the design of the slide might be cooked. I don't think we should do— if one of them is a qual— quantitative and the other one is a quant, I—
+[62:04] Speaker 3:  A quantitative improvement and the other one was a qualitative one.
+[62:09] David James Dimalanta:  Okay, then should we do two separate slides?
+[62:10] Speaker 3:  Yeah.
+[62:13] David James Dimalanta:  It'll be quick. Like, one explain one.
+[62:17] David James Dimalanta:  Can we say can we say the number of times they need to open the app is dramatic?
+[62:19] Speaker 3:  Oh, zero times.
+[62:20] David James Dimalanta:  Zero.
+[62:23] Speaker 3:  Zero times needed to open.
+[62:33] David James Dimalanta:  Or how many times do we push notif— how many notifs do they get?
+[62:34] David James Dimalanta:  Because like, for example,.
+[62:36] Speaker 3:  Oh, that's a good one. How many notifs they get in a week?
+[62:39] David James Dimalanta:  For an item.
+[62:47] David James Dimalanta:  Like for example, if without another patients, they need to open the app to do something, but now it's that they don't need to open the app and they just get reminded.
+[62:51] Speaker 3:  Yeah.
+[62:53] David James Dimalanta:  But even if they get reminded, they'd have to open the app.
+[62:55] Speaker 3:  Yeah, they'd still have to mark action.
+[62:59] David James Dimalanta:  I think the idea is that they don't have to open the app.
+[63:01] David James Dimalanta:  Like, no.
+[63:02] Speaker 3:  No, we should—
+[63:02] David James Dimalanta:  That's what they know.
+[63:03] Speaker 3:  No, no.
+[63:04] David James Dimalanta:  It should be the amount of notifs.
+[63:10] Speaker 3:  Yeah, Jackie's right. We should do, like, we should talk about, like, how we designed the smart notifications.
+[63:22] Speaker 3:  Like, for example, when we chose, like, certain times of the day, or certain triggers, like when they're near something, however many cases we designed for, and however many notifications.
+[63:22] David James Dimalanta:  Yeah.
+[63:30] Speaker 3:  We actually did end up implementing, based on what use case or what trigger, boom, that's the number.
+[63:31] David James Dimalanta:  And then.
+[63:33] Speaker 3:  Wait, do we have those numbers or no, we have to figure that out?
+[63:35] David James Dimalanta:  Hmm.
+[63:38] Speaker 3:  A quick search in Google.
+[63:40] David James Dimalanta:  In Google Cloud.
+[63:42] Speaker 3:  Again, can remedy.
+[63:44] David James Dimalanta:  This situation.
+[63:45] Speaker 3:  Computer.
+[63:47] David James Dimalanta:  Let me check.
+[63:50] Speaker 3:  Let me check.
+[63:57] David James Dimalanta:  Um, erm.
+[63:58] Speaker 3:  Okay.
+[64:00] David James Dimalanta:  Okay.
+[64:01] Speaker 3:  FridgePal.
+[64:35] David James Dimalanta:  All right, while that's running, let's— let's just put a— oh, shit. Let's just put a number.
+[64:39] Speaker 3:  12.
+[64:47] David James Dimalanta:  13! Oh my gosh, I was one off.
+[64:50] David James Dimalanta:  Too.
+[64:54] Speaker 3:  13 notification triggers scheduled on the phone, plus 1 server-side trigger when a housemate adds groceries.
+[64:54] David James Dimalanta:  Okay.
+[64:57] Speaker 3:  14.
+[65:00] Speaker 3:  Different—
+[65:11] David James Dimalanta:  Um, wait.
+[65:18] Speaker 3:  What do we call this?
+[65:22] David James Dimalanta:  We should call it personalized.
+[65:24] Speaker 3:  Yeah.
+[66:08] David James Dimalanta:  Boom, someone will rewrite this, please.
+[66:15] Speaker 3:  I don't think this is right, but— but surely this is what we're trying to say, right?
+[66:17] David James Dimalanta:  Yeah.
+[66:22] Speaker 3:  Thoughts?
+[66:26] David James Dimalanta:  Um.
+[66:33] Speaker 3:  Oh, nice.
+[66:38] David James Dimalanta:  Yep.
+[66:43] Speaker 3:  We should put, like, what does this do, though?
+[66:48] David James Dimalanta:  Thoughts?
+[66:51] Speaker 3:  No, that can't be right.
+[66:57] David James Dimalanta:  I think you should add want something in about, like, what this does. It— it— it support— it encourages retention.
+[67:01] Speaker 3:  That— that's what it does for us, but what does it do for the user?
+[67:05] David James Dimalanta:  Oh.
+[67:09] Speaker 3:  Then I think what you— what was done before is fine.
+[67:15] David James Dimalanta:  So they keep track.
+[67:20] David James Dimalanta:  So they keep track of their groceries.
+[67:21] David James Dimalanta:  I think.
+[67:29] Speaker 3:  I don't know.
+[67:30] David James Dimalanta:  So they keep—
+[67:31] Speaker 3:  This statement.
+[67:33] David James Dimalanta:  So they keep track on what they need to use?
+[67:38] Speaker 3:  This probably should come from our North Star metric. Like, what do we map out?
+[67:40] Speaker 3:  Like, what we want them to be able to do.
+[67:48] David James Dimalanta:  Um, so they use—
+[67:50] Speaker 3:  Wait.
+[67:51] Speaker 3:  Hold on.
+[67:58] Speaker 3:  Let me— let me ask chat. What is the North Star metric?
+[68:00] David James Dimalanta:  Yeah.
+[68:12] David James Dimalanta:  Uh, let's see. I think we do have a North Star metric for this.
+[68:17] Speaker 3:  Items, rescued per week, uh, how.
+[68:23] Speaker 3:  People notice food while they still have time to use it.
+[68:28] David James Dimalanta:  Oh, I know. Put the, um, um, what was it?
+[68:29] David James Dimalanta:  It was, like, so they—
+[68:32] Speaker 3:  Oh, the retention— the use rescue rate?
+[68:36] David James Dimalanta:  Yeah, yeah, the use up 20% of the shelf life, whatever the fuck it was.
+[68:42] Speaker 3:  Rescue rate was—
+[68:42] Speaker 3:  What?
+[68:44] David James Dimalanta:  So they rescue items.
+[68:49] Speaker 3:  So they rescue more items, yeah.
+[68:56] Speaker 3:  Not users.
+[68:57] David James Dimalanta:  Rescue.
+[69:00] Speaker 3:  Rescue.
+[69:01] David James Dimalanta:  More items.
+[69:04] Speaker 3:  To rescue more items?
+[69:08] David James Dimalanta:  Yeah, to rescue.
+[69:10] David James Dimalanta:  Wait, wait, to rescue items.
+[69:13] Speaker 3:  In.
+[69:16] David James Dimalanta:  We should put something to rescue.
+[69:16] Speaker 3:  I don't know.
+[69:21] David James Dimalanta:  Something about the— the alternative where it's, like,—
+[69:23] Speaker 3:  Wait, not users to rescue.
+[70:03] David James Dimalanta:  Ooh, remind people about the food they might forget while they're still time to use it.
+[70:07] Speaker 3:  That's kind of a long-winded way to say it.
+[70:11] David James Dimalanta:  Rescue.
+[70:23] Speaker 3:  All right.
+[70:37] David James Dimalanta:  We don't ever introduce the rescue rate in here.
+[70:39] Speaker 3:  Right, we got rid of it, right?
+[70:44] David James Dimalanta:  I feel like now we might need to bring it back.
+[70:46] Speaker 3:  Yeah, I think we should put it back.
+[70:56] David James Dimalanta:  Because— um, because we don't ever introduce this whole, like, rescue rate metric.
+[70:59] Speaker 3:  I think we should add it to the—
+[71:02] David James Dimalanta:  Can we— I copied this. I copied— oh, wait, never mind, just kidding.
+[71:06] David James Dimalanta:  What was— what was— do we remember what it was called? What is it?
+[71:07] Speaker 3:  Why didn't you just hide it?
+[71:09] David James Dimalanta:  Why did you delete it?
+[71:12] Speaker 3:  Oh, no, that was a— I just duplicated it.
+[71:12] David James Dimalanta:  Oh.
+[71:14] Speaker 3:  It was a duplication of the slide. It wasn't—
+[71:18] David James Dimalanta:  No, no, I mean the actual slide with the North Star metric.
+[71:19] Speaker 3:  No, we edited that slide.
+[71:22] David James Dimalanta:  Oh, we did? Oh my god, fuck.
+[71:23] Speaker 3:  Fuck.
+[71:25] David James Dimalanta:  Wait, wait, wait, let's just find the OG.
+[71:26] Speaker 3:  Good point.
+[71:28] David James Dimalanta:  Oh, yeah.
+[71:31] Speaker 3:  Uh, just kidding.
+[71:32] David James Dimalanta:  I don't have it.
+[71:33] Speaker 3:  Wait, I have it. Wait.
+[71:43] David James Dimalanta:  Watch slide.
+[71:44] David James Dimalanta:  Oh, okay.
+[71:52] Speaker 3:  We are looking for North Star metric. Use rate— use versus re— use versus rescue rate.
+[71:57] David James Dimalanta:  Uh, yeah.
+[71:59] David James Dimalanta:  Yes.
+[71:59] Speaker 3:  Yes.
+[72:01] David James Dimalanta:  I have it, I have it.
+[72:01] Speaker 3:  Take it.
+[72:03] David James Dimalanta:  Bring it in.
+[72:05] Speaker 3:  Quickly just bring it in.
+[72:07] David James Dimalanta:  Put it before the—
+[72:08] Speaker 3:  No, no, wait, wait. No, no, no, no.
+[72:14] Speaker 3:  Put it in a different slide. We'll— we will kind of replace slide 9, I think.
+[72:16] David James Dimalanta:  I think we replace slide 9.
+[72:18] Speaker 3:  Yeah, I'm going to put it— okay, I'm going to put it in slide 9.
+[72:19] David James Dimalanta:  Yeah.
+[72:28] Speaker 3:  Like, and we still need all the copy around it about, like, the— the North Star stuff.
+[72:30] David James Dimalanta:  Hey, should I just take the whole slide? Should I just—
+[72:32] Speaker 3:  Yeah, yeah, yeah, yeah, yeah, yeah.
+[72:34] David James Dimalanta:  Yeah.
+[72:38] Speaker 3:  Just rename it to our North Star.
+[72:40] David James Dimalanta:  Our North Star.
+[72:41] Speaker 3:  Metric.
+[72:41] David James Dimalanta:  Sure.
+[72:42] Speaker 3:  Wait.
+[72:51] David James Dimalanta:  Nice.
+[72:58] Speaker 3:  Get rid of this.
+[73:14] Junaid Rana:  All right, read that.
+[73:39] Junaid Rana:  That's what thinks he'll do.
+[73:43] Junaid Rana:  Yeah, we.
+[73:47] David James Dimalanta:  Um, okay, and then after this is business model. Nice.
+[73:48] Speaker 3:  We have that slide.
+[73:51] David James Dimalanta:  And risks.
+[73:53] Junaid Rana:  Let me check that ride mobile.
+[73:59] Speaker 3:  Wait, why do we still have to talk about risks?
+[74:05] David James Dimalanta:  Challenges and risks you have faced and the risks you imagine coming up in the future.
+[74:08] Speaker 3:  Boy, what.
+[74:15] Junaid Rana:  Nice. What'd you get?
+[74:18] Junaid Rana:  No.
+[74:20] Junaid Rana:  Samsung rider guy.
+[74:28] Junaid Rana:  How'd you get the Google one?
+[74:29] David James Dimalanta:  Oh, we do have the slide. Okay.
+[74:30] Speaker 3:  Slide 12.
+[74:32] Junaid Rana:  Yeah.
+[74:32] David James Dimalanta:  Wait, guys!
+[74:34] Speaker 3:  I think this is good.
+[74:38] David James Dimalanta:  We got all of the— we got all of the slides we need.
+[74:41] Speaker 3:  To answer these 6 fucking ass questions.
+[74:47] David James Dimalanta:  Um, I just think the business model—
+[74:48] Speaker 3:  Business model.
+[74:49] David James Dimalanta:  Slide.
+[74:50] Speaker 3:  Oh, we have to do the business model slide.
+[74:53] David James Dimalanta:  I, I, I skipped it because we have—
+[74:54] Speaker 3:  Oh, and we did it already.
+[74:58] David James Dimalanta:  We did, but it's like, is this how we want to talk about it? Is this how we want to do it?
+[75:01] Speaker 3:  You did.
+[75:02] David James Dimalanta:  Yeah, right?
+[75:02] Speaker 3:  Yeah.
+[75:03] David James Dimalanta:  Yes.
+[75:03] Speaker 3:  Yeah.
+[75:07] Speaker 3:  It answers our question.
+[75:15] David James Dimalanta:  Uh, guys, I made the dot really small, uh, on the other slide here. Let me show you what it looks like on the other one.
+[75:15] Speaker 3:  Hmm.
+[75:18] David James Dimalanta:  Because I didn't really understand why it was a big ass dot. This is what it looks like.
+[75:24] Speaker 3:  Can we, uh, what do we think?
+[75:32] David James Dimalanta:  On the slide 11, the brand slide, I changed the design of the dot and the text because I was like, why is the dot so big?
+[75:35] Speaker 3:  Um, I like it.
+[75:39] David James Dimalanta:  Can we get rid of the big dot?
+[75:40] Speaker 3:  Yeah, yeah.
+[75:43] Junaid Rana:  Uh,
+[75:47] Speaker 3:  In favor of this one, right?
+[75:48] David James Dimalanta:  Yeah.
+[75:50] Speaker 3:  And then change the text size as well.
+[75:54] David James Dimalanta:  Um,
+[75:59] Junaid Rana:  wait. How's your.
+[76:03] David James Dimalanta:  are we still doing— is this exactly what we're doing for the Plus membership?
+[76:05] David James Dimalanta:  Like, recipe history with photos?
+[76:06] Speaker 3:  Oh.
+[76:09] David James Dimalanta:  And stuff? Or is that still something we're doing, or no?
+[76:12] Speaker 3:  Maybe.
+[76:13] Junaid Rana:  What?
+[76:15] David James Dimalanta:  Well, we could just talk about it as an idea.
+[76:18] Speaker 3:  Oh, or was this—
+[76:18] David James Dimalanta:  The potential avenues.
+[76:22] Speaker 3:  Or are we still going to do, like, pay $2 and get rid of ads?
+[76:34] Junaid Rana:  I get some.
+[76:37] David James Dimalanta:  Not what I think about it. I don't want to get rid of ads.
+[76:38] Speaker 3:  Ever.
+[76:39] David James Dimalanta:  Okay.
+[76:43] Speaker 3:  Be— because—
+[76:46] David James Dimalanta:  Because we lose out on so much money if we do.
+[76:51] Speaker 3:  So let's—
+[76:52] Jacklyn Chen:  We kind of say paid membership gets more features.
+[76:54] Jacklyn Chen:  The household sharing thing.
+[76:58] Jacklyn Chen:  Wait.
+[76:59] David James Dimalanta:  Yes.
+[77:00] Jacklyn Chen:  When do we ever say.
+[77:05] Speaker 3:  Yeah, I think we need to revamp what we're— the features that we're giving them for Plus membership.
+[77:13] David James Dimalanta:  Because I think we talked about how the limited scans thing, like, we'd already give them enough scans.
+[77:25] Speaker 3:  10 a day? That's kind of, like, so much.
+[77:27] Speaker 3:  I feel like you don't ever— you'll never run out of scans.
+[77:30] David James Dimalanta:  That's what I mean. I feel like this shouldn't be a—
+[77:33] Speaker 3:  Let's make it 1 scan a day.
+[77:35] Junaid Rana:  Oh shit.
+[77:38] David James Dimalanta:  That's the new kit.
+[77:40] Speaker 3:  Okay, 2. 2.
+[77:41] David James Dimalanta:  Generous.
+[77:43] Speaker 3:  Yeah, 2. 2, 2 is— yeah, 2 is fine.
+[77:46] David James Dimalanta:  1 for the receipt and 1 for when you mess up.
+[77:48] Speaker 3:  And you just want to do it again.
+[77:53] David James Dimalanta:  Or 1 haul, 1 receipt. Boom.
+[77:54] Junaid Rana:  Okay.
+[77:55] Speaker 3:  That sounds good.
+[78:02] David James Dimalanta:  Ridge skins!
+[78:03] Speaker 3:  Oh, wait, no!
+[78:03] Jacklyn Chen:  Oof.
+[78:08] David James Dimalanta:  Ridge skins should be, um, that's personalization. We shouldn't get rid of that.
+[78:08] Junaid Rana:  This one.
+[78:14] Speaker 3:  Honestly, I don't even think we should limit scans.
+[78:16] David James Dimalanta:  We shouldn't be.
+[78:16] Speaker 3:  Ooh.
+[78:18] David James Dimalanta:  We shouldn't be limiting skins. Yeah.
+[78:19] Speaker 3:  Because that's dangerous.
+[78:24] David James Dimalanta:  Because I feel like then they just can't use the app. Like, it just defeats the whole purpose of using the app.
+[78:27] Speaker 3:  Okay, then shared households.
+[78:29] David James Dimalanta:  Shared fridges.
+[78:30] Jacklyn Chen:  Turn it on.
+[78:33] Speaker 3:  Just make it shared fridges.
+[78:35] Jacklyn Chen:  It's because you're doing.
+[78:37] Junaid Rana:  Maybe.
+[78:36] David James Dimalanta:  Um,
+[78:41] Junaid Rana:  No, I think it's just because that stretched them out too much.
+[78:43] Junaid Rana:  Because I was doing.
+[78:44] David James Dimalanta:  what, like, no ads?
+[78:47] Speaker 3:  Wow, smarter recipes.
+[78:50] David James Dimalanta:  I don't know.
+[78:51] Jacklyn Chen:  What.
+[78:58] Speaker 3:  I feel like shared fridges is enough.
+[79:00] David James Dimalanta:  That's got to be enough of a—
+[79:01] Speaker 3:  Yeah.
+[79:03] David James Dimalanta:  —of a membership.
+[79:03] Speaker 3:  Mm-hmm.
+[79:06] David James Dimalanta:  Shared fridges.
+[79:08] Speaker 3:  Plus.
+[79:09] David James Dimalanta:  AI.
+[79:11] Speaker 3:  FCP.
+[79:14] David James Dimalanta:  Oh, boom.
+[79:16] Speaker 3:  We did it.
+[79:20] David James Dimalanta:  ChatGPT integration.
+[79:27] Speaker 3:  Honestly, I don't even think we should have a tiered thing.
+[79:30] Junaid Rana:  That's, that's even crazier.
+[79:30] Jacklyn Chen:  What.
+[79:33] David James Dimalanta:  No, because who's going to— how are we going to make money?
+[79:34] Speaker 3:  Yeah.
+[79:34] David James Dimalanta:  How are we going to—
+[79:36] Speaker 3:  Off of the ads and the sponsorship.
+[79:38] David James Dimalanta:  That's like— that's like sense on the dollar.
+[79:43] Speaker 3:  You know, we got to make big bucks through consumer— like.
+[79:42] Junaid Rana:  Okay.
+[79:49] David James Dimalanta:  Yeah, I guess. I just don't think, like, what we give is enough for people to want to pay.
+[79:53] David James Dimalanta:  And then I think, like, having a tiered subscription defeats the whole purpose of having it.
+[79:56] Speaker 3:  I know, but our app is so goated. They want to pay for it.
+[79:56] David James Dimalanta:  You know?
+[80:03] Speaker 3:  Like, the— the idea— the— the service itself,
+[80:07] Junaid Rana:  Yeah.
+[80:10] Speaker 3:  you know, is good enough to— to make them want to do shared fridges, I think.
+[80:13] Jacklyn Chen:  Mm-hmm.
+[80:15] David James Dimalanta:  I think you just got to believe in the app and believe that people will want to pay for this.
+[80:22] Speaker 3:  Like— like we might— we might not.
+[80:21] Jacklyn Chen:  Okay, I think the way we say it.
+[80:24] David James Dimalanta:  But.
+[80:26] Jacklyn Chen:  The way we frame it as optional might be fine.
+[80:28] Speaker 3:  Yeah, yeah.
+[80:32] David James Dimalanta:  Oh,.
+[80:27] Jacklyn Chen:  I
+[80:33] Speaker 3:  Yeah.
+[80:30] Jacklyn Chen:  also don't expect anybody
+[80:34] David James Dimalanta:  Okay, yeah.
+[80:35] Jacklyn Chen:  in this big, wide world to pay for it, but having it as an option, it's.
+[80:39] Speaker 3:  Okay, optional. If we have it as optional, that's fine.
+[80:41] David James Dimalanta:  In the big, wide world.
+[80:50] Speaker 3:  Like, it's not even about, like, what it— I just think it defeats the whole purpose of, like, our goal with the app to have, like, a tiered subscription model.
+[80:53] Jacklyn Chen:  Hmm.
+[80:56] Jacklyn Chen:  Yeah.
+[80:59] Jacklyn Chen:  Or—
+[81:02] David James Dimalanta:  Someone's giggly.
+[81:06] Jacklyn Chen:  Apologies.
+[81:08] Speaker 3:  Sean, what's so funny?
+[81:12] David James Dimalanta:  It's fine. Let's just keep it for now, whatever.
+[81:14] David James Dimalanta:  It's not like— it's not like it's.
+[81:14] Speaker 3:  Yeah.
+[81:15] David James Dimalanta:  It's fine.
+[81:16] Junaid Rana:  I
+[81:21] Speaker 3:  They're going to perk up when they see MCP integration. They're going to be like, "Oh!
+[81:21] Speaker 3:  MCP!"
+[81:24] David James Dimalanta:  Oh, we need to do slide 8.
+[81:25] Speaker 3:  What?
+[81:26] David James Dimalanta:  Slide 8.
+[81:27] Speaker 3:  Oh.
+[81:29] David James Dimalanta:  Wait, why do we need a skin?
+[81:32] Junaid Rana:  just. No.
+[81:34] Speaker 3:  Um, we're focusing just on the Friday.
+[81:37] David James Dimalanta:  Like, the end result.
+[81:45] Junaid Rana:  No, I get you.
+[81:50] Junaid Rana:  She.
+[81:53] Speaker 3:  Like, this is, like, the— the— the— the final, the—
+[81:53] David James Dimalanta:  Hmm.
+[81:57] Speaker 3:  This is, like, now?
+[82:00] David James Dimalanta:  You blank.
+[82:01] Speaker 3:  Something.
+[82:04] David James Dimalanta:  Now, outcome.
+[82:08] Speaker 3:  Yeah, it's like the outcome. Like, what do they—
+[82:10] David James Dimalanta:  Uh, okay.
+[82:14] Jacklyn Chen:  Would it be like your week in a glance at a glance?
+[82:19] Speaker 3:  No, I think we're not going through—
+[82:25] David James Dimalanta:  That's if we— that's if we still use this, like, weak framing. But the thing is—
+[82:29] Speaker 3:  Oh, well, I guess— I mean, like, ugh.
+[82:32] Jacklyn Chen:  Your.
+[82:32] David James Dimalanta:  If we do, like, notification on Wednesday—
+[82:34] Speaker 3:  But more so, like—
+[82:36] Speaker 4:  We could say, like, from purchase to use. I don't know.
+[82:39] Speaker 3:  From— from bought to cooked.
+[82:39] David James Dimalanta:  Yeah.
+[82:40] Speaker 4:  I don't know.
+[82:41] Speaker 3:  Oh.
+[82:43] Jacklyn Chen:  Talk to cook.
+[82:45] David James Dimalanta:  From bought— from bought—
+[82:46] Speaker 3:  Sorry, Chad.
+[82:47] David James Dimalanta:  —to cooked.
+[82:55] Speaker 3:  From bought to cooked.
+[83:02] David James Dimalanta:  To rescued.
+[83:08] Speaker 3:  And then we're not using the Sunday, Monday, Wednesday thing. We're just focusing on the outcome, right?
+[83:09] Speaker 3:  We're just focusing on the rescued.
+[83:12] David James Dimalanta:  We could still do a Sunday, Monday.
+[83:18] Speaker 3:  We can do it like a story and focus on the last part.
+[83:26] David James Dimalanta:  Like, I guess, would be discussed about.
+[83:28] Speaker 3:  That we focus on rescue only, right?
+[83:34] David James Dimalanta:  Uh, we can do, like, uh.
+[83:40] Speaker 3:  Okay, if we are really married to the whole weak—
+[83:43] David James Dimalanta:  What if we did this and then we have this one as, like, the main?
+[83:45] Speaker 3:  Uh.
+[83:46] David James Dimalanta:  Can we make it smaller?
+[83:50] Speaker 3:  I don't— I don't like it. I think— I think it needs to be in this— I think it needs to be in here.
+[83:53] David James Dimalanta:  In the same, yeah.
+[83:54] Speaker 3:  Um, off shit.
+[83:55] David James Dimalanta:  Off shit.
+[83:56] Speaker 3:  Uh.
+[83:58] David James Dimalanta:  Wait, I'm just— I'm just control Zedding. I'm just control Zedding.
+[84:00] Speaker 3:  Okay, okay, okay. Go, go, go, go.
+[84:07] David James Dimalanta:  Because also, like, these are grouped together like this because it's supposed to show it, like, 5 days of the week.
+[84:07] Speaker 3:  Yeah.
+[84:14] David James Dimalanta:  If you separate it and, like, its own column, it's going to— it's going to look like— oh, what's so special about this? Oh, it's Friday.
+[84:15] David James Dimalanta:  That's still a day.
+[84:16] Speaker 3:  Can we emphasize it?
+[84:16] David James Dimalanta:  Can we still put it at the end?
+[84:17] Speaker 3:  Somehow?
+[84:22] David James Dimalanta:  I think, um,.
+[84:27] Speaker 3:  Yeah, these dots, man. I don't know what these dots mean.
+[84:32] Speaker 3:  They just, like, add fluff to our slide that I don't understand.
+[84:33] David James Dimalanta:  Okay.
+[84:36] Speaker 3:  Maybe we only add dots on— on the big day.
+[84:37] David James Dimalanta:  Make this dark green.
+[84:39] Junaid Rana:  You wish.
+[84:40] Speaker 3:  Wait, why did we skip Tuesday?
+[84:42] Jacklyn Chen:  You also did.
+[84:47] David James Dimalanta:  Is Tuesday just not worth— is Tuesday just not worth anything?
+[84:51] Speaker 3:  Yo, fuck Tuesday, bro. Tuesday was useless.
+[84:51] Jacklyn Chen:  Charcoal Tuesday.
+[84:53] Junaid Rana:  What.
+[84:54] David James Dimalanta:  Fuck Tuesday.
+[84:55] Speaker 3:  Also, it's Saturday.
+[84:57] David James Dimalanta:  Eh, yeah.
+[84:58] Speaker 3:  True.
+[85:06] David James Dimalanta:  Tuesday and Saturday are just low-value days. Those are the— those are when fridge pile are on, uh, fridge pile's weekend.
+[85:06] Speaker 3:  Weekend.
+[85:06] David James Dimalanta:  Yeah, on vacation.
+[85:11] Speaker 3:  Even our AI has a break.
+[85:13] David James Dimalanta:  We're so ethical.
+[85:16] Speaker 3:  We're so ethical.
+[85:28] David James Dimalanta:  Um, yeah, I don't know. I think this, like, week in a glance thing would only work if we highlight throughout the week the different notifications people get, etc.
+[85:33] Speaker 3:  It's not doing it for me in text.
+[85:36] David James Dimalanta:  But if we had, like, a—
+[85:41] Speaker 3:  Timeline?
+[85:46] Jacklyn Chen:  Yeah. Uh, if we could break down the slide to 5 slides, then we can.
+[85:50] Jacklyn Chen:  Comfortably show the actual thing.
+[85:57] David James Dimalanta:  Wait, you mean break this one into 5 slides and then go slide by slide?
+[85:59] Jacklyn Chen:  Yeah.
+[86:00] Speaker 3:  That kind of disconnects it, though.
+[86:04] David James Dimalanta:  No, but that would have to be— we're missing a few days.
+[86:05] Speaker 3:  Like, wait.
+[86:05] Junaid Rana:  What happens.
+[86:07] David James Dimalanta:  5 wouldn't even be it. It would have to be 7.
+[86:17] Speaker 3:  Well, I— I think what I can infer is that nothing happens on Tuesday and Saturday because the AI wants to say, like, "Oh, the days that are highlighted here are days where important stuff happens."
+[86:21] David James Dimalanta:  Like, no, and fridge pile, like, will notify you. That's basically why.
+[86:24] David James Dimalanta:  But—
+[86:28] Speaker 3:  I think— I think we just need to not do the "your week at a glance."
+[86:32] David James Dimalanta:  I don't— yeah, I don't want to do the week in a glance thing. I think it's redundant to the demo.
+[86:35] Speaker 3:  Well, I don't think it's redundant.
+[86:40] David James Dimalanta:  I think you can frame the demo story. I think you can frame the demo story with your week in a glance.
+[86:44] Speaker 3:  This isn't for demo story, though. This is just, like, overall outcome.
+[86:47] David James Dimalanta:  Of our app.
+[86:47] Junaid Rana:  And it sounds like my notes.
+[87:01] Speaker 3:  And, like, I guess your week at a glance w— what days of the week you get something out of fridge pile could be one way to do it, but I don't think it worked well here. I think we should just, like,—
+[87:06] David James Dimalanta:  I think we should just focus on the rescued.
+[87:10] Speaker 3:  I think— I think chalk the weak thing and just focus on the outcome.
+[87:12] David James Dimalanta:  Actually, wait.
+[87:23] Speaker 3:  No, now that I think about it, it actually would be a good idea to do it your week at a glance because the whole point is that you're busy.
+[87:25] David James Dimalanta:  Uh, busy body.
+[87:39] Speaker 3:  And there are critical moments— if— if one cycle— if one cycle of a use of this app is, like, a weak, which is, like, you get your groceries on Sunday.
+[87:45] David James Dimalanta:  And then you have, like, a meal that you make sometime throughout the week.
+[87:50] Speaker 3:  Fridge pile helped you get there.
+[88:01] David James Dimalanta:  Actually, no, now I take it back. I think the "your week at a glance" is actually a good idea because you're framing it in, like, a— in, like, a scenario that I think our users would be able to relate to.
+[88:03] David James Dimalanta:  I just don't think it was executed well, lowkey.
+[88:05] Speaker 3:  Okay, no, I can agree with that. Okay.
+[88:05] David James Dimalanta:  Yeah.
+[88:12] Speaker 3:  Um, like, they'll use it weekly. They'll use it once a we— like, or not once a week.
+[88:15] Speaker 3:  The cadence of grocery shopping is, like, once a week. So we should all.
+[88:16] David James Dimalanta:  What if we—
+[88:20] Speaker 3:  Also frame it.
+[88:19] Jacklyn Chen:  Okay, pull in a calendar
+[88:24] David James Dimalanta:  Oh, that's a good idea.
+[88:26] Jacklyn Chen:  look, and then just lap a photo of it.
+[88:27] Speaker 3:  Oh, oh, calendar.
+[88:29] David James Dimalanta:  Calendar, you say?
+[88:32] Speaker 3:  Why don't we just get rid of these fucking labels?
+[88:35] David James Dimalanta:  Oh, wait, no, let me bring it back. I know what it is.
+[88:39] Speaker 3:  Yes, yes, calendar look is a great idea.
+[88:42] Jacklyn Chen:  So instead of describing a photo, we just have a visual of a photo of a visual of the widget.
+[88:43] David James Dimalanta:  Yeah, it's a good idea.
+[88:45] Speaker 3:  Yeah, it's a good idea.
+[88:46] Jacklyn Chen:  And it doesn't matter which it is.
+[88:49] David James Dimalanta:  Good idea, lala.
+[88:53] Jacklyn Chen:  Can you tell your computer to make a—
+[88:55] Speaker 3:  Wait, wait, wait. We don't even need computer.
+[88:56] Speaker 3:  Hold on, hold on.
+[89:02] David James Dimalanta:  Just, uh, get rid of the— just get rid of the drop shot. Oh, shit, I need to bring back the stroke.
+[89:04] David James Dimalanta:  Get rid of the drop shadow.
+[89:08] Speaker 3:  Just multiply this.
+[89:11] Jacklyn Chen:  Oh, we're hand-making.
+[89:12] David James Dimalanta:  Remove the—
+[89:12] Jacklyn Chen:  Okay.
+[89:15] Speaker 3:  Hey, chill.
+[89:15] Jacklyn Chen:  I'm invested.
+[89:17] David James Dimalanta:  I'm not re— yo.
+[89:21] Speaker 3:  I am not being replaced by AI.
+[89:22] David James Dimalanta:  On jaw.
+[89:24] Speaker 3:  On jaw.
+[89:24] Jacklyn Chen:  Oh, well, sorry.
+[89:25] Speaker 4:  Hey, hey.
+[89:26] Speaker 4:  Hey.
+[89:29] David James Dimalanta:  Okay.
+[89:30] Speaker 4:  Ooh.
+[89:32] Speaker 4:  That was good.
+[89:40] Speaker 3:  Wait, but lowkey, why does fugly— it's because it's not the full—
+[89:41] Jacklyn Chen:  It's because I forgot.
+[89:44] David James Dimalanta:  Oh.
+[89:48] Speaker 3:  I think we should just have it— yeah.
+[89:52] David James Dimalanta:  Okay, wait.
+[89:55] Jacklyn Chen:  It's like a skinnier.
+[89:59] Speaker 3:  No, it should be a square, kind of like a calendar.
+[90:01] David James Dimalanta:  Still.
+[90:02] Speaker 3:  Ooh.
+[90:04] David James Dimalanta:  How'd you do that? Who did that?
+[90:06] Speaker 3:  I think that was good enough, actually.
+[90:09] Jacklyn Chen:  Wait, but then we're missing—
+[90:10] David James Dimalanta:  We need se— yeah, we need— yeah, we need 2 more days, actually.
+[90:11] Speaker 3:  Yeah.
+[90:14] Jacklyn Chen:  Aishi, bye.
+[90:16] David James Dimalanta:  It's—
+[90:24] Speaker 4:  Wait, if we need 2 more days, we can just keep it at the— the— how it was before, and then I think if we just add 2 more, the auto layout just— oh, whoops.
+[90:27] Speaker 3:  Oh, yeah, yeah, yeah, yeah. Wait, wait.
+[90:28] Speaker 3:  Everybody, go back.
+[90:30] Speaker 4:  Wait, wait, wait. No, no, no.
+[90:31] Speaker 4:  I think I can—
+[90:32] Speaker 4:  This from here.
+[90:35] Speaker 4:  Um, just do this.
+[90:40] Speaker 3:  I'm getting rid of the dots.
+[90:42] Speaker 4:  Oh, fuck. Why is the container so— okay, yeah.
+[90:45] Speaker 4:  Like, I don't know. Here.
+[90:50] Speaker 3:  Is it fixed width? Is that why?
+[90:52] Speaker 3:  We—
+[90:52] Speaker 4:  No.
+[90:55] Speaker 4:  Shit.
+[90:59] David James Dimalanta:  You know, just add 2 more and then scale it.
+[91:00] Speaker 4:  Yeah, you could.
+[91:06] Speaker 3:  Okay, wait, hold on.
+[91:07] David James Dimalanta:  Bang.
+[91:09] David James Dimalanta:  Then wait.
+[91:13] Speaker 3:  Oh.
+[91:16] David James Dimalanta:  There.
+[91:20] David James Dimalanta:  Oh, who did that?
+[91:22] Speaker 3:  Don't worry, guys. I got it.
+[91:23] David James Dimalanta:  Bang.
+[91:26] Speaker 3:  Good job, guys.
+[91:28] David James Dimalanta:  We are not getting replaced.
+[91:33] Speaker 3:  We are— we are alive and well, folks.
+[91:34] Speaker 4:  Mm-hmm.
+[92:04] Speaker 3:  Um, okay, what do we do with this?
+[92:07] Jacklyn Chen:  Let me fetch some images.
+[92:10] David James Dimalanta:  I—
+[92:18] Jacklyn Chen:  Ooh.
+[92:21] Speaker 3:  Would it be weird to do it 4 and 3?
+[92:22] Jacklyn Chen:  Oh, fuck.
+[92:23] David James Dimalanta:  Like, 2— 2 column?
+[92:28] Jacklyn Chen:  Too. Oh, sure.
+[92:31] Speaker 3:  And then what if we, like—
+[92:33] David James Dimalanta:  Ah, shit, that's too big.
+[92:36] Jacklyn Chen:  Ash.
+[92:38] Jacklyn Chen:  Here we go again.
+[92:42] Speaker 3:  Um, what if we—
+[92:46] Speaker 3:  Like, oh.
+[92:48] Speaker 3:  No, yeah, no. That's not going to work.
+[92:53] David James Dimalanta:  No, wait, I— I could if you just—
+[92:58] Speaker 3:  You know what, let's just get rid of the title.
+[93:00] David James Dimalanta:  Oh, fuck, wait. I just fucking—
+[93:03] Speaker 3:  Wait.
+[93:04] David James Dimalanta:  Let's just get rid of the title.
+[93:06] Speaker 3:  Okay.
+[93:08] David James Dimalanta:  Oh, oh, oh, oh.
+[93:09] Speaker 3:  No, no, no, it's in scale. Wait, wait.
+[93:10] Speaker 3:  Here.
+[93:16] Speaker 3:  And then scale this bad boy.
+[93:19] David James Dimalanta:  To full week. Full.
+[93:23] Speaker 3:  Full size.
+[93:26] David James Dimalanta:  Like, ah, shit. Oh.
+[93:29] Speaker 3:  Got it, yeah.
+[93:32] David James Dimalanta:  Bang.
+[93:34] David James Dimalanta:  Wait, and then— and then—
+[93:35] Speaker 3:  Then you're—
+[93:37] David James Dimalanta:  Then you're mom.
+[93:38] Speaker 3:  Then you're mom. Ah.
+[93:40] David James Dimalanta:  Woo, woo.
+[93:43] Speaker 3:  And then put the pictures in. Now they're—
+[93:45] David James Dimalanta:  Wait, and then this will be—
+[93:46] Jacklyn Chen:  I did a self-marry pin.
+[93:52] Speaker 3:  Shit.
+[93:53] Jacklyn Chen:  Okay, I'm fetching them. Hold on.
+[93:58] David James Dimalanta:  Can you— can we make this, like, gray so that we focus on the—
+[94:01] Speaker 3:  Oh.
+[94:03] Speaker 3:  I like that. I like that.
+[94:04] David James Dimalanta:  I like the way you think.
+[94:07] Speaker 3:  Oh, that is good.
+[94:12] David James Dimalanta:  Wait, just make it full.
+[94:13] Speaker 3:  Yeah, yeah, yeah. Wait.
+[94:20] Speaker 3:  Bro, AI could never come up with this, bro. Come on.
+[94:21] David James Dimalanta:  Be so for real.
+[94:25] Speaker 3:  Yo. Oh, wait.
+[94:27] Speaker 3:  Something is clipping. Something is clipping.
+[94:28] David James Dimalanta:  Oh, wait.
+[94:30] Speaker 3:  What is clipping?
+[94:32] David James Dimalanta:  It's because it's freaking—
+[94:32] Speaker 3:  Yeah.
+[94:40] David James Dimalanta:  This is so cool. This is cool.
+[94:40] David James Dimalanta:  This is cool.
+[94:43] Speaker 3:  Hey. Yeah.
+[94:48] David James Dimalanta:  Good looks. Hey, what the freak—
+[94:49] Speaker 3:  What happened?
+[94:52] David James Dimalanta:  Wait, where did the box go?
+[94:54] Speaker 3:  Oh.
+[94:57] David James Dimalanta:  Oh, wait, here. Wait, no, fuck.
+[94:59] Speaker 3:  My bad. I actually deleted the box.
+[95:01] Speaker 3:  There you go.
+[95:03] David James Dimalanta:  There's your box back.
+[95:11] David James Dimalanta:  Shit.
+[95:21] Speaker 3:  Um, what pictures were you going to put, lala?
+[95:25] Jacklyn Chen:  Claude is finding them.
+[95:26] David James Dimalanta:  Oh, nice.
+[95:33] Jacklyn Chen:  But it would just be a widget component showing whatever.
+[95:38] Jacklyn Chen:  Like, just, do you have a visual?
+[95:42] Speaker 3:  Yeah, yeah, you know what? Let the— let the person speaking on this slide walk people through the week.
+[95:44] Jacklyn Chen:  Uh,
+[96:00] David James Dimalanta:  And then let the visuals— like, be the addition to the whatever people are— whatever the speaker is saying. Like, oh, on Sunday, you get your groceries, and then Tuesday, you get a smart notification from FridgePal.
+[96:03] Speaker 3:  You know?
+[96:05] Jacklyn Chen:  yes.
+[96:06] David James Dimalanta:  And this is just like a—
+[96:09] David James Dimalanta:  This just helps people visualize it.
+[96:16] Jacklyn Chen:  Wait, why is rescue at the— Oh.
+[96:19] David James Dimalanta:  It's just to fill this last box.
+[96:23] Speaker 3:  And it signifies that— yeah, at the end of the week.
+[96:25] David James Dimalanta:  The week, you rescued—
+[96:25] Speaker 3:  Rescued.
+[96:27] David James Dimalanta:  And gained 10 XP.
+[96:30] Speaker 3:  And that at the end of the week, you AND you left no crumbs.
+[96:34] Jacklyn Chen:  Wouldn't this happen on Saturday then?
+[96:41] David James Dimalanta:  Um, no, we still got to think about it. This is just more like, oh, at the end of the week, you ate.
+[96:43] Speaker 3:  That's it.
+[96:44] David James Dimalanta:  That's it.
+[96:50] Jacklyn Chen:  I actually like the— sorry.
+[96:58] Jacklyn Chen:  The, the calendar— the calendar being incomplete.
+[97:00] David James Dimalanta:  Oh, okay.
+[97:03] David James Dimalanta:  Okay, then why don't we just—
+[97:03] Jacklyn Chen:  But.
+[97:04] Speaker 3:  Any incomplete?
+[97:07] Jacklyn Chen:  Or in, like, it's missing a corner, I guess.
+[97:11] David James Dimalanta:  Okay, then why don't we add this imagery to Saturday?
+[97:14] Speaker 3:  Wait, absolute position it.
+[97:17] David James Dimalanta:  Just absolute position that she—
+[97:18] Jacklyn Chen:  Absolutely position it.
+[97:21] Speaker 3:  I don't know what it's called.
+[97:27] Jacklyn Chen:  Yeah, because it makes sense that it happens at the end of the week, which is whatever day it is in this case, Saturday.
+[97:28] David James Dimalanta:  Here.
+[97:31] Speaker 3:  Wait, hold on. I'm going to fix all these boxes.
+[97:32] Speaker 3:  I think the—
+[97:36] Speaker 3:  I think the margin, the padding is too big.
+[97:41] David James Dimalanta:  Can we, like, cut it in half?
+[97:47] Speaker 3:  We could even do more, honestly.
+[97:52] Jacklyn Chen:  Aishi.
+[97:53] David James Dimalanta:  Oh.
+[97:55] Speaker 3:  Yeah.
+[97:59] Jacklyn Chen:  Backwards.
+[97:59] David James Dimalanta:  Wait, let's make the drop shadow, like, oh, shit. Oh, my bad.
+[98:00] David James Dimalanta:  Oops. Oops.
+[98:03] Jacklyn Chen:  Because someone removed backgrounds in Figma.
+[98:07] Speaker 3:  Uh, wait, wait, wait. Hand it over.
+[98:10] David James Dimalanta:  Yo, stop.
+[98:13] Speaker 3:  Hey.
+[98:16] David James Dimalanta:  What the freak.
+[98:18] David James Dimalanta:  Oh, is this an image?
+[98:19] Jacklyn Chen:  Wait, should it be—
+[98:21] Jacklyn Chen:  Yeah, should it be consistent, actually?
+[98:24] Speaker 3:  Oh, like a square?
+[98:25] David James Dimalanta:  Yeah.
+[98:28] Jacklyn Chen:  No, no, I didn't— no, no, no, not that. It's in the content.
+[98:30] Jacklyn Chen:  Because it's just banana and berries.
+[98:33] Speaker 3:  Oh.
+[98:37] David James Dimalanta:  Yeah, it should be spinach.
+[98:38] Jacklyn Chen:  Should it be, like, spinach, spinach, spinach?
+[98:46] Jacklyn Chen:  Okay, so—
+[98:57] David James Dimalanta:  Shh. One's in a giggly mood.
+[99:02] Jacklyn Chen:  Sorry.
+[99:08] Speaker 3:  Don't get this freaking thing out of here, bro.
+[99:15] David James Dimalanta:  All right, I removed auto layout, so now you can just move it around every— oh, maybe I shouldn't have done that.
+[99:21] Jacklyn Chen:  For the. He's not the—
+[99:22] Speaker 3:  I think you should just absolute.
+[99:23] David James Dimalanta:  What?
+[99:29] Jacklyn Chen:  For you snap the fridge, should it be an actual photo of the fridge?
+[99:40] Jacklyn Chen:  Does anyone have spinach in their fridge right now?
+[99:46] Speaker 4:  I do not.
+[99:50] David James Dimalanta:  Um, I can go check.
+[99:54] Speaker 3:  Hold on, let me be right back. Let me try to see if I do.
+[99:56] Jacklyn Chen:  If you do, take a photo.
+[100:34] David James Dimalanta:  Wait.
+[100:37] David James Dimalanta:  Is that spinach or broccoli?
+[100:43] David James Dimalanta:  Wait, you can just take it. Can you not just take it from this?
+[100:48] David James Dimalanta:  Oh, wait, you can't edit these.
+[100:48] Jacklyn Chen:  Uh,.
+[100:49] David James Dimalanta:  Okay, never mind. Sorry.
+[100:50] David James Dimalanta:  Your images.
+[100:51] Jacklyn Chen:  Oh yeah.
+[100:53] Jacklyn Chen:  Just.
+[100:58] Jacklyn Chen:  I don't even know if that spinach or broccoli.
+[101:02] Jacklyn Chen:  Or bok choy, or just a tree.
+[101:06] Jacklyn Chen:  They all look the same.
+[101:09] David James Dimalanta:  Okay.
+[101:14] Speaker 3:  So I actually don't have spinach in my fridge, but I have something similar.
+[101:18] Jacklyn Chen:  Okay, throw the photo on.
+[101:21] David James Dimalanta:  Yeah, do you think— do you think they'll be able to tell?
+[101:22] Jacklyn Chen:  No.
+[101:24] Speaker 3:  Right?
+[101:26] David James Dimalanta:  If you just—
+[101:29] Speaker 3:  Uh-oh. Uh-oh.
+[101:31] Speaker 3:  I think this image is too big. Oh, shh.
+[101:32] Jacklyn Chen:  Ah.
+[101:36] Jacklyn Chen:  Yo, what the—
+[101:39] Jacklyn Chen:  Milk.
+[101:39] David James Dimalanta:  Oh. Oh my god.
+[101:42] Speaker 3:  Sorry, sorry, sorry, sorry, sorry.
+[101:45] Jacklyn Chen:  Yo, that is so bok choy.
+[101:50] Jacklyn Chen:  That is not spinach, my guy.
+[101:56] David James Dimalanta:  Yo, please love me, fam. Love me.
+[102:02] Speaker 3:  We'll love you, bro. Does not have— Ben does not have, okay, spinach right now.
+[102:06] Jacklyn Chen:  Oh.
+[102:07] Jacklyn Chen:  Funny.
+[102:09] David James Dimalanta:  I'm just a guy for real.
+[102:10] David James Dimalanta:  I'm just a box showy guy.
+[102:20] Jacklyn Chen:  I'm going to try to find a picture of someone's fridge with spinach in it.
+[102:22] Speaker 3:  Wait.
+[102:25] Jacklyn Chen:  Wait, I think I found it.
+[102:32] David James Dimalanta:  Wait.
+[102:34] Speaker 3:  I'm literally just ChatGPT-ing it.
+[102:39] Jacklyn Chen:  Wait, this photo is really blue for some reason.
+[102:44] David James Dimalanta:  Wait.
+[102:48] Speaker 3:  AI is working on image 0057 right now. Hold on.
+[102:51] David James Dimalanta:  Like Figma agent is.
+[102:52] Jacklyn Chen:  Oh.
+[102:54] Jacklyn Chen:  Okay, back up.
+[102:58] Speaker 3:  Oh.
+[103:01] Jacklyn Chen:  Yo, what the—
+[103:07] David James Dimalanta:  It looks so bad.
+[103:10] Speaker 3:  It's like half inside the bag, half—
+[103:12] David James Dimalanta:  Honestly, it's fine. It's fine.
+[103:14] David James Dimalanta:  It's not even that old school.
+[103:18] Speaker 3:  All right.
+[103:20] David James Dimalanta:  Oh. Oh, are we doing 50?
+[103:26] Speaker 3:  I just want, like, just to keep it consistent because all of them are now, like, some of them had different radiuses.
+[103:27] David James Dimalanta:  Okay.
+[103:28] Jacklyn Chen:  Wait, but—
+[103:31] Jacklyn Chen:  But it's— but it's— okay.
+[103:39] Jacklyn Chen:  Okay, I got it, I got it, I got it, I got it. Can someone please—
+[103:39] Jacklyn Chen:  Oh, wait.
+[103:43] Jacklyn Chen:  Oh, wait, no, can you remove background again?
+[103:49] Speaker 3:  Yes.
+[103:50] David James Dimalanta:  I got it. I got it.
+[103:49] Jacklyn Chen:  Widget, who's—
+[103:52] Jacklyn Chen:  Where's the widget? Oh, oh.
+[103:53] Speaker 3:  Oh.
+[103:56] David James Dimalanta:  What the—
+[104:13] David James Dimalanta:  Sorry.
+[104:15] Junaid Rana:  Job fault.
+[104:20] Jacklyn Chen:  How do I not be inside that shit?
+[104:25] Junaid Rana:  Job fault, sorry.
+[104:37] Speaker 3:  Oh.
+[105:24] Jacklyn Chen:  Oh, shit.
+[105:24] David James Dimalanta:  Can I just get rid of the drop shadow on that one?
+[105:26] Speaker 3:  Wait, wait, which one?
+[105:28] David James Dimalanta:  Rescued?
+[105:32] Speaker 3:  Yeah, why not?
+[105:44] Jacklyn Chen:  What's going on with our, um,.
+[106:04] David James Dimalanta:  What is this?
+[106:07] Speaker 3:  Screen. This, uh, Friday one.
+[106:09] Jacklyn Chen:  This whole widget— these are all widgets.
+[106:17] David James Dimalanta:  Oh, I think we should give it the same curve as the other widget. This one here.
+[106:19] Jacklyn Chen:  Curve?
+[106:21] Speaker 3:  Why is this widget dark mode?
+[106:23] David James Dimalanta:  No, that's just what a—
+[106:24] Speaker 3:  That's not a widget.
+[106:24] Jacklyn Chen:  Uh, that is dynamic.
+[106:27] Jacklyn Chen:  The rest colorful ones are widgets.
+[106:28] David James Dimalanta:  That's just a dynamic outline. So—
+[106:29] Speaker 3:  Oh.
+[106:30] Jacklyn Chen:  Yeah.
+[106:31] David James Dimalanta:  So the radius one is dynamic.
+[106:32] Speaker 3:  Oh, this is literally what—
+[106:37] David James Dimalanta:  Wait, we need to show it in the context of the app then, no? Of the phone?
+[106:37] Speaker 3:  No.
+[106:41] Jacklyn Chen:  No, this is— oh, no, I don't—
+[106:45] David James Dimalanta:  Like a— like a— get a mockup. Get a phone mockup in here because I don't know if they can tell.
+[106:47] Speaker 3:  I mean, would you show it in the demo?
+[106:54] David James Dimalanta:  Yeah, actually, that's a good point. We need to maybe run through the demo because how do we force—
+[106:54] Jacklyn Chen:  Like, oh, boom.
+[106:57] Speaker 3:  How do we force what?
+[107:01] Jacklyn Chen:  Oh, shit.
+[107:01] David James Dimalanta:  How do we force the widget to show up?
+[107:04] Speaker 3:  If you can do force.
+[107:05] David James Dimalanta:  Or like the notification.
+[107:06] Speaker 3:  Dynamic guidelines.
+[107:09] Speaker 3:  Yeah.
+[107:10] Jacklyn Chen:  Wait, I have to move this fuck.
+[107:11] Speaker 3:  You can—
+[107:14] Jacklyn Chen:  Oh.
+[107:27] David James Dimalanta:  Hmm.
+[107:37] David James Dimalanta:  Um.
+[107:41] Speaker 3:  Okay, so there's Wednesday is just, like, nothing.
+[107:44] David James Dimalanta:  It's fine. It's fine.
+[107:46] David James Dimalanta:  Honestly, that's— it makes it more realistic.
+[107:48] Speaker 3:  It would. We have one more.
+[107:49] Speaker 3:  That's why.
+[107:50] David James Dimalanta:  Shh.
+[107:51] Speaker 3:  I'm going to—
+[107:51] David James Dimalanta:  What day?
+[107:55] Speaker 3:  What the fuck.
+[107:59] Jacklyn Chen:  No.
+[108:01] Jacklyn Chen:  What's—
+[108:03] David James Dimalanta:  Oh, what?
+[108:05] David James Dimalanta:  Caramel.
+[108:12] David James Dimalanta:  Shutterstock.
+[108:18] Speaker 3:  Is it Sunday?
+[108:19] David James Dimalanta:  Yo.
+[108:21] Speaker 3:  Give me that funny. Should we keep that?
+[108:23] David James Dimalanta:  Hump day.
+[108:24] Speaker 3:  Hump day.
+[108:30] David James Dimalanta:  Wait, why did you call it camel day?
+[108:33] Speaker 3:  What is camel day?
+[108:37] David James Dimalanta:  National camel day?
+[108:42] Jacklyn Chen:  Because I don't look good.
+[109:01] Jacklyn Chen:  Wait, I just realized this says today, which is Sunday.
+[109:05] Jacklyn Chen:  If we move it here—
+[109:07] Speaker 3:  Um.
+[109:11] David James Dimalanta:  And then move everything one over?
+[109:14] Speaker 3:  No, but you can't because then where's this going?
+[109:19] Jacklyn Chen:  Huh?
+[109:21] Jacklyn Chen:  Oh, oh, oh.
+[109:24] David James Dimalanta:  Wait, yeah, what's the— what's the point? What's the story we're trying to tell here?
+[109:29] Jacklyn Chen:  Yo, we can—
+[109:30] Speaker 3:  With these— with these widgets.
+[109:36] David James Dimalanta:  These, like, this one that you chose specifically.
+[109:36] Jacklyn Chen:  Wait, hold on, I got— hold on, hold on.
+[109:41] Jacklyn Chen:  Um,.
+[109:43] Jacklyn Chen:  Okay.
+[109:45] Jacklyn Chen:  Which day are they actually making the food?
+[109:48] Speaker 3:  Because Sunday we're basically saying, okay, you bought groceries,.
+[109:48] David James Dimalanta:  Hump day.
+[109:52] Speaker 3:  Oh, Friday.
+[109:54] David James Dimalanta:  It would be Friday then.
+[109:54] Jacklyn Chen:  Then they rescued it, I don't know.
+[109:56] Speaker 3:  Oh, okay. That means this needs to be moved.
+[109:58] Jacklyn Chen:  Good for 2 days.
+[110:01] Jacklyn Chen:  Yeah, so maybe they're—
+[110:03] David James Dimalanta:  No, but it's saying use today. It's saying use today.
+[110:04] Speaker 3:  Oh my god.
+[110:05] Speaker 3:  Oh my god.
+[110:07] Jacklyn Chen:  Yeah, but it does say good for another 2 days.
+[110:12] Jacklyn Chen:  Well, they don't need to use today then.
+[110:13] David James Dimalanta:  But if it's saying use today, so we have to be specific.
+[110:20] Speaker 3:  No, but what was the point of this screenshot with the use today and then the one? You know?
+[110:22] David James Dimalanta:  What just happened?
+[110:25] Speaker 3:  Corollary on price.
+[110:27] David James Dimalanta:  What is going on?
+[110:38] Jacklyn Chen:  Because what if it's, like, they had to buy something else before using it?
+[110:46] Speaker 3:  Then we should just edit out the use today.
+[110:48] David James Dimalanta:  Thing.
+[110:49] Speaker 3:  No.
+[110:57] David James Dimalanta:  Because use today is just going to sound like when they read that, they're going to think that they're going to have to use it today.
+[110:56] Jacklyn Chen:  Yeah, but then
+[111:01] Speaker 3:  Yeah.
+[111:05] Jacklyn Chen:  the rescue, the whole, like, difference between use and rescued, it's like, oh, use the right before it went bad. That's why the flag is set to use today.
+[111:13] David James Dimalanta:  Right, that's what I'm saying. If we— if we want to keep that language, that means cook day is Thursday, not Friday.
+[111:17] Speaker 3:  Because use today.
+[111:25] Jacklyn Chen:  So instead of saying use today when it's still good for 2 days, should.
+[111:27] Jacklyn Chen:  We just say use in 2 days?
+[111:30] David James Dimalanta:  They—
+[111:31] Jacklyn Chen:  Or just use soon?
+[111:36] Speaker 3:  We should, yeah. Actually, yeah, that might be a problem with our UI then.
+[111:44] Speaker 3:  It's confusing. Use today sounds like you got to use it now, but use soon.
+[111:50] Jacklyn Chen:  But then, like, when— when should they get a notification when it's going bad in 2 days?
+[111:50] David James Dimalanta:  Today.
+[111:52] Speaker 3:  Today, today.
+[111:55] David James Dimalanta:  It would be the— it would be the day that it gets bad in 2 days.
+[111:57] Jacklyn Chen:  Okay.
+[112:00] Jacklyn Chen:  So it's, like, 2 day early warning.
+[112:01] Speaker 3:  Because that's the last 20%.
+[112:03] David James Dimalanta:  Today?
+[112:03] Speaker 3:  Yes.
+[112:06] David James Dimalanta:  It would be—
+[112:08] Jacklyn Chen:  Okay, then it is use today. Or just use soon.
+[112:15] Speaker 3:  Use soon. Because use today sounds like cook day then would be on Thursday.
+[112:19] Jacklyn Chen:  Then so use today should only be used when it's going bad the day of.
+[112:21] David James Dimalanta:  Yes.
+[112:22] Speaker 3:  Yes.
+[112:23] Jacklyn Chen:  Which is latest, latest notice.
+[112:25] David James Dimalanta:  Yeah.
+[112:31] Jacklyn Chen:  Then what's the 2 day in events?
+[112:35] Jacklyn Chen:  Want to do day events? Notification?
+[112:36] Jacklyn Chen:  Just use soon?
+[112:37] Speaker 3:  Yeah.
+[112:38] David James Dimalanta:  Use soon.
+[112:43] Speaker 3:  Wait, shouldn't this be Friday and then this be Thursday?
+[112:54] David James Dimalanta:  No, because Friday we're trying to say they, like, get the ingredients they need.
+[112:55] Speaker 3:  For the meal.
+[112:58] David James Dimalanta:  They have—
+[112:59] Speaker 3:  Oh.
+[113:12] David James Dimalanta:  —like, they have, like, so technically it's almost like they— grocery shopping day was Sunday, but Friday was like an impromptu fridge pal reminded me to get these things.
+[113:18] Speaker 3:  Uh, so let me go visit the thing real quick and then cook tonight.
+[113:22] David James Dimalanta:  Because my guests shouldn't be changed the wording from use today.
+[113:28] Speaker 3:  Yeah, that's what I was saying. I think we should just— let's just— let's just, uh, fix that in post.
+[113:32] David James Dimalanta:  Uh, change use today.
+[113:37] Speaker 3:  To use soon.
+[113:40] Jacklyn Chen:  Are you telling that to chat?
+[113:43] David James Dimalanta:  I'm telling that to Figma agent.
+[113:44] Speaker 3:  Actually.
+[113:45] Jacklyn Chen:  Oh.
+[113:51] David James Dimalanta:  Okay, I'm going to book us another meeting. I guess we'd have to do Wednesday night.
+[113:52] Speaker 3:  Mm-hmm.
+[113:52] David James Dimalanta:  After class.
+[113:54] Speaker 3:  Wait, what? Why?
+[113:57] David James Dimalanta:  Just to run over.
+[113:58] Speaker 3:  Because—
+[113:58] David James Dimalanta:  Yeah, actually.
+[113:59] Speaker 3:  Can we not?
+[113:59] David James Dimalanta:  No.
+[114:00] Speaker 3:  Oh, screw it.
+[114:02] David James Dimalanta:  Who's saying what and, like.
+[114:03] Speaker 3:  Yeah.
+[114:04] David James Dimalanta:  Okay.
+[114:05] Speaker 3:  And run through it.
+[114:07] David James Dimalanta:  And I think that should be great as well.
+[114:08] Speaker 3:  Take it back.
+[114:16] David James Dimalanta:  Yeah. I won't be home till probably, like, 10 o'clock.
+[114:17] Speaker 3:  Okay.
+[114:21] David James Dimalanta:  Wait, can we just—
+[114:23] Speaker 3:  Do we want to do Tuesday instead?
+[114:29] David James Dimalanta:  We have a meeting for accessibility because we also have our presentation.
+[114:36] Speaker 3:  What if we— what if— what if we just assign slides and then just YOLO it?
+[114:36] David James Dimalanta:  No.
+[114:37] Speaker 3:  No.
+[114:37] David James Dimalanta:  Okay.
+[114:42] Speaker 3:  No, but who's with— I didn't even get to say who's with me.
+[114:43] Jacklyn Chen:  We—
+[114:45] David James Dimalanta:  It was— it was unanimous.
+[114:47] Speaker 3:  It was a— it was a bad idea.
+[114:48] David James Dimalanta:  Veto.
+[114:50] Speaker 4:  I'm— I'm down. I'm down for Wednesday evening.
+[114:53] Speaker 4:  Like, I— it wouldn't be too long, right?
+[114:53] Speaker 3:  Yeah.
+[115:02] Speaker 4:  Because we would already have our parts, um, done or whatever, and then we can just run through it a few times. It doesn't have to be, like, perfect either.
+[115:04] David James Dimalanta:  Okay.
+[115:07] Speaker 3:  It had to be, like, 10 o'clock. I'm sorry, guys.
+[115:09] Speaker 4:  Yeah.
+[115:09] David James Dimalanta:  No.
+[115:14] Speaker 3:  Okay.
+[115:15] Speaker 3:  That works.
+[115:16] Speaker 4:  Yeah.
+[115:19] David James Dimalanta:  Oh, wait!
+[115:25] David James Dimalanta:  Wait a minute.
+[115:26] Speaker 3:  What?
+[115:33] David James Dimalanta:  I think I'm cat sitting, actually, starting Wednesday. So actually, it wouldn't have to be 10 o'clock because I'm going to be downtown.
+[115:36] Speaker 4:  Okay.
+[115:37] Jacklyn Chen:  Hmm.
+[115:39] Speaker 3:  Okay, that's good news.
+[115:44] David James Dimalanta:  Cool.
+[115:48] Jacklyn Chen:  Okay.
+[115:52] Speaker 3:  Perfect.
+[115:53] David James Dimalanta:  So.
+[115:57] Speaker 3:  Like, do we want to divide slides right now?
+[115:59] David James Dimalanta:  Yes.
+[116:05] Speaker 3:  So if anyone wants to work, they can work over the next couple of days.
+[116:06] David James Dimalanta:  Right?
+[116:07] Speaker 3:  Yeah.
+[116:08] Speaker 4:  Sure.
+[116:16] David James Dimalanta:  Okay, well, it had to be 9:30 because we get out of class at 9.
+[116:20] Jacklyn Chen:  Mm.
+[116:22] Speaker 4:  Good.
+[116:34] Jacklyn Chen:  Okay.
+[116:46] Jacklyn Chen:  Who wants to open?
+[116:48] Jacklyn Chen:  Oh my god.
+[116:51] David James Dimalanta:  Bye.
+[116:56] Speaker 3:  Um, wait, hold on.
+[116:58] David James Dimalanta:  Sorry, one sec.
+[117:01] Jacklyn Chen:  So David has to do the demo right?
+[117:05] Speaker 3:  Me again.
+[117:13] David James Dimalanta:  How do I show the— how do I show the, um, the, the, the smart notifications? Oh, wait!
+[117:14] David James Dimalanta:  No, because I'm on test light.
+[117:15] Speaker 3:  Thank you.
+[117:15] David James Dimalanta:  Oh.
+[117:16] Speaker 3:  Hi.
+[117:25] David James Dimalanta:  Uh, sorry, smart notifications, you can turn the no— turn them off or on from your settings, and you can also test them with an option.
+[117:27] Speaker 3:  No, but how do we show— how do we show that in a demo?
+[117:28] David James Dimalanta:  So.
+[117:29] Speaker 3:  Yeah, yeah, you can do that.
+[117:35] David James Dimalanta:  So it will create a pop-up or it will create a fake notification for you.
+[117:37] Speaker 3:  Like that there is a button.
+[117:39] David James Dimalanta:  Oh, really?
+[117:39] Speaker 3:  Yeah.
+[117:44] David James Dimalanta:  Are we talking about notifications or dynamic island?
+[117:46] Speaker 3:  Both. Both of them.
+[117:53] David James Dimalanta:  I think it does both, uh, so wait, let me see. Where is the— yeah.
+[117:57] David James Dimalanta:  So if you're going to settings.
+[118:01] Speaker 3:  Um, there is the notifications option, right?
+[118:04] David James Dimalanta:  Hold on, give me a sec. I need to open it.
+[118:13] Speaker 3:  Um, files.
+[118:14] David James Dimalanta:  Perfect. Once you're inside the notification.
+[118:15] Speaker 3:  Notifications.
+[118:16] David James Dimalanta:  Yes.
+[118:20] Speaker 3:  So there is, like, send me a test notification, there is also.
+[118:21] David James Dimalanta:  On its way.
+[118:23] Speaker 3:  Check.
+[118:30] David James Dimalanta:  Oh, oh, that was a notification from inside the app. Where is the actual push notification?
+[118:32] Speaker 3:  Oh.
+[118:34] David James Dimalanta:  La.
+[10:45pm] -- Paused --
+[10:59pm] -- Resumed --
+[0:00] David James Dimalanta: What.
+[0:02] Jacklyn Chen: Okay, I got it, got it.
+[0:04] Jacklyn Chen:  Sai, one, two—
+[0:05] Junaid Rana:  Hello?
+[0:05] David James Dimalanta:  Slide 123 is lala.
+[0:09] David James Dimalanta:  Slides 456 are Jackie.
+[0:12] Speaker 3:  Real.
+[0:19] David James Dimalanta:  Slide 78 is David, me, slides 9 and 10 are Junaid.
+[0:22] David James Dimalanta:  Slides 10, 11, 12 are James.
+[0:26] Jacklyn Chen:  Okay, wonderful. Thank you very much.
+[0:28] David James Dimalanta:  Got it, got it. Good plan.

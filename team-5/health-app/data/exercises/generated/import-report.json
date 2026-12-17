@@ -1,0 +1,28 @@
+{
+  "version": "2026-10-09.1",
+  "canonicalSha256": "a83a57b1d821cb0036e150ab3c9fd8b7f9a1051bf794383e732fd3935fc15695",
+  "counts": {
+    "sources": 60,
+    "muscles": 19,
+    "equipment": 24,
+    "energyReferences": 8,
+    "exercises": 60
+  },
+  "trainingModes": {
+    "cardio": 8,
+    "mixed": 3,
+    "mobility": 5,
+    "strength": 44
+  },
+  "relationships": {
+    "exercise_equipment": 52,
+    "exercise_muscles": 206,
+    "exercise_sources": 63,
+    "exercise_energy": 8,
+    "exercise_cues": 180
+  },
+  "integrity": "ok",
+  "foreignKeys": "ok",
+  "importedAt": "2026-10-09T20:41:01.215534+00:00",
+  "scope": "local SQLite reference catalog; no cloud deployment performed by this importer"
+}

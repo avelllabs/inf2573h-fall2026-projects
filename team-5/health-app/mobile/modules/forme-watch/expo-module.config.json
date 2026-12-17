@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FormeWatchModule"],
+    "appDelegateSubscribers": ["FormeWatchAppDelegateSubscriber"]
+  },
+  "android": {
+    "modules": ["expo.modules.formewatch.FormeWatchModule"]
+  }
+}

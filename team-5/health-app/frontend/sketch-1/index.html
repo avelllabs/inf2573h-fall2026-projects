@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193f35">
+  <title>Gym Buddy · Sketch 1</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to today's plan</a>
+  <header class="site-header">
+    <a class="brand" href="#main" aria-label="Gym Buddy home"><span class="brand-icon" aria-hidden="true">g<span>b</span></span>Gym Buddy<span class="brand-dot" aria-hidden="true"></span></a>
+    <div class="header-meta"><span class="status-dot" aria-hidden="true"></span> A little room to adapt <span class="prototype-tag">SKETCH 01</span></div>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <div><p class="eyebrow">YOUR PLAN, WITH ROOM FOR LIFE</p><h1>Different day.<br><em>Still your call.</em></h1><p class="lede">When your time changes, your plan can too.<br>See the tradeoff, make a choice, keep moving.</p></div>
+      <aside class="scenario-card" aria-labelledby="scenario-title"><span class="small-label">TRY A SAMPLE SCENARIO</span><h2 id="scenario-title">Your meeting ran late.</h2><p>You planned 45 minutes at the gym. You now have 20. What would make today feel manageable?</p><span class="scenario-number" id="scenario-number">SCENARIO 01</span></aside>
+    </div>
+
+    <p class="prototype-notice"><span aria-hidden="true">◌</span><strong>Interactive prototype.</strong> Scripted sample plans, no real AI. Explore a decision; these are not personalized workout instructions. Your choices stay in this tab unless you export them.</p>
+
+    <div class="workspace">
+      <aside class="active-panel" aria-labelledby="active-heading">
+        <div class="panel-top"><span class="small-label light">ACTIVE PLAN</span><span class="pill" id="active-source">Sample baseline</span></div>
+        <h2 id="active-heading">Today's plan</h2>
+        <div id="active-plan"></div>
+        <div class="active-footer"><p id="active-caption">This is the plan you have now. A preview will not change it.</p><button type="button" class="button button-on-dark" id="undo" disabled>↶ Undo last plan change</button></div>
+      </aside>
+
+      <div class="decision-column">
+        <section class="card context-card" aria-labelledby="context-heading">
+          <div class="section-heading"><div><p class="step-label">01 / CHECK IN</p><h2 id="context-heading">What fits today?</h2></div><span class="section-icon" aria-hidden="true">↗</span></div>
+          <p class="section-description">Try the sample situation or change the inputs. You stay in control of what becomes active.</p>
+          <form id="context-form">
+            <div class="field-row">
+              <label class="field" for="goal">Today's focus<select id="goal" name="goal"><option value="strength">Build strength</option><option value="balanced">A bit of everything</option><option value="mobility">Make room to move</option></select></label>
+              <label class="field" for="energy">How you want to approach it<select id="energy" name="energy"><option value="usual">Usual pace</option><option value="gentle">Keep it gentle</option></select></label>
+            </div>
+            <fieldset class="time-field"><legend>Time available <span>including setup and wrap-up</span></legend><div class="time-options"><label><input type="radio" name="time" value="20" checked><span>20 <small>min</small></span></label><label><input type="radio" name="time" value="30"><span>30 <small>min</small></span></label><label><input type="radio" name="time" value="45"><span>45 <small>min</small></span></label><label><input type="radio" name="time" value="60"><span>60 <small>min</small></span></label></div></fieldset>
+            <div class="context-actions"><button class="button button-primary" type="submit">Preview a change <span aria-hidden="true">→</span></button><button class="button button-text" id="choose-rest" type="button">Choose rest today</button></div>
+          </form>
+        </section>
+
+        <section class="card proposal-card" id="proposal-section" aria-labelledby="proposal-heading">
+          <div class="section-heading"><div><p class="step-label">02 / LOOK BEFORE YOU COMMIT</p><h2 id="proposal-heading" tabindex="-1">A small change. A clear reason.</h2></div><span class="preview-badge">PREVIEW ONLY</span></div>
+          <div id="proposal-empty" class="empty-state"><span class="empty-icon" aria-hidden="true">⇄</span><p>Your options will appear here.</p><span>Start with the time you have. Nothing changes until you apply it.</span></div>
+          <div id="proposal-content" hidden>
+            <div class="comparison" id="comparison"></div>
+            <div class="why-box"><h3>Why this version?</h3><ul id="proposal-reasons"></ul></div>
+            <div id="proposal-steps" class="candidate-steps"></div>
+            <details class="edit-details" id="edit-details"><summary>Make it your own</summary><div class="edit-fields"><label class="field" for="edit-time">Preview duration<select id="edit-time"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label><label class="field" for="edit-focus">Preview focus<select id="edit-focus"><option value="strength">Build strength</option><option value="balanced">A bit of everything</option><option value="mobility">Make room to move</option></select></label><button type="button" class="button button-secondary" id="update-preview">Update preview</button></div><p class="inline-message" id="edit-status"></p></details>
+            <div class="proposal-actions"><button class="button button-primary" id="apply" type="button">Use this plan <span aria-hidden="true">✓</span></button><button class="button button-secondary" id="keep-current" type="button">Keep my current plan</button></div>
+          </div>
+          <p class="decision-message" id="decision-message" hidden></p>
+        </section>
+
+        <section class="card feedback-card" id="feedback-section" aria-labelledby="feedback-heading" hidden>
+          <p class="step-label">A QUICK REFLECTION / OPTIONAL</p><h2 id="feedback-heading" tabindex="-1">Did that make the decision easier?</h2>
+          <p class="section-description" id="feedback-decision"></p>
+          <form id="feedback-form">
+            <fieldset class="rating-field"><legend>How confident are you about your choice?</legend><div class="rating-options" data-rating="confidence"></div><div class="scale-labels"><span>Not confident</span><span>Very confident</span></div></fieldset>
+            <fieldset class="rating-field"><legend>How well does the chosen plan fit this situation?</legend><div class="rating-options" data-rating="fit"></div><div class="scale-labels"><span>Poor fit</span><span>Great fit</span></div></fieldset>
+            <fieldset class="reason-field"><legend>What shaped that choice? <span>Choose any that fit.</span></legend><div class="reason-options"><label><input type="checkbox" name="reason" value="clear_reason"><span>The reason was clear</span></label><label><input type="checkbox" name="reason" value="felt_in_control"><span>I felt in control</span></label><label><input type="checkbox" name="reason" value="too_much_work"><span>Too much work to decide</span></label><label><input type="checkbox" name="reason" value="did_not_fit"><span>It didn't fit my situation</span></label><label><input type="checkbox" name="reason" value="needed_more_detail"><span>I needed more detail</span></label><label><input type="checkbox" name="reason" value="other"><span>Something else</span></label></div></fieldset>
+            <button type="submit" class="button button-secondary" id="save-feedback">Save reflection in this tab</button><p class="inline-message" id="feedback-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <div class="lower-grid">
+      <section class="card nutrition-section" aria-labelledby="nutrition-heading"><p class="step-label">ONE LESS THING? / OPTIONAL</p><h2 id="nutrition-heading">A meal reminder, if it helps.</h2><p class="section-description">Try one extra piece of support and tell us whether it earns its place.</p><label class="toggle-label"><input type="checkbox" id="nutrition-toggle"><span>Show a sample meal reminder</span></label><div id="nutrition-content" hidden><div class="meal-card"><span class="meal-icon" aria-hidden="true">◒</span><div><span class="small-label">SAMPLE REMINDER</span><h3>Make room for lunch.</h3><p>A packed meal is in the fridge. Take a moment to decide when lunch fits your day.</p></div></div><div class="nutrition-actions"><button type="button" class="button button-secondary" data-nutrition="helps">This helps</button><button type="button" class="button button-secondary" data-nutrition="adds_work">This adds work</button></div><p class="inline-message" id="nutrition-message" role="status"></p></div></section>
+
+      <section class="card outcome-section" aria-labelledby="outcome-heading"><p class="step-label">TRY THE NEXT MOMENT / SIMULATED</p><h2 id="outcome-heading">A day is more than a checkbox.</h2><p class="section-description">Practice logging an outcome. This records a sample interaction, not a workout you actually did.</p><div class="outcome-actions"><button type="button" class="button button-secondary" data-outcome="completed">Sample: completed</button><button type="button" class="button button-secondary" data-outcome="skipped">Sample: skipped</button></div><p class="outcome-message" id="outcome-message">Both are useful information. Start again when it works for you.</p><button type="button" class="button button-text" id="next-session">Try the next sample day <span aria-hidden="true">→</span></button><ol id="sample-log" class="sample-log" aria-label="Simulated outcome history"></ol></section>
+    </div>
+
+    <details class="facilitator"><summary>Facilitator tools <span id="event-count">0 events in this tab</span></summary><div class="facilitator-content"><p>Use this with fictional situations. Events include elapsed interaction time, sample context, proposals, choices, ratings, and reasons. No names, accounts, health measurements, or free text are requested.</p><p>Data stays in memory. Reloading or resetting clears it. Export only if you intend to keep or share these anonymous session choices. Timing reflects this interface session; it cannot establish time saved, adherence, health benefit, or actual workout completion.</p><div class="facilitator-actions"><button type="button" class="button button-secondary" id="export">Export session JSON</button><button type="button" class="button button-secondary" id="reset">Reset and clear session</button></div></div></details>
+    <footer><span class="footer-brand">Gym Buddy</span><p>Less figuring it out. More room for your day.</p><span>SKETCH 01 · SYNTHETIC DEMO</span></footer>
+    <div class="live-status" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+</body>
+</html>

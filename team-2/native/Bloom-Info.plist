@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BloomSiteHost</key>
+	<string>$(BLOOM_SITE)</string>
+	<key>BloomSupabaseHost</key>
+	<string>$(SUPABASE_HOST)</string>
+	<key>BloomSupabaseKey</key>
+	<string>$(SUPABASE_KEY)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>Bloom garden invites</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>bloom</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Bloom uses the camera when you take a photo for your Materials shelf.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Bloom listens only while you tap the microphone: to type an idea or step for you, or to record a voice memo.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Bloom turns what you say into text for your idea or step. On most iPhones this happens on the phone itself.</string>
+</dict>
+</plist>

@@ -1,0 +1,7 @@
+{
+  "name": "forme-watch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private Forme phone and watch transport",
+  "main": "index.ts"
+}

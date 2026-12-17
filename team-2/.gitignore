@@ -1,0 +1,5 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# The app keeps its own ignore list in app/.gitignore

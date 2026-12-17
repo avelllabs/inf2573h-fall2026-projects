@@ -1,0 +1,231 @@
+[
+  {
+    "id": "green-pasta",
+    "title": "GREEN PASTA",
+    "minutes": 15,
+    "difficulty": "easy",
+    "tone": "mint",
+    "needs": [
+      {
+        "label": "Leafy greens",
+        "keywords": [
+          "spinach",
+          "kale",
+          "greens",
+          "lettuce",
+          "arugula",
+          "broccoli"
+        ]
+      },
+      {
+        "label": "Cheese",
+        "categories": [
+          "cheese"
+        ]
+      },
+      {
+        "label": "Milk or cream",
+        "keywords": [
+          "milk",
+          "cream",
+          "half"
+        ]
+      }
+    ],
+    "pantry": [
+      "pasta",
+      "garlic",
+      "salt",
+      "pepper"
+    ],
+    "steps": [
+      "Boil pasta in salted water, 10 min",
+      "Wilt the greens with garlic in a pan",
+      "Stir in the milk or cream and grated cheese",
+      "Toss with pasta, pepper to taste"
+    ]
+  },
+  {
+    "id": "fruit-shake",
+    "title": "FRUIT SHAKE",
+    "minutes": 5,
+    "difficulty": "easiest",
+    "tone": "yellow",
+    "needs": [
+      {
+        "label": "Soft fruit",
+        "keywords": [
+          "banana",
+          "berr",
+          "apple",
+          "grape",
+          "mango",
+          "peach"
+        ]
+      },
+      {
+        "label": "Milk, yogurt or cottage cheese",
+        "keywords": [
+          "milk",
+          "yogurt",
+          "cottage",
+          "kefir"
+        ]
+      }
+    ],
+    "pantry": [
+      "ice",
+      "honey"
+    ],
+    "steps": [
+      "Chop the fruit",
+      "Add fruit and dairy to a blender",
+      "Blend with a handful of ice",
+      "Taste, sweeten with honey if needed"
+    ]
+  },
+  {
+    "id": "frittata",
+    "title": "FRIDGE FRITTATA",
+    "minutes": 20,
+    "difficulty": "easy",
+    "tone": "accentPink",
+    "needs": [
+      {
+        "label": "Eggs",
+        "categories": [
+          "egg"
+        ]
+      },
+      {
+        "label": "Cheese",
+        "categories": [
+          "cheese"
+        ]
+      },
+      {
+        "label": "Veg or leftovers",
+        "categories": [
+          "produce",
+          "leftovers"
+        ]
+      }
+    ],
+    "pantry": [
+      "oil",
+      "salt"
+    ],
+    "steps": [
+      "Whisk the eggs with a pinch of salt",
+      "Fry the veg or leftovers in an oven-safe pan",
+      "Pour in the eggs, top with cheese",
+      "Finish under the broiler until golden"
+    ]
+  },
+  {
+    "id": "stir-fry",
+    "title": "VEGGIE STIR FRY",
+    "minutes": 20,
+    "difficulty": "medium",
+    "tone": "sky",
+    "needs": [
+      {
+        "label": "Meat or eggs",
+        "categories": [
+          "meat",
+          "egg"
+        ]
+      },
+      {
+        "label": "Veg",
+        "categories": [
+          "produce"
+        ]
+      }
+    ],
+    "pantry": [
+      "rice",
+      "soy sauce",
+      "oil"
+    ],
+    "steps": [
+      "Start the rice",
+      "Slice everything bite-size",
+      "Sear the meat or scramble the eggs, then the veg",
+      "Splash in soy sauce and serve over rice"
+    ]
+  },
+  {
+    "id": "toastie",
+    "title": "CHEESE TOASTIE",
+    "minutes": 10,
+    "difficulty": "easiest",
+    "tone": "urgentBadgeBg",
+    "needs": [
+      {
+        "label": "Bread or bagels",
+        "categories": [
+          "bread"
+        ]
+      },
+      {
+        "label": "Cheese",
+        "categories": [
+          "cheese"
+        ]
+      },
+      {
+        "label": "Tomato or greens",
+        "keywords": [
+          "tomato",
+          "spinach",
+          "lettuce",
+          "ham",
+          "bacon"
+        ]
+      }
+    ],
+    "pantry": [
+      "butter"
+    ],
+    "steps": [
+      "Butter the outside of the bread",
+      "Fill with cheese and toppings",
+      "Toast in a pan on medium, 3 min a side",
+      "Press down, flip, and slice"
+    ]
+  },
+  {
+    "id": "odds-soup",
+    "title": "LEFTOVER SOUP",
+    "minutes": 30,
+    "difficulty": "easy",
+    "tone": "freshBadgeBg",
+    "needs": [
+      {
+        "label": "Veg",
+        "categories": [
+          "produce"
+        ]
+      },
+      {
+        "label": "Leftovers or meat",
+        "categories": [
+          "leftovers",
+          "meat"
+        ]
+      }
+    ],
+    "pantry": [
+      "stock",
+      "onion",
+      "salt"
+    ],
+    "steps": [
+      "Soften chopped onion in a pot",
+      "Add the veg and leftovers, cover with stock",
+      "Simmer 20 min",
+      "Season, blend if you like it smooth"
+    ]
+  }
+]

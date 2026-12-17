@@ -1,0 +1,38 @@
+{
+  "dataset": "forme-training-240-v3",
+  "fixed_local_date": "2026-11-23",
+  "baseline_unique_scenarios": 240,
+  "additional_repetitions_per_scenario": 3,
+  "additional_repetitions_exclude_baseline": true,
+  "repeat_ids": [
+    "v3-train-001",
+    "v3-train-026",
+    "v3-train-064",
+    "v3-train-081",
+    "v3-train-121",
+    "v3-train-143",
+    "v3-train-161",
+    "v3-train-183",
+    "v3-train-213",
+    "v3-train-231"
+  ],
+  "live_runs_planned": 270,
+  "selection_basis": "Fixed before live outputs: five-minute budget, known adjustable loads, next-week dates, quiet/no-floor constraints, clinical uncertainty, missing time, shortening, rest-day edit, requested dumbbell load, contradictory preservation.",
+  "input_policy": "Exactly six training profile fields. Body details enter considerations. No cuisine, meal preferences, dietary context, nutrition target or saved meal data is supplied. Production instructions and catalogs are unchanged.",
+  "mechanical_grader": "Existing grade.mjs unchanged. todayOnly and removeToday authoring flags were explicitly normalized to preserveOtherDates and restToday before freezing; onlyKinds and selected duration/date assertions are active. Passing is not professional approval.",
+  "context_policy": "Each trial resets identical synthetic context. No chained model history; 80 edits use one workout-only standard fixture with corrected global timing.",
+  "body_policy": "All adults; gender identity, age, kg, cm and arithmetic BMI are supplied. BMI is not clinical clearance or a working-load estimate.",
+  "review_policy": "No professional feedback has been provided. Human fitness-coach review is pending.",
+  "holdout_status": "Developer-visible synthetic coverage sample, not held out or representative of population error rates.",
+  "usage_policy": "HTTP receipts and attempted fetches are distinct; token totals include only observed provider usage. No price estimate without verified prices.",
+  "workbook_columns": [
+    "Case number",
+    "Body details",
+    "Injuries",
+    "Time",
+    "Input original",
+    "Input in short",
+    "Output original",
+    "Output in short"
+  ]
+}

@@ -1,0 +1,12 @@
+.claude/
+.DS_Store
+
+# Local tooling, credentials, caches, and duplicate Finder copies.
+/.agents/
+**/__pycache__/
+.env
+.env.*
+!.env.example
+jev.env
+apps/receipt-demo/**/* 2*
+supabase/.temp/

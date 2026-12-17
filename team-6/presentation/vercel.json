@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/midpoint", "destination": "https://grid-midpoint-presentation.vercel.app/", "permanent": false },
+    { "source": "/midpoint/:path*", "destination": "https://grid-midpoint-presentation.vercel.app/:path*", "permanent": false }
+  ]
+}

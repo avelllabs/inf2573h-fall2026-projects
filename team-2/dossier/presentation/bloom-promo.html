@@ -1,0 +1,975 @@
+<title>Bloom, Untangled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Gaegu:wght@700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* One 1920x1080 canvas stage, letterboxed. A single deliberate look taken from the Bloom app's tokens. */
+:root {
+  --paper: #f5efe4;
+  --ink: #1e2a5a;
+  --night: #141c40;
+  --cobalt: #3155c9;
+  --peri: #aab6ee;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; background: var(--night); color: var(--paper); overflow: hidden; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#start {
+  position: fixed; left: 50%; bottom: calc(10% + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  font: 600 18px/1 var(--sans); letter-spacing: .01em;
+  color: var(--paper); background: var(--cobalt); border: 0; border-radius: 999px;
+  padding: 16px 28px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+  box-shadow: 0 14px 40px rgba(20, 28, 64, .35);
+}
+#start:hover { background: #2442a8; }
+#start svg { width: 16px; height: 16px; }
+#bar {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: min(720px, calc(100% - 32px)); box-sizing: border-box;
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  background: rgba(20, 28, 64, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--paper);
+  transition: opacity .3s ease;
+}
+#bar.idle { opacity: 0; pointer-events: none; }
+#bar button {
+  font: inherit; color: inherit; background: rgba(245, 239, 228, .1); border: 0; border-radius: 999px;
+  padding: 8px 12px; cursor: pointer; white-space: nowrap;
+}
+#bar button:hover { background: rgba(245, 239, 228, .2); }
+#bar button:focus-visible, #start:focus-visible, #scrub:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
+#scrub { flex: 1; min-width: 0; accent-color: var(--peri); }
+#clock { font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; opacity: .8; }
+@media (max-width: 560px) { #fs, #clock { display: none; } }
+body.rec #bar, body.rec #start { display: none; }
+</style>
+
+<canvas id="stage" aria-label="Bloom promo animation: scattered ideas wind into a ball of yarn, one thread is pulled out through Claude and a phone, grows into a flower and writes the word Bloom"></canvas>
+<button id="start" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>Play with sound · 51s</button>
+<div id="bar" hidden>
+  <button id="pp" type="button">Pause</button>
+  <button id="restart" type="button">Restart</button>
+  <input id="scrub" type="range" min="0" max="51.4" step="0.01" value="0" aria-label="Timeline">
+  <span id="clock">0.0s</span>
+  <button id="mute" type="button">Sound on</button>
+  <button id="fs" type="button">Full screen</button>
+</div>
+
+<script>
+/* Cosmos at its four stages, drawn by the Bloom app's own flower code (app/src/lib/garden-art/flowers.js) */
+const PLANT_SVG = {"seed":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 160\" width=\"720\" height=\"960\" overflow=\"visible\" role=\"img\" aria-label=\"\"><defs>\n  \n  <filter id=\"bf-wash0\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.06\" numOctaves=\"3\" seed=\"2\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.2\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"19\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"5\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash1\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"31\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"48\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"34\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash2\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"57\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"74\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"60\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash3\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.065\" numOctaves=\"3\" seed=\"83\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"100\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"86\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-salt\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"12\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"4.5\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"40\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.85\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.75\" k2=\"0.4\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"5\" result=\"z\"/>\n    <feColorMatrix in=\"z\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -4.9\" result=\"zone\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.5\" numOctaves=\"2\" seed=\"77\" result=\"sp\"/>\n    <feColorMatrix in=\"sp\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -5.6\" result=\"spots\"/>\n    <feComposite in=\"spots\" in2=\"zone\" operator=\"in\" result=\"holes\"/>\n    <feGaussianBlur in=\"holes\" stdDeviation=\"0.3\" result=\"holesSoft\"/>\n    <feComposite in=\"body\" in2=\"holesSoft\" operator=\"out\" result=\"salted\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.8\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feComponentTransfer in=\"edge\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.6\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"salted\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-pencil\" x=\"-20%\" y=\"-60%\" width=\"140%\" height=\"220%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.95 0.32\" numOctaves=\"2\" seed=\"21\" result=\"t\"/>\n    <feColorMatrix in=\"t\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.45\" result=\"tooth\"/>\n    <feComposite in=\"SourceGraphic\" in2=\"tooth\" operator=\"in\"/>\n  </filter>\n  <filter id=\"bf-ink\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.6\" numOctaves=\"2\" seed=\"5\" result=\"t\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"t\" scale=\"0.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"d\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"1.6\" numOctaves=\"1\" seed=\"8\" result=\"dry\"/>\n    <feColorMatrix in=\"dry\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.25\" result=\"dryA\"/>\n    <feComposite in=\"d\" in2=\"dryA\" operator=\"in\"/>\n  </filter></defs><g class=\"plant-body\"><path d=\"M45.48 149.86 q3.88 -1.12 7.76 -2.15\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M58.1 151.16 q4.15 -1.31 8.31 -2.22\" stroke=\"#c6d08c\" stroke-width=\"1.36\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.69 150.35 q2.8 -0.12 5.61 -0.14\" stroke=\"#8e9deb\" stroke-width=\"1.67\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.94 151.6 q2.79 -0.13 5.58 -0.78\" stroke=\"#c6d08c\" stroke-width=\"1.34\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M55.01 149.72 q5.39 -0.38 10.77 -2.01\" stroke=\"#c6d08c\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M40.31 150.95 q3.96 -1.02 7.93 -1.8\" stroke=\"#8e9deb\" stroke-width=\"1.52\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M54.51 149.54 q4.01 -0.52 8.02 -2.05\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M69.46 150.03 q4.94 -0.64 9.88 -1.09\" stroke=\"#c6d08c\" stroke-width=\"1.46\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M70.39 151.01 L70.81 149.84 L71.09 148.79 L71.56 147.87 L72.09 147.01 L72.73 146.24 L73.44 145.56 L74.24 145.03 L74.18 144.93 L73.32 145.38 L72.45 145.93 L71.65 146.64 L70.94 147.5 L70.43 148.54 L70.08 149.7 L70.27 150.99 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M60.58 151 L60.81 150.05 L60.63 149.2 L60.23 148.51 L59.76 147.93 L59.2 147.51 L58.63 147.17 L58.07 146.92 L58.01 147.02 L58.5 147.36 L58.95 147.79 L59.32 148.3 L59.64 148.84 L59.86 149.48 L60.08 150.17 L60.46 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M72.77 151 L73.04 149.48 L72.78 148.07 L72.24 146.84 L71.62 145.77 L70.88 144.88 L70.14 144.12 L69.38 143.53 L69.31 143.62 L69.98 144.28 L70.61 145.09 L71.14 146.05 L71.59 147.12 L71.91 148.31 L72.19 149.59 L72.65 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M55.45937960175797 149 C55.45937960175797 145 63.45937960175797 144.5 63.95937960175797 148.5 C63.45937960175797 151 55.95937960175797 151 55.45937960175797 149 Z\" fill=\"#8a6a4a\" fill-opacity=\"0.75\" filter=\"url(#bf-wash1)\"/><path d=\"M60.52 146.01 L61 145.12 L61.46 144.29 L61.97 143.54 L62.42 142.77 L63.04 142.2 L63.71 141.73 L64.39 141.34 L65.14 141.07 L65.96 141.06 L65.96 140.94 L65.12 140.81 L64.24 140.83 L63.36 141.08 L62.56 141.59 L61.85 142.26 L61.13 142.97 L60.68 143.91 L60.4 144.93 L60.4 145.99 Z\" fill=\"#8aa67c\" fill-opacity=\"0.85\" filter=\"url(#bf-ink)\"/></g></svg>","sprout":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 160\" width=\"720\" height=\"960\" overflow=\"visible\" role=\"img\" aria-label=\"\"><defs>\n  \n  <filter id=\"bf-wash0\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.06\" numOctaves=\"3\" seed=\"2\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.2\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"19\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"5\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash1\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"31\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"48\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"34\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash2\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"57\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"74\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"60\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash3\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.065\" numOctaves=\"3\" seed=\"83\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"100\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"86\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-salt\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"12\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"4.5\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"40\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.85\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.75\" k2=\"0.4\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"5\" result=\"z\"/>\n    <feColorMatrix in=\"z\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -4.9\" result=\"zone\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.5\" numOctaves=\"2\" seed=\"77\" result=\"sp\"/>\n    <feColorMatrix in=\"sp\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -5.6\" result=\"spots\"/>\n    <feComposite in=\"spots\" in2=\"zone\" operator=\"in\" result=\"holes\"/>\n    <feGaussianBlur in=\"holes\" stdDeviation=\"0.3\" result=\"holesSoft\"/>\n    <feComposite in=\"body\" in2=\"holesSoft\" operator=\"out\" result=\"salted\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.8\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feComponentTransfer in=\"edge\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.6\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"salted\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-pencil\" x=\"-20%\" y=\"-60%\" width=\"140%\" height=\"220%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.95 0.32\" numOctaves=\"2\" seed=\"21\" result=\"t\"/>\n    <feColorMatrix in=\"t\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.45\" result=\"tooth\"/>\n    <feComposite in=\"SourceGraphic\" in2=\"tooth\" operator=\"in\"/>\n  </filter>\n  <filter id=\"bf-ink\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.6\" numOctaves=\"2\" seed=\"5\" result=\"t\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"t\" scale=\"0.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"d\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"1.6\" numOctaves=\"1\" seed=\"8\" result=\"dry\"/>\n    <feColorMatrix in=\"dry\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.25\" result=\"dryA\"/>\n    <feComposite in=\"d\" in2=\"dryA\" operator=\"in\"/>\n  </filter></defs><g class=\"plant-body\"><path d=\"M45.48 149.86 q3.88 -1.12 7.76 -2.15\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M58.1 151.16 q4.15 -1.31 8.31 -2.22\" stroke=\"#c6d08c\" stroke-width=\"1.36\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.69 150.35 q2.8 -0.12 5.61 -0.14\" stroke=\"#8e9deb\" stroke-width=\"1.67\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.94 151.6 q2.79 -0.13 5.58 -0.78\" stroke=\"#c6d08c\" stroke-width=\"1.34\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M55.01 149.72 q5.39 -0.38 10.77 -2.01\" stroke=\"#c6d08c\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M40.31 150.95 q3.96 -1.02 7.93 -1.8\" stroke=\"#8e9deb\" stroke-width=\"1.52\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M54.51 149.54 q4.01 -0.52 8.02 -2.05\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M69.46 150.03 q4.94 -0.64 9.88 -1.09\" stroke=\"#c6d08c\" stroke-width=\"1.46\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M70.39 151.01 L70.81 149.84 L71.09 148.79 L71.56 147.87 L72.09 147.01 L72.73 146.24 L73.44 145.56 L74.24 145.03 L74.18 144.93 L73.32 145.38 L72.45 145.93 L71.65 146.64 L70.94 147.5 L70.43 148.54 L70.08 149.7 L70.27 150.99 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M60.58 151 L60.81 150.05 L60.63 149.2 L60.23 148.51 L59.76 147.93 L59.2 147.51 L58.63 147.17 L58.07 146.92 L58.01 147.02 L58.5 147.36 L58.95 147.79 L59.32 148.3 L59.64 148.84 L59.86 149.48 L60.08 150.17 L60.46 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M72.77 151 L73.04 149.48 L72.78 148.07 L72.24 146.84 L71.62 145.77 L70.88 144.88 L70.14 144.12 L69.38 143.53 L69.31 143.62 L69.98 144.28 L70.61 145.09 L71.14 146.05 L71.59 147.12 L71.91 148.31 L72.19 149.59 L72.65 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M59.46 134.3 C55.44 135.47 50.39 133.47 48.88 128.65 C53.64 128.65 58.79 130.48 59.46 134.3 Z\" fill=\"#c6d08c\" fill-opacity=\"0.7\" filter=\"url(#bf-wash1)\"/><path d=\"M59.46 133.3 C60.67 128.94 65.48 125.76 70.6 127.04 C67.92 131.4 63.28 134.88 59.46 133.3 Z\" fill=\"#c6d08c\" fill-opacity=\"0.7\" filter=\"url(#bf-wash1)\"/><path d=\"M60.5 150.02 L61.06 149.35 L60.9 148.66 L60.98 147.97 L61.09 147.29 L61.07 146.62 L60.94 145.96 L60.91 145.3 L60.95 144.64 L60.85 143.99 L60.92 143.33 L60.86 142.69 L60.76 142.05 L60.8 141.4 L60.77 140.76 L60.67 140.13 L60.57 139.49 L60.52 138.85 L60.43 138.22 L60.43 137.58 L60.55 136.93 L60.4 136.29 L60.39 135.64 L60.34 134.99 L60.37 134.33 L60.47 133.67 L60.11 133 L59.96 132.32 L58.96 132.29 L58.77 132.98 L58.4 133.66 L58.5 134.35 L58.54 135.02 L58.53 135.69 L58.56 136.36 L58.47 137.02 L58.65 137.67 L58.72 138.32 L58.72 138.97 L58.75 139.61 L58.74 140.26 L58.72 140.9 L58.78 141.54 L58.91 142.17 L58.89 142.81 L58.91 143.45 L59.05 144.08 L59.02 144.73 L59.12 145.36 L59.13 146.01 L59.03 146.66 L59.02 147.31 L59.14 147.96 L59.19 148.62 L59 149.28 L59.5 149.98 Z\" fill=\"#9fb293\" fill-opacity=\"0.55\" filter=\"url(#bf-ink)\"/><path d=\"M60.44 149.32 L60.59 148.64 L60.68 147.97 L60.71 147.3 L60.72 146.63 L60.7 145.97 L60.69 145.32 L60.5 144.67 L60.36 144.03 L60.24 144.04 L60.17 144.69 L60.03 145.34 L60.07 145.99 L60.07 146.64 L60.1 147.3 L60.13 147.96 L60.21 148.63 L60.32 149.31 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.68\" filter=\"url(#bf-ink)\"/><path d=\"M60.16 140.83 L60.22 140.18 L60.24 139.54 L60.24 138.89 L60.19 138.25 L60.22 137.61 L60.15 136.96 L60.11 136.31 L60.12 135.66 L60.02 135 L59.92 134.34 L59.84 133.67 L59.72 133.67 L59.65 134.34 L59.56 135.01 L59.5 135.67 L59.55 136.33 L59.57 136.99 L59.56 137.64 L59.66 138.28 L59.69 138.93 L59.77 139.57 L59.88 140.21 L60.04 140.84 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.52\" filter=\"url(#bf-ink)\"/></g></svg>","bud":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 160\" width=\"720\" height=\"960\" overflow=\"visible\" role=\"img\" aria-label=\"\"><defs>\n  \n  <filter id=\"bf-wash0\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.06\" numOctaves=\"3\" seed=\"2\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.2\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"19\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"5\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash1\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"31\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"48\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"34\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash2\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"57\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"74\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"60\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash3\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.065\" numOctaves=\"3\" seed=\"83\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"100\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"86\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-salt\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"12\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"4.5\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"40\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.85\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.75\" k2=\"0.4\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"5\" result=\"z\"/>\n    <feColorMatrix in=\"z\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -4.9\" result=\"zone\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.5\" numOctaves=\"2\" seed=\"77\" result=\"sp\"/>\n    <feColorMatrix in=\"sp\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -5.6\" result=\"spots\"/>\n    <feComposite in=\"spots\" in2=\"zone\" operator=\"in\" result=\"holes\"/>\n    <feGaussianBlur in=\"holes\" stdDeviation=\"0.3\" result=\"holesSoft\"/>\n    <feComposite in=\"body\" in2=\"holesSoft\" operator=\"out\" result=\"salted\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.8\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feComponentTransfer in=\"edge\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.6\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"salted\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-pencil\" x=\"-20%\" y=\"-60%\" width=\"140%\" height=\"220%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.95 0.32\" numOctaves=\"2\" seed=\"21\" result=\"t\"/>\n    <feColorMatrix in=\"t\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.45\" result=\"tooth\"/>\n    <feComposite in=\"SourceGraphic\" in2=\"tooth\" operator=\"in\"/>\n  </filter>\n  <filter id=\"bf-ink\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.6\" numOctaves=\"2\" seed=\"5\" result=\"t\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"t\" scale=\"0.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"d\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"1.6\" numOctaves=\"1\" seed=\"8\" result=\"dry\"/>\n    <feColorMatrix in=\"dry\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.25\" result=\"dryA\"/>\n    <feComposite in=\"d\" in2=\"dryA\" operator=\"in\"/>\n  </filter></defs><g class=\"plant-body\"><path d=\"M45.48 149.86 q3.88 -1.12 7.76 -2.15\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M58.1 151.16 q4.15 -1.31 8.31 -2.22\" stroke=\"#c6d08c\" stroke-width=\"1.36\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.69 150.35 q2.8 -0.12 5.61 -0.14\" stroke=\"#8e9deb\" stroke-width=\"1.67\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.94 151.6 q2.79 -0.13 5.58 -0.78\" stroke=\"#c6d08c\" stroke-width=\"1.34\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M55.01 149.72 q5.39 -0.38 10.77 -2.01\" stroke=\"#c6d08c\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M40.31 150.95 q3.96 -1.02 7.93 -1.8\" stroke=\"#8e9deb\" stroke-width=\"1.52\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M54.51 149.54 q4.01 -0.52 8.02 -2.05\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M69.46 150.03 q4.94 -0.64 9.88 -1.09\" stroke=\"#c6d08c\" stroke-width=\"1.46\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M70.39 151.01 L70.81 149.84 L71.09 148.79 L71.56 147.87 L72.09 147.01 L72.73 146.24 L73.44 145.56 L74.24 145.03 L74.18 144.93 L73.32 145.38 L72.45 145.93 L71.65 146.64 L70.94 147.5 L70.43 148.54 L70.08 149.7 L70.27 150.99 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M60.58 151 L60.81 150.05 L60.63 149.2 L60.23 148.51 L59.76 147.93 L59.2 147.51 L58.63 147.17 L58.07 146.92 L58.01 147.02 L58.5 147.36 L58.95 147.79 L59.32 148.3 L59.64 148.84 L59.86 149.48 L60.08 150.17 L60.46 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M72.77 151 L73.04 149.48 L72.78 148.07 L72.24 146.84 L71.62 145.77 L70.88 144.88 L70.14 144.12 L69.38 143.53 L69.31 143.62 L69.98 144.28 L70.61 145.09 L71.14 146.05 L71.59 147.12 L71.91 148.31 L72.19 149.59 L72.65 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M60.56 132.22 L59.42 131.09 L58.18 130.29 L57 129.59 L55.79 129.19 L54.67 128.91 L53.59 128.89 L52.57 129.21 L52.6 129.33 L53.62 129.14 L54.61 129.24 L55.62 129.61 L56.63 130.27 L57.77 130.96 L59 131.75 L60.49 132.32 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.56 132.22 L59.43 130.76 L58.21 129.51 L57 128.42 L55.83 127.5 L54.7 126.78 L53.59 126.35 L52.55 126.21 L52.53 126.33 L53.54 126.53 L54.52 127.08 L55.53 127.87 L56.59 128.87 L57.71 130.03 L58.97 131.22 L60.48 132.31 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.57 132.24 L59.82 130.37 L58.84 128.74 L57.91 127.2 L57.01 125.81 L56.1 124.67 L55.21 123.79 L54.38 123.22 L54.31 123.32 L55.07 123.95 L55.8 124.91 L56.54 126.13 L57.36 127.53 L58.24 129.08 L59.18 130.75 L60.47 132.3 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.08 119.49 L61.73 118.92 L63.09 118.06 L64.41 117.41 L65.62 116.85 L66.76 116.41 L67.91 116.28 L69.07 116.49 L69.09 116.38 L67.92 116.08 L66.71 116.07 L65.43 116.28 L64.12 116.79 L62.8 117.52 L61.36 118.26 L60.02 119.38 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.09 119.47 L61.37 118.37 L62.4 117.17 L63.32 116.05 L64.12 115.03 L64.93 114.26 L65.7 113.73 L66.5 113.49 L66.48 113.38 L65.61 113.49 L64.7 113.94 L63.78 114.68 L62.79 115.58 L61.83 116.7 L60.86 117.95 L60 119.4 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.09 119.48 L61.83 117.93 L63.28 116.27 L64.64 114.72 L65.95 113.35 L67.11 112.09 L68.28 111.13 L69.46 110.49 L69.4 110.38 L68.16 110.94 L66.88 111.82 L65.52 112.92 L64.22 114.33 L62.83 115.88 L61.38 117.53 L60 119.39 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M59.7 110.83 L58.47 109.75 L57.19 108.94 L55.97 108.21 L54.72 107.8 L53.56 107.51 L52.43 107.52 L51.35 107.83 L51.38 107.94 L52.45 107.74 L53.49 107.88 L54.56 108.23 L55.62 108.89 L56.83 109.55 L58.12 110.32 L59.64 110.94 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M59.72 110.85 L58.89 109.36 L57.86 108.14 L56.86 107.05 L55.89 106.11 L54.95 105.38 L54.01 104.96 L53.14 104.83 L53.12 104.94 L53.93 105.17 L54.71 105.72 L55.52 106.49 L56.38 107.48 L57.29 108.62 L58.29 109.86 L59.63 110.92 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M59.72 110.85 L58.54 108.98 L57.25 107.33 L56.02 105.78 L54.81 104.42 L53.62 103.28 L52.46 102.41 L51.36 101.83 L51.3 101.94 L52.35 102.57 L53.37 103.54 L54.42 104.76 L55.54 106.17 L56.75 107.72 L58.04 109.38 L59.62 110.92 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.5 150.04 L61.11 147.78 L61.36 145.51 L61.29 143.25 L61.43 141.02 L61.58 138.81 L61.59 136.61 L61.46 134.42 L61.42 132.25 L61.44 130.09 L61.31 127.94 L61.34 125.79 L61.23 123.65 L61.07 121.52 L61.06 119.39 L60.97 117.26 L60.82 115.13 L60.67 112.99 L60.57 110.85 L60.45 108.71 L60.43 106.55 L60.53 104.38 L60.39 102.2 L60.4 100.01 L60.38 97.8 L60.47 95.57 L60.32 93.31 L60.24 91.03 L59.24 90.97 L58.92 93.25 L58.6 95.51 L58.59 97.77 L58.53 100 L58.54 102.21 L58.45 104.41 L58.64 106.59 L58.74 108.76 L58.77 110.92 L58.85 113.07 L58.88 115.21 L58.92 117.35 L59.04 119.48 L59.22 121.61 L59.25 123.74 L59.32 125.87 L59.51 128 L59.51 130.14 L59.63 132.28 L59.65 134.44 L59.54 136.6 L59.51 138.78 L59.59 140.97 L59.58 143.18 L59.29 145.4 L59.26 147.65 L59.5 149.96 Z\" fill=\"#9fb293\" fill-opacity=\"0.55\" filter=\"url(#bf-ink)\"/><path d=\"M60.59 147.72 L60.88 145.47 L61.03 143.23 L61.13 141 L61.2 138.8 L61.24 136.61 L61.22 134.43 L61.2 132.26 L61.06 130.11 L60.89 127.97 L60.74 125.83 L60.62 125.83 L60.62 127.97 L60.59 130.12 L60.55 132.27 L60.59 134.43 L60.59 136.61 L60.59 138.79 L60.58 140.99 L60.54 143.21 L60.47 145.45 L60.47 147.71 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.54\" filter=\"url(#bf-ink)\"/><path d=\"M60.26 115.17 L60.31 113.02 L60.3 110.87 L60.21 108.72 L60.21 106.56 L60.13 104.39 L60 102.21 L59.87 100 L59.75 100 L59.64 102.21 L59.55 104.4 L59.56 106.58 L59.68 108.74 L59.75 110.9 L59.9 113.04 L60.14 115.17 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.65\" filter=\"url(#bf-ink)\"/><g transform=\"translate(59.74 88) scale(1.3) translate(-59.74 -88)\"><circle cx=\"59.73855240410194\" cy=\"88\" r=\"3.6\" fill=\"#8aa67c\" fill-opacity=\"0.85\" filter=\"url(#bf-wash1)\"/><path d=\"M57.73855240410194 86 c1 -3 3 -3 4 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.85\" filter=\"url(#bf-wash1)\"/><path d=\"M56.18 88.02 L56.54 89.27 L57.42 90.26 L58.65 90.87 L60.01 91.04 L61.35 90.85 L62.49 90.15 L63.29 89.04 L63.19 88.96 L62.32 89.94 L61.22 90.43 L60.01 90.58 L58.82 90.33 L57.74 89.81 L56.87 89.05 L56.29 87.98 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/></g></g></svg>","bloom":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 160\" width=\"720\" height=\"960\" overflow=\"visible\" role=\"img\" aria-label=\"\"><defs>\n  \n  <filter id=\"bf-wash0\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.06\" numOctaves=\"3\" seed=\"2\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.2\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"19\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"5\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash1\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"31\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"48\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"34\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash2\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"57\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"74\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"60\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-wash3\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.065\" numOctaves=\"3\" seed=\"83\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"100\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.65\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.5\" k2=\"0.62\" k3=\"0\" k4=\"0\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.75\" numOctaves=\"2\" seed=\"86\" result=\"g\"/>\n    <feColorMatrix in=\"g\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2\" result=\"tooth\"/>\n    <feComposite in=\"body\" in2=\"tooth\" operator=\"arithmetic\" k1=\"0.35\" k2=\"0.78\" k3=\"0\" k4=\"0\" result=\"grainy\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.7\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feGaussianBlur in=\"edge\" stdDeviation=\"0.3\" result=\"edgeSoft\"/>\n    <feComponentTransfer in=\"edgeSoft\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.75\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"grainy\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-salt\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" color-interpolation-filters=\"sRGB\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.05\" numOctaves=\"3\" seed=\"12\" result=\"warp\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"warp\" scale=\"4.5\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"shape\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.07\" numOctaves=\"3\" seed=\"40\" result=\"n2\"/>\n    <feColorMatrix in=\"n2\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.85\" result=\"mottle\"/>\n    <feComposite in=\"shape\" in2=\"mottle\" operator=\"arithmetic\" k1=\"0.75\" k2=\"0.4\" result=\"body\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"5\" result=\"z\"/>\n    <feColorMatrix in=\"z\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -4.9\" result=\"zone\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.5\" numOctaves=\"2\" seed=\"77\" result=\"sp\"/>\n    <feColorMatrix in=\"sp\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -5.6\" result=\"spots\"/>\n    <feComposite in=\"spots\" in2=\"zone\" operator=\"in\" result=\"holes\"/>\n    <feGaussianBlur in=\"holes\" stdDeviation=\"0.3\" result=\"holesSoft\"/>\n    <feComposite in=\"body\" in2=\"holesSoft\" operator=\"out\" result=\"salted\"/>\n    <feMorphology in=\"shape\" operator=\"erode\" radius=\"0.8\" result=\"core\"/>\n    <feComposite in=\"shape\" in2=\"core\" operator=\"out\" result=\"edge\"/>\n    <feComponentTransfer in=\"edge\" result=\"rim\"><feFuncA type=\"linear\" slope=\"0.6\"/></feComponentTransfer>\n    <feMerge><feMergeNode in=\"salted\"/><feMergeNode in=\"rim\"/></feMerge>\n  </filter>\n  <filter id=\"bf-pencil\" x=\"-20%\" y=\"-60%\" width=\"140%\" height=\"220%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.95 0.32\" numOctaves=\"2\" seed=\"21\" result=\"t\"/>\n    <feColorMatrix in=\"t\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.45\" result=\"tooth\"/>\n    <feComposite in=\"SourceGraphic\" in2=\"tooth\" operator=\"in\"/>\n  </filter>\n  <filter id=\"bf-ink\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.6\" numOctaves=\"2\" seed=\"5\" result=\"t\"/>\n    <feDisplacementMap in=\"SourceGraphic\" in2=\"t\" scale=\"0.6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"d\"/>\n    <feTurbulence type=\"fractalNoise\" baseFrequency=\"1.6\" numOctaves=\"1\" seed=\"8\" result=\"dry\"/>\n    <feColorMatrix in=\"dry\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.25\" result=\"dryA\"/>\n    <feComposite in=\"d\" in2=\"dryA\" operator=\"in\"/>\n  </filter></defs><g class=\"plant-body\"><path d=\"M45.48 149.86 q3.88 -1.12 7.76 -2.15\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M58.1 151.16 q4.15 -1.31 8.31 -2.22\" stroke=\"#c6d08c\" stroke-width=\"1.36\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.69 150.35 q2.8 -0.12 5.61 -0.14\" stroke=\"#8e9deb\" stroke-width=\"1.67\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M48.94 151.6 q2.79 -0.13 5.58 -0.78\" stroke=\"#c6d08c\" stroke-width=\"1.34\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M55.01 149.72 q5.39 -0.38 10.77 -2.01\" stroke=\"#c6d08c\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M40.31 150.95 q3.96 -1.02 7.93 -1.8\" stroke=\"#8e9deb\" stroke-width=\"1.52\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M54.51 149.54 q4.01 -0.52 8.02 -2.05\" stroke=\"#c6d08c\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M69.46 150.03 q4.94 -0.64 9.88 -1.09\" stroke=\"#c6d08c\" stroke-width=\"1.46\" stroke-linecap=\"round\" fill=\"none\" stroke-opacity=\"0.7\" filter=\"url(#bf-pencil)\"/><path d=\"M70.39 151.01 L70.81 149.84 L71.09 148.79 L71.56 147.87 L72.09 147.01 L72.73 146.24 L73.44 145.56 L74.24 145.03 L74.18 144.93 L73.32 145.38 L72.45 145.93 L71.65 146.64 L70.94 147.5 L70.43 148.54 L70.08 149.7 L70.27 150.99 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M60.58 151 L60.81 150.05 L60.63 149.2 L60.23 148.51 L59.76 147.93 L59.2 147.51 L58.63 147.17 L58.07 146.92 L58.01 147.02 L58.5 147.36 L58.95 147.79 L59.32 148.3 L59.64 148.84 L59.86 149.48 L60.08 150.17 L60.46 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M72.77 151 L73.04 149.48 L72.78 148.07 L72.24 146.84 L71.62 145.77 L70.88 144.88 L70.14 144.12 L69.38 143.53 L69.31 143.62 L69.98 144.28 L70.61 145.09 L71.14 146.05 L71.59 147.12 L71.91 148.31 L72.19 149.59 L72.65 151 Z\" fill=\"#8aa67c\" fill-opacity=\"0.5\" filter=\"url(#bf-ink)\"/><path d=\"M60.56 128.61 L59.42 127.49 L58.18 126.68 L57 125.99 L55.79 125.58 L54.67 125.31 L53.59 125.28 L52.57 125.6 L52.6 125.72 L53.62 125.53 L54.61 125.63 L55.62 126.01 L56.63 126.67 L57.77 127.35 L59 128.14 L60.49 128.71 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.56 128.62 L59.43 127.15 L58.21 125.9 L57 124.81 L55.83 123.89 L54.7 123.18 L53.59 122.75 L52.55 122.6 L52.53 122.72 L53.54 122.93 L54.52 123.48 L55.53 124.27 L56.59 125.27 L57.71 126.42 L58.97 127.62 L60.48 128.7 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.57 128.63 L59.82 126.77 L58.84 125.13 L57.91 123.59 L57.01 122.21 L56.1 121.07 L55.21 120.19 L54.38 119.61 L54.31 119.71 L55.07 120.34 L55.8 121.3 L56.54 122.52 L57.36 123.92 L58.24 125.48 L59.18 127.15 L60.47 128.69 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.08 113.27 L61.73 112.7 L63.09 111.84 L64.41 111.19 L65.62 110.64 L66.76 110.2 L67.91 110.06 L69.07 110.28 L69.09 110.16 L67.92 109.87 L66.71 109.86 L65.43 110.06 L64.12 110.57 L62.8 111.3 L61.36 112.04 L60.02 113.17 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.09 113.26 L61.37 112.15 L62.4 110.95 L63.32 109.83 L64.12 108.81 L64.93 108.04 L65.7 107.51 L66.5 107.28 L66.48 107.16 L65.61 107.28 L64.7 107.72 L63.78 108.46 L62.79 109.36 L61.83 110.48 L60.86 111.73 L60 113.18 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.09 113.26 L61.83 111.71 L63.28 110.06 L64.64 108.51 L65.95 107.14 L67.11 105.88 L68.28 104.92 L69.46 104.27 L69.4 104.16 L68.16 104.72 L66.88 105.6 L65.52 106.71 L64.22 108.12 L62.83 109.66 L61.38 111.31 L60 113.18 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M59.7 102.88 L58.47 101.79 L57.19 100.98 L55.97 100.26 L54.72 99.85 L53.56 99.55 L52.43 99.57 L51.35 99.87 L51.38 99.99 L52.45 99.78 L53.49 99.92 L54.56 100.27 L55.62 100.93 L56.83 101.59 L58.12 102.37 L59.64 102.98 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M59.72 102.89 L58.89 101.4 L57.86 100.19 L56.86 99.09 L55.89 98.16 L54.95 97.43 L54.01 97 L53.14 96.87 L53.12 96.99 L53.93 97.21 L54.71 97.76 L55.52 98.54 L56.38 99.53 L57.29 100.67 L58.29 101.9 L59.63 102.97 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M59.72 102.89 L58.54 101.02 L57.25 99.38 L56.02 97.83 L54.81 96.46 L53.62 95.32 L52.46 94.45 L51.36 93.88 L51.3 93.98 L52.35 94.61 L53.37 95.58 L54.42 96.8 L55.54 98.22 L56.75 99.77 L58.04 101.42 L59.62 102.97 Z\" fill=\"#8aa67c\" fill-opacity=\"0.75\" filter=\"url(#bf-ink)\"/><path d=\"M60.5 150.03 L61.11 147.31 L61.36 144.58 L61.29 141.87 L61.43 139.19 L61.58 136.53 L61.59 133.88 L61.46 131.26 L61.42 128.65 L61.44 126.05 L61.31 123.46 L61.34 120.88 L61.23 118.31 L61.07 115.75 L61.06 113.18 L60.97 110.61 L60.82 108.05 L60.67 105.48 L60.57 102.9 L60.45 100.32 L60.43 97.72 L60.53 95.1 L60.39 92.48 L60.4 89.84 L60.38 87.17 L60.47 84.49 L60.33 81.77 L60.24 79.02 L59.24 78.98 L58.92 81.72 L58.6 84.44 L58.59 87.15 L58.53 89.83 L58.54 92.49 L58.45 95.13 L58.64 97.75 L58.74 100.36 L58.77 102.96 L58.85 105.54 L58.88 108.12 L58.92 110.69 L59.04 113.26 L59.22 115.82 L59.25 118.38 L59.32 120.95 L59.51 123.51 L59.51 126.09 L59.63 128.68 L59.65 131.27 L59.54 133.88 L59.51 136.5 L59.59 139.15 L59.58 141.81 L59.29 144.49 L59.26 147.2 L59.5 149.97 Z\" fill=\"#9fb293\" fill-opacity=\"0.55\" filter=\"url(#bf-ink)\"/><path d=\"M60.59 147.26 L60.88 144.54 L61.03 141.85 L61.13 139.17 L61.2 136.52 L61.24 133.88 L61.22 131.26 L61.2 128.66 L61.06 126.07 L60.89 123.49 L60.74 120.91 L60.62 120.92 L60.62 123.49 L60.59 126.08 L60.55 128.67 L60.59 131.27 L60.59 133.88 L60.59 136.51 L60.58 139.16 L60.54 141.83 L60.47 144.52 L60.47 147.25 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.54\" filter=\"url(#bf-ink)\"/><path d=\"M60.26 108.08 L60.31 105.5 L60.3 102.92 L60.21 100.33 L60.21 97.73 L60.13 95.11 L60 92.48 L59.87 89.83 L59.75 89.83 L59.64 92.49 L59.55 95.12 L59.56 97.74 L59.68 100.35 L59.75 102.94 L59.9 105.52 L60.14 108.09 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.65\" filter=\"url(#bf-ink)\"/><g transform=\"translate(59.74 76) scale(1.45) translate(-59.74 -76)\"><g transform=\"translate(59.73855240410194 76) scale(1 0.8) translate(-59.73855240410194 -76)\"><path d=\"M0 0 C-2.37 -2.02 -4.75 -9.26 -2.86 -16.16 L-1.14 -15.15 L0 -16.84 L1.14 -15.15 L2.86 -16.16 C5.65 -9.26 2.83 -2.02 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(36.8)\"/><path d=\"M0 0 C-1.64 -0.76 -3.28 -3.5 -0.61 -6.12 Q0 -6.63 0.61 -6.05 C3.52 -3.5 1.76 -0.76 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(36.8)\"/><path d=\"M0 0 C-2.74 -2.03 -5.49 -9.31 -2.86 -16.25 L-1.14 -15.23 L0 -16.93 L1.14 -15.23 L2.86 -16.25 C4.91 -9.31 2.46 -2.03 0 0 Z\" fill=\"#f5c9d6\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(83.43)\"/><path d=\"M0 0 C-1.45 -0.77 -2.89 -3.55 -0.61 -6.19 Q0 -6.71 0.61 -6.13 C3.91 -3.55 1.95 -0.77 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(83.43)\"/><path d=\"M0 0 C-2.36 -1.89 -4.73 -8.64 -2.86 -15.09 L-1.14 -14.14 L0 -15.72 L1.14 -14.14 L2.86 -15.09 C5.67 -8.64 2.84 -1.89 0 0 Z\" fill=\"#f5c9d6\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(119.82)\"/><path d=\"M0 0 C-1.76 -0.73 -3.52 -3.36 -0.61 -5.87 Q0 -6.35 0.61 -5.8 C3.28 -3.36 1.64 -0.73 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(119.82)\"/><path d=\"M0 0 C-2.89 -1.73 -5.78 -7.94 -2.86 -13.87 L-1.14 -13 L0 -14.44 L1.14 -13 L2.86 -13.87 C4.62 -7.94 2.31 -1.73 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(169.67)\"/><path d=\"M0 0 C-1.62 -0.94 -3.25 -4.29 -0.61 -7.48 Q0 -8.11 0.61 -7.41 C3.55 -4.29 1.78 -0.94 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(169.67)\"/><path d=\"M0 0 C-2.38 -1.78 -4.77 -8.16 -2.86 -14.24 L-1.14 -13.35 L0 -14.84 L1.14 -13.35 L2.86 -14.24 C5.63 -8.16 2.82 -1.78 0 0 Z\" fill=\"#f5c9d6\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(207.19)\"/><path d=\"M0 0 C-1.9 -0.81 -3.81 -3.69 -0.61 -6.45 Q0 -6.99 0.61 -6.38 C2.99 -3.69 1.5 -0.81 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(207.19)\"/><path d=\"M0 0 C-2.62 -1.9 -5.23 -8.7 -2.86 -15.19 L-1.14 -14.24 L0 -15.82 L1.14 -14.24 L2.86 -15.19 C5.17 -8.7 2.58 -1.9 0 0 Z\" fill=\"#f5c9d6\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(254.85)\"/><path d=\"M0 0 C-1.66 -0.72 -3.31 -3.3 -0.61 -5.76 Q0 -6.24 0.61 -5.7 C3.49 -3.3 1.74 -0.72 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(254.85)\"/><path d=\"M0 0 C-2.47 -1.95 -4.93 -8.96 -2.86 -15.63 L-1.14 -14.65 L0 -16.28 L1.14 -14.65 L2.86 -15.63 C5.47 -8.96 2.73 -1.95 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(299.65)\"/><path d=\"M0 0 C-1.81 -0.92 -3.62 -4.22 -0.61 -7.37 Q0 -7.98 0.61 -7.29 C3.18 -4.22 1.59 -0.92 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(299.65)\"/><path d=\"M0 0 C-2.86 -1.87 -5.71 -8.59 -2.86 -14.99 L-1.14 -14.06 L0 -15.62 L1.14 -14.06 L2.86 -14.99 C4.69 -8.59 2.34 -1.87 0 0 Z\" fill=\"#f5c9d6\" fill-opacity=\"0.72\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(349.62)\"/><path d=\"M0 0 C-1.55 -0.78 -3.09 -3.57 -0.61 -6.23 Q0 -6.75 0.61 -6.17 C3.71 -3.57 1.85 -0.78 0 0 Z\" fill=\"#ec9ab3\" fill-opacity=\"0.55\" filter=\"url(#bf-wash1)\" transform=\"translate(59.74 76) rotate(349.62)\"/></g><path d=\"M65.77 83.2 L66.23 83.29 L66.7 83.33 L67.16 83.37 L67.6 83.36 L68.03 83.31 L68.45 83.29 L68.83 83.17 L69.18 83.08 L69.5 82.97 L69.75 82.76 L69.93 82.57 L69.87 82.46 L69.62 82.5 L69.34 82.49 L69.04 82.57 L68.72 82.65 L68.35 82.68 L67.96 82.77 L67.55 82.82 L67.13 82.88 L66.69 82.95 L66.24 83 L65.78 83.08 Z\" fill=\"#1e2a5a\" fill-opacity=\"0.6\" filter=\"url(#bf-ink)\"/><ellipse cx=\"58.81\" cy=\"75.17\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 58.81 75.17)\" fill=\"#c98b45\" fill-opacity=\"0.95\"/><ellipse cx=\"59.18\" cy=\"76.95\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 59.18 76.95)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"58.97\" cy=\"77\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 58.97 77)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"61.14\" cy=\"75.95\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 61.14 75.95)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"59.77\" cy=\"76.11\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 59.77 76.11)\" fill=\"#c98b45\" fill-opacity=\"0.95\"/><ellipse cx=\"60.24\" cy=\"75.72\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 60.24 75.72)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"59.5\" cy=\"77.02\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 59.5 77.02)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"58.87\" cy=\"76.79\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 58.87 76.79)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"59.49\" cy=\"76.46\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 59.49 76.46)\" fill=\"#c98b45\" fill-opacity=\"0.95\"/><ellipse cx=\"60.08\" cy=\"74.22\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 60.08 74.22)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"58.35\" cy=\"77.83\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 58.35 77.83)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"59.6\" cy=\"76.09\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 59.6 76.09)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/><ellipse cx=\"59.45\" cy=\"77.08\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 59.45 77.08)\" fill=\"#c98b45\" fill-opacity=\"0.95\"/><ellipse cx=\"58.23\" cy=\"75.2\" rx=\"0.6\" ry=\"0.6\" transform=\"rotate(0 58.23 75.2)\" fill=\"#efc25c\" fill-opacity=\"0.95\"/></g></g></svg>"};
+</script>
+<script>
+(() => {
+"use strict";
+const W = 1920, H = 1080;
+// the story runs on its own clock; OFF seconds of "where ideas come from" play before story time 0
+const OFF = 3.4, END = 48, DUR = END + OFF;
+const REC = location.hash === "#record";
+const Q = new URLSearchParams(location.search);
+const C = {
+  paper: "#f5efe4", card: "#fbf8f2", ink: "#1e2a5a", ink2: "#4a5280", muted: "#6c6886", line: "#e2d8c8",
+  cobalt: "#3155c9", peri: "#aab6ee", periSoft: "#dfe4fa", blush: "#efa8c0", blushSoft: "#f4d2de",
+  butter: "#f2c45a", leaf: "#5e8f62", seed: "#8a6a4a", night: "#141c40", night2: "#2b3a78"
+};
+const F = {
+  display: '"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif',
+  sans: '"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  hand: 'Gaegu, "Comic Neue", "Comic Sans MS", cursive',
+  mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace'
+};
+
+/* ---------- timeline (seconds) ---------- */
+const TL = {
+  wind: 6.6, windGap: .62, windDur: 1.6,
+  hush: 13.4, pull: 16.0,
+  chatIn: 17.6, type0: 18.5, type1: 20.0, chip: 20.3, zoomIn: 20.6, zoomOut: 24.4, mcpDone: 22.8, reply: 24.8,
+  phoneIn: 27.0, voice: 28.0, steps: 30.0, dusk: 32.4, lock: 32.8, notif: 34.0,
+  garden: 36.9, seed: 38.0, water: [39.0, 40.2, 41.4],
+  word: 42.4, pen0: 43.9, pen1: 45.6, tagline: 46.0
+};
+
+/* ---------- math ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const esin = k => -(Math.cos(Math.PI * k) - 1) / 2;
+const eo = k => 1 - Math.pow(1 - k, 3);
+const back = k => { const c1 = 1.9, c3 = c1 + 1; return k <= 0 ? 0 : 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const smooth = k => k * k * (3 - 2 * k);
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const hexRGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function mix(a, b, k) { const x = hexRGB(a), y = hexRGB(b); return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], k))).join(",")})`; }
+function mixHex(a, b, k) { const x = hexRGB(a), y = hexRGB(b); return "#" + x.map((v, i) => Math.round(lerp(v, y[i], k)).toString(16).padStart(2, "0")).join(""); }
+function rgba(h, a) { const x = hexRGB(h); return `rgba(${x[0]},${x[1]},${x[2]},${a})`; }
+function keyed(keys, t, ease = esin) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [t0, v0] = keys[i - 1], [t1, v1] = keys[i]; return lerp(v0, v1, ease((t - t0) / (t1 - t0))); }
+  return keys[keys.length - 1][1];
+}
+
+/* ---------- canvas + camera ---------- */
+const cv = document.getElementById("stage"), ctx = cv.getContext("2d");
+let S = 1, OX = 0, OY = 0;
+function resize() {
+  const dpr = REC ? 1 : Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+  S = Math.min(cv.width / W, cv.height / H); OX = (cv.width - W * S) / 2; OY = (cv.height - H * S) / 2;
+  if (!playing) render(T);
+}
+// the pan the thread follows (no zooms)
+const PANX = [[0, 960], [16.4, 960], [18.3, 2400], [26.3, 2400], [27.9, 4000], [36.0, 4000], [37.6, 5600], [TL.word, 5600], [43.8, 5990]];
+// the camera: the pan plus a push-in on the MCP tool call
+const CAMX = [[0, 960], [16.4, 960], [18.3, 2400], [TL.zoomIn, 2400], [21.6, 2306], [TL.zoomOut, 2306], [25.3, 2400], [26.3, 2400], [27.9, 4000], [36.0, 4000], [37.6, 5600], [TL.word, 5600], [43.8, 5990]];
+const CAMY = [[0, 540], [TL.zoomIn, 540], [21.6, 600], [TL.zoomOut, 600], [25.3, 540], [TL.word, 540], [43.8, 600]];
+const ZOOM = [[0, 1], [TL.zoomIn, 1], [21.6, 1.45], [TL.zoomOut, 1.45], [25.3, 1], [TL.word, 1], [43.8, .97]];
+let cam = { x: 960, y: 540, z: 1 };
+function setCam(t) { cam = { x: keyed(CAMX, t), y: keyed(CAMY, t), z: keyed(ZOOM, t), pan: keyed(PANX, t) }; }
+function worldT() { ctx.setTransform(S * cam.z, 0, 0, S * cam.z, OX + S * (960 - cam.x * cam.z), OY + S * (540 - cam.y * cam.z)); }
+function screenT() { ctx.setTransform(S, 0, 0, S, OX, OY); }
+const toScreen = (x, y) => [(x - cam.x) * cam.z + 960, (y - cam.y) * cam.z + 540];
+
+/* ---------- text helpers ---------- */
+function font(w, px, fam) { ctx.font = `${w} ${px}px ${fam}`; }
+function wrap(text, maxW) {
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words) { const test = line ? line + " " + w : w; if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test; }
+  if (line) lines.push(line); return lines;
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function strokePts(pts) { if (pts.length < 2) return; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); }
+
+/* ---------- Bloom app icon (from app/src/app/icon.svg) ---------- */
+const ICON = {
+  stem: new Path2D("M30 56 C30 44 32 34 38 22"),
+  leaf: new Path2D("M30 50 C22 48 16 42 17 34 C25 37 29 42 30 50 Z"),
+  p1: new Path2D("M37 26 Q42 40 47 26 Q42 22 37 26 Z"),
+  p2: new Path2D("M28 18 Q33 32 38 18 Q33 14 28 18 Z")
+};
+function drawIcon(x, y, size) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(size / 64, size / 64);
+  rr(0, 0, 64, 64, 14); ctx.fillStyle = C.cobalt; ctx.fill();
+  ctx.strokeStyle = "#CFE6C4"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.stroke(ICON.stem);
+  ctx.fillStyle = C.leaf; ctx.fill(ICON.leaf);
+  for (const p of [ICON.p1, ICON.p2]) { ctx.save(); ctx.translate(1.5, 1.5); ctx.fillStyle = C.blush; ctx.fill(p); ctx.restore(); ctx.fillStyle = "#F7F1E6"; ctx.fill(p); }
+  ctx.restore();
+}
+
+/* ---------- the app's cosmos, as images ---------- */
+const STAGES = ["seed", "sprout", "bud", "bloom"], PLANT = {};
+const plantsReady = Promise.all(STAGES.map(st => new Promise(res => {
+  const im = new Image(); im.onload = () => { PLANT[st] = im; res(); }; im.onerror = res;
+  im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PLANT_SVG[st] || "");
+})));
+
+/* ---------- grain ---------- */
+const grain = document.createElement("canvas"); grain.width = grain.height = 220;
+{ const g = grain.getContext("2d"), d = g.createImageData(220, 220), r = rng(3);
+  for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); }
+let grainPat = null;
+
+/* ---------- scene 1: where ideas come from ---------- */
+// story-time starts of each source: chat, billboard, search, gallery, feed, book, sticky notes, voice
+const SRC = [-3.1, -2.3, -1.5, -.7, .1, .9, 1.7, 2.5];
+const FRAGS = [
+  { text: "a short film?", x: 650, y: 350, tint: C.peri, src: 0 },
+  { text: "the city at 7am", x: 1180, y: 420, tint: C.blushSoft, src: 1 },
+  { text: "film on a phone?", x: 960, y: 240, tint: C.peri, src: 2 },
+  { text: "that colour palette", x: 520, y: 500, tint: C.blushSoft, src: 3 },
+  { text: "ask Mia to act", x: 1360, y: 640, tint: C.butter, src: 4 },
+  { text: "write it down later", x: 620, y: 700, tint: C.butter, src: 5 },
+  { text: "buy a mic??", x: 1240, y: 820, tint: C.blushSoft, src: 6 },
+  { text: "start Monday", x: 720, y: 880, tint: C.peri, src: 7 },
+  { text: "or a podcast", x: 1180, y: 920, tint: C.butter, src: 7, extra: .7 }
+].map(f => ({ ...f, t: SRC[f.src] + .5 + (f.extra || 0) }));
+// the order threads get wound: alternate sides so the pull comes from everywhere
+const WIND_ORDER = [0, 3, 5, 6, 2, 8, 1, 7, 4];
+FRAGS.forEach(f => f.w0 = TL.wind + WIND_ORDER.indexOf(FRAGS.indexOf(f)) * TL.windGap);
+function srcAlpha(t, t0) { return eo(seg(t, t0, t0 + .6)) * (1 - seg(t, TL.wind, TL.wind + 1.1)); }
+const HEART = new Path2D("M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5.8-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z");
+function lab(s, x, y) { font(600, 17, F.sans); ctx.fillStyle = rgba(C.peri, .75); ctx.textAlign = "left"; ctx.letterSpacing = "2px"; ctx.fillText(s.toUpperCase(), x, y); ctx.letterSpacing = "0px"; }
+function withSrc(t, i, fn) {
+  const a = srcAlpha(t, SRC[i]); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(0, (1 - eo(seg(t, SRC[i], SRC[i] + .6))) * 14); fn(t - SRC[i], a); ctx.restore();
+}
+function drawSources(t) {
+  if (t > TL.wind + 1.2) return;
+  // a chat
+  withSrc(t, 0, tt => {
+    lab("in a chat", 150, 182);
+    rr(150, 200, 440, 76, 26); ctx.fillStyle = rgba(C.peri, .16); ctx.fill(); ctx.strokeStyle = rgba(C.peri, .45); ctx.lineWidth = 1.5; ctx.stroke();
+    font(500, 26, F.sans); ctx.fillStyle = C.paper;
+    const msg = "what if my commute was a film?";
+    ctx.fillText(msg.slice(0, Math.ceil(msg.length * seg(tt, .2, 1.1))), 176, 247);
+  });
+  // a billboard at the station
+  withSrc(t, 1, (tt, a) => {
+    const flick = tt < .5 ? (Math.sin(tt * 90) > -.2 ? 1 : .45) : 1;
+    lab("at the station", 1320, 132);
+    ctx.fillStyle = C.night2; ctx.fillRect(1395, 368, 12, 70); ctx.fillRect(1673, 368, 12, 70);
+    rr(1310, 146, 460, 226, 10); ctx.fillStyle = C.night2; ctx.fill();
+    ctx.globalAlpha = a * flick;
+    const g = ctx.createLinearGradient(1322, 158, 1758, 360); g.addColorStop(0, C.blush); g.addColorStop(1, C.butter);
+    rr(1322, 158, 436, 202, 4); ctx.fillStyle = g; ctx.fill();
+    font(700, 44, F.display); ctx.fillStyle = C.ink; ctx.fillText("SEE YOUR CITY", 1346, 232); ctx.fillText("IN A NEW LIGHT", 1346, 280);
+    font(500, 18, F.sans); ctx.fillStyle = rgba(C.ink, .7); ctx.fillText("Short Film Festival · this spring", 1346, 330);
+    ctx.globalAlpha = a;
+    rr(1330, 446, 180, 34, 6); ctx.fillStyle = C.paper; ctx.fill();
+    font(600, 18, F.sans); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.fillText("Platform 2  →", 1420, 469); ctx.textAlign = "left";
+  });
+  // a search bar
+  withSrc(t, 2, tt => {
+    lab("searching", 700, 58);
+    rr(700, 74, 520, 64, 32); ctx.fillStyle = C.paper; ctx.fill();
+    ctx.beginPath(); ctx.arc(738, 102, 10, 0, 7); ctx.strokeStyle = C.ink2; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(745, 109); ctx.lineTo(754, 118); ctx.stroke();
+    const q = "how to film on a phone", typed = q.slice(0, Math.ceil(q.length * seg(tt, .3, 1.5)));
+    font(500, 24, F.sans); ctx.fillStyle = C.ink; ctx.fillText(typed, 770, 114);
+    if (Math.sin(tt * 16) > 0) ctx.fillRect(772 + ctx.measureText(typed).width, 92, 2.5, 28);
+  });
+  // a painting in a gallery, under a spotlight
+  withSrc(t, 3, tt => {
+    lab("at the gallery", 70, 352);
+    const sp = ctx.createRadialGradient(195, 450, 10, 195, 450, 200); sp.addColorStop(0, rgba(C.butter, .16)); sp.addColorStop(1, rgba(C.butter, 0));
+    ctx.fillStyle = sp; ctx.fillRect(-10, 330, 420, 300);
+    ctx.fillStyle = "#b8935a"; ctx.fillRect(70, 368, 250, 180);
+    ctx.fillStyle = "#efe4cf"; ctx.fillRect(82, 380, 226, 156);
+    ctx.fillStyle = C.blush; ctx.beginPath(); ctx.arc(160, 450, 46, 0, 7); ctx.fill();
+    ctx.fillStyle = C.cobalt; ctx.fillRect(196, 404, 74, 96);
+    ctx.fillStyle = C.butter; ctx.beginPath(); ctx.arc(262, 498, 22, 0, 7); ctx.fill();
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(98, 520); ctx.bezierCurveTo(150, 480, 220, 540, 292, 410); ctx.stroke();
+    rr(150, 562, 92, 26, 3); ctx.fillStyle = C.paper; ctx.fill();
+    font(500, 12, F.sans); ctx.fillStyle = C.ink2; ctx.textAlign = "center"; ctx.fillText("Untitled, 1962", 196, 580); ctx.textAlign = "left";
+  });
+  // a post in a feed, scrolling past
+  withSrc(t, 4, tt => {
+    ctx.translate(20, -46);
+    lab("scrolling", 1580, 500);
+    const dy = -30 * eio(seg(tt, .2, 1.2));
+    ctx.save(); rr(1580, 516, 290, 330, 20); ctx.clip();
+    ctx.fillStyle = rgba(C.peri, .14); ctx.fillRect(1580, 516, 290, 330);
+    ctx.translate(0, dy + 30);
+    ctx.beginPath(); ctx.arc(1610, 546, 15, 0, 7); ctx.fillStyle = C.blush; ctx.fill();
+    font(600, 18, F.sans); ctx.fillStyle = C.paper; ctx.fillText("@citywalks", 1634, 552);
+    const g = ctx.createLinearGradient(0, 572, 0, 742); g.addColorStop(0, "#5d5f9e"); g.addColorStop(1, C.blush);
+    rr(1594, 572, 262, 170, 12); ctx.fillStyle = g; ctx.fill();
+    ctx.fillStyle = C.night2; ctx.fillRect(1600, 700, 250, 14); ctx.fillRect(1620, 666, 120, 36); ctx.fillRect(1745, 672, 90, 30);
+    ctx.fillStyle = rgba(C.butter, .9); for (let k = 0; k < 6; k++) ctx.fillRect(1630 + k * 18, 676, 10, 10);
+    ctx.save(); ctx.translate(1596, 756); ctx.scale(1.1, 1.1); const liked = tt > 1.1;
+    ctx.fillStyle = liked ? C.blush : "transparent"; ctx.strokeStyle = liked ? C.blush : C.paper; ctx.lineWidth = 2; ctx.fill(HEART); ctx.stroke(HEART); ctx.restore();
+    font(500, 18, F.sans); ctx.fillStyle = C.paper; ctx.fillText(liked ? "2,482" : "2,481", 1630, 777);
+    font(400, 17, F.sans); ctx.fillStyle = rgba(C.paper, .8); ctx.fillText("7am light at the station", 1596, 810);
+    ctx.restore();
+  });
+  // an open book with a highlighted line
+  withSrc(t, 5, tt => {
+    lab("in a book", 90, 762);
+    ctx.fillStyle = "#efe6d4";
+    ctx.beginPath(); ctx.moveTo(90, 786); ctx.quadraticCurveTo(170, 776, 246, 790); ctx.lineTo(246, 980); ctx.quadraticCurveTo(170, 966, 90, 976); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(250, 790); ctx.quadraticCurveTo(326, 776, 406, 786); ctx.lineTo(406, 976); ctx.quadraticCurveTo(326, 966, 250, 980); ctx.fill();
+    ctx.fillStyle = rgba(C.ink, .25);
+    for (let k = 0; k < 8; k++) { ctx.fillRect(106, 810 + k * 19, 120 - (k % 3) * 14, 5); ctx.fillRect(266, 810 + k * 19, 124 - ((k + 1) % 3) * 16, 5); }
+    const hl = eo(seg(tt, .4, 1.0));
+    ctx.fillStyle = rgba(C.butter, .85); ctx.fillRect(262, 845, 130 * hl, 14);
+    ctx.fillStyle = rgba(C.ink, .45); ctx.fillRect(266, 849, 110, 5);
+  });
+  // sticky notes stuck together
+  withSrc(t, 6, tt => {
+    lab("sticky notes", 1540, 826);
+    [["film?", C.butter, 1540, 846, -.08, 0], ["mic!", C.blush, 1672, 852, .07, .25], ["Mon", C.periSoft, 1612, 922, -.03, .5]].forEach(([txt, col, x, y, r, d]) => {
+      const k = back(seg(tt, d, d + .4)); if (k <= 0) return;
+      ctx.save(); ctx.translate(x + 60, y + 60); ctx.rotate(r); ctx.scale(k, k);
+      ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+      ctx.fillStyle = col; ctx.fillRect(-60, -60, 120, 120); ctx.shadowColor = "transparent";
+      font(700, 34, F.hand); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.fillText(txt, 0, 10); ctx.textAlign = "left";
+      ctx.restore();
+    });
+  });
+  // a voice note
+  withSrc(t, 7, () => {
+    lab("out loud", 912, 966);
+    for (let k = 0; k < 34; k++) {
+      const h = 8 + 40 * Math.abs(Math.sin(t * 7 + k * .62) * Math.sin(t * 3.1 + k * 1.7));
+      rr(828 + k * 8, 1012 - h / 2, 4, h, 2); ctx.fillStyle = rgba(C.butter, .85); ctx.fill();
+    }
+  });
+}
+
+/* ---------- scene 2: winding the yarn ---------- */
+const BC = { x: 960, y: 500 }, NL = 3, KL = 70;
+const SPIN = []; {
+  const spin = t => t < TL.wind ? 0 : t < TL.hush - .6 ? lerp(.5, 2.3, eio(seg(t, TL.wind, TL.hush - .8))) : t < TL.pull ? lerp(2.3, 0, eo(seg(t, TL.hush - .6, TL.hush))) : 1.4 * (1 - seg(t, TL.pull, TL.pull + 2.4));
+  let a = 0; for (let i = 0; i <= 2000; i++) { SPIN.push(a); a += spin(i / 100) * .01; }
+}
+const rotAt = t => SPIN[Math.max(0, Math.min(2000, Math.round(t * 100)))];
+const wound = t => FRAGS.reduce((s, f) => s + seg(t, f.w0 + .16, f.w0 + TL.windDur), 0);
+const radiusAt = t => 34 + 216 * Math.sqrt(wound(t) / FRAGS.length);
+{
+  const r = rng(11);
+  const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  FRAGS.forEach(f => {
+    f.loops = [];
+    for (let k = 0; k < NL; k++) {
+      const z = 2 * r() - 1, ph = 2 * Math.PI * r(), q = Math.sqrt(1 - z * z);
+      const n = [q * Math.cos(ph), q * Math.sin(ph), z];
+      const u = norm(cross(n, Math.abs(n[0]) < .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(n, u);
+      const tk = f.w0 + .16 + (k + .7) / NL * (TL.windDur - .16);
+      f.loops.push({ u, v, th0: r() * 6.283, ph: r() * 6.283, rr: .9 + r() * .1, tk });
+    }
+    f.lw = 2.2 + r() * 1.2;
+    f.uw = 0;
+  });
+}
+function ballFrame(t) {
+  const a = rotAt(t), b = .42 + a * .37;
+  return { ca: Math.cos(a), sa: Math.sin(a), cb: Math.cos(b), sb: Math.sin(b) };
+}
+function project(fr, x, y, z) {
+  const x1 = x * fr.ca + z * fr.sa, z1 = -x * fr.sa + z * fr.ca;
+  const y2 = y * fr.cb - z1 * fr.sb, z2 = y * fr.sb + z1 * fr.cb;
+  return [BC.x + x1, BC.y + y2, z2];
+}
+const unspool = t => seg(t, TL.pull, TL.pull + 2.2);
+function loopPts(fr, L, R, frac) {
+  const pts = [], n = Math.max(2, Math.ceil(KL * frac));
+  for (let k = 0; k <= n; k++) {
+    const th = L.th0 + 6.283 * frac * k / n, r0 = R * (1 + .06 * Math.sin(3 * th + L.ph));
+    const c = Math.cos(th), s = Math.sin(th);
+    pts.push(project(fr, r0 * (c * L.u[0] + s * L.v[0]), r0 * (c * L.u[1] + s * L.v[1]), r0 * (c * L.u[2] + s * L.v[2])));
+  }
+  return pts;
+}
+function strokeDepth(pts, col, alpha, lw, R) {
+  const CH = 10;
+  for (let c0 = 0; c0 < pts.length - 1; c0 += CH) {
+    const c1 = Math.min(pts.length - 1, c0 + CH), z = (pts[c0][2] + pts[c1][2]) / 2 / Math.max(1, R);
+    ctx.beginPath(); ctx.moveTo(pts[c0][0], pts[c0][1]);
+    for (let k = c0 + 1; k <= c1; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+    ctx.strokeStyle = rgba(col, alpha * (.3 + .6 * (z + 1) / 2)); ctx.lineWidth = lw; ctx.stroke();
+  }
+}
+function drawFrag(t, f, i) {
+  const appear = eo(seg(t, f.t, f.t + .5));
+  if (appear <= 0) return;
+  const p = seg(t, f.w0, f.w0 + TL.windDur);
+  if (!f.uw) { font(700, 42, F.hand); f.uw = ctx.measureText(f.text).width + 10; }
+  const nearRight = f.x < BC.x;                    // the end of the underline closest to the ball
+  const xL = f.x - f.uw / 2, xR = f.x + f.uw / 2, uy = f.y + 16;
+  const consumed = eio(seg(p, 0, .45));              // how much of the line has been pulled off the words
+  const anchorX = nearRight ? lerp(xL, xR, consumed) : lerp(xR, xL, consumed);
+  const fy = Math.sin(t * 1.3 + i) * 5 * (1 - seg(t, f.w0, f.w0 + .4));
+  // the words, eaten from the far end as their line is pulled
+  const ta = appear * (1 - seg(p, .35, .6));
+  if (ta > 0) {
+    ctx.save(); ctx.beginPath();
+    if (p <= 0) ctx.rect(-1e4, -1e4, 3e4, 3e4); else if (nearRight) ctx.rect(anchorX - 4, f.y - 60, 2000, 120); else ctx.rect(anchorX + 4 - 2000, f.y - 60, 2000, 120);
+    ctx.clip();
+    const s = lerp(.82, 1, back(seg(t, f.t, f.t + .55)));
+    ctx.globalAlpha = ta; ctx.translate(f.x, f.y + fy); ctx.scale(s, s);
+    font(700, 42, F.hand); ctx.textAlign = "center"; ctx.fillStyle = mix(C.paper, f.tint, .35); ctx.fillText(f.text, 0, 0); ctx.restore();
+    ctx.textAlign = "left";
+  }
+  if (t < f.w0 - .6) return;
+  // the line appears under the words just before it is pulled
+  const la = seg(t, f.w0 - .6, f.w0 - .1) * (1 - unspool(t));
+  ctx.strokeStyle = rgba(f.tint, .85 * la); ctx.lineWidth = f.lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  const line = [];
+  if (consumed < 1) {
+    const a0 = anchorX, a1 = nearRight ? xR : xL;
+    for (let k = 0; k <= 20; k++) { const x = lerp(a0, a1, k / 20); line.push([x, uy + fy + 4 * Math.sin(x / 14 + i)]); }
+    strokePts(line);
+  }
+  if (p <= 0) return;
+  // loops already wound onto the ball, plus the one being wound now
+  const fr = ballFrame(t), uns = unspool(t), dim = lerp(1, .38, seg(t, TL.hush - .2, TL.hush + .4)) * (1 - seg(t, TL.pull + .4, TL.pull + 2.2));
+  const wp = seg(p, .1, 1) * NL;
+  let tipB = null;
+  f.loops.forEach((L, k) => {
+    const frac = clamp(wp - k); if (frac <= 0) return;
+    const R = radiusAt(L.tk) * L.rr * (1 - .55 * uns);
+    const pts = loopPts(fr, L, R, frac);
+    strokeDepth(pts, f.tint, .9 * dim, f.lw, R);
+    if (frac < 1 || k === NL - 1) tipB = pts[pts.length - 1];
+  });
+  // the free thread between the words and the ball
+  if (p < 1 && tipB) {
+    const nearEnd = [nearRight ? xR : xL, uy + fy];
+    const fly = eio(seg(p, .45, .92));
+    const A = consumed < 1 ? [anchorX, uy + fy] : [lerp(nearEnd[0], tipB[0], fly), lerp(nearEnd[1], tipB[1], fly)];
+    const mid = [(A[0] + tipB[0]) / 2 + (tipB[1] - A[1]) * .18, (A[1] + tipB[1]) / 2 - (tipB[0] - A[0]) * .18];
+    const pts = []; for (let k = 0; k <= 24; k++) { const u = k / 24, v = 1 - u; pts.push([v * v * A[0] + 2 * v * u * mid[0] + u * u * tipB[0], v * v * A[1] + 2 * v * u * mid[1] + u * u * tipB[1]]); }
+    ctx.strokeStyle = rgba(f.tint, .9); ctx.lineWidth = f.lw; strokePts(pts);
+  }
+}
+function drawYarn(t) {
+  if (t > TL.pull + 2.4) return;
+  // a small core to wind onto
+  const core = eo(seg(t, TL.wind - .3, TL.wind + .3)) * (1 - seg(t, TL.pull + .4, TL.pull + 2));
+  if (core > 0) { ctx.beginPath(); ctx.arc(BC.x, BC.y, 30 * core * (1 - .55 * unspool(t)), 0, 7); ctx.fillStyle = rgba(C.peri, .18 * core); ctx.fill(); }
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  FRAGS.forEach((f, i) => drawFrag(t, f, i));
+}
+
+/* ---------- the thread ---------- */
+const TIP_CAP = 5380;
+const baseY = x => 560 + 30 * Math.sin((x - 1100) / 210) + 14 * Math.sin((x - 1100) / 83);
+const reveal = t => eio(seg(t, TL.pull + .3, TL.pull + 2.3));
+function threadGeom(t) {
+  const R = radiusAt(t) * (1 - .55 * unspool(t)), E = { x: BC.x + R * .93, y: BC.y + 44 };
+  const grow = eo(seg(t, TL.hush + .1, TL.hush + 1.0));
+  let tip;
+  if (t < TL.pull) tip = E.x + 210 * grow;
+  else if (t < TL.pull + .8) tip = lerp(E.x + 210, 1720, eo(seg(t, TL.pull, TL.pull + .8)));
+  else tip = Math.min(TIP_CAP, Math.max(1720, cam.pan + 760));
+  const slack = t < TL.pull ? 1 : 1 - seg(t, TL.pull, TL.pull + .4);
+  const pts = [];
+  for (let x = E.x; x <= tip; x += 10) {
+    const k = smooth(seg(x, E.x, E.x + 260));
+    let y = lerp(E.y, baseY(x), k);
+    y += slack * 22 * Math.sin((x - E.x) / 60) * seg(x, E.x, E.x + 80);
+    pts.push([x, y]);
+  }
+  pts.push([tip, lerp(E.y, baseY(tip), smooth(seg(tip, E.x, E.x + 260)))]);
+  const curl = grow * slack;
+  if (curl > .02) {
+    const [lx, ly] = pts[pts.length - 1];
+    for (let k = 1; k <= 18; k++) { const an = -Math.PI / 2 + k / 18 * Math.PI * 1.6 * curl; pts.push([lx + 18 * Math.sin(an) * curl + 6, ly - 18 * Math.cos(an) * curl]); }
+  }
+  // into the soil, where it becomes the seed
+  const drop = eio(seg(t, 37.2, 38.0));
+  if (drop > 0) {
+    const p0 = [TIP_CAP, baseY(TIP_CAP)], c1 = [5480, baseY(TIP_CAP)], c2 = [5510, 720], p3 = [5515, 872];
+    for (let k = 1; k <= 30; k++) {
+      const u = k / 30 * drop, v = 1 - u;
+      pts.push([v * v * v * p0[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * p3[0], v * v * v * p0[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * p3[1]]);
+    }
+  }
+  return pts;
+}
+// The flower art's own greens (app/src/lib/garden-art/flowers.js)
+const STEM = { stalk: "#9fb293", moss: "#8aa67c", sage: "#b4cba5", ink: "#4a5280" };
+// k = 0: the bright thread; k = 1: drawn like the app's watercolour stems (wash, wobbly green line, broken ink)
+function drawStemStroke(pts, k, col = C.cobalt, alpha = 1) {
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  if (k < 1) {
+    ctx.strokeStyle = col; ctx.globalAlpha = .18 * (1 - k) * alpha; ctx.lineWidth = 16; strokePts(pts);
+    ctx.globalAlpha = (1 - k) * alpha; ctx.lineWidth = lerp(6, 3.5, k); strokePts(pts);
+  }
+  if (k > 0) {
+    ctx.strokeStyle = STEM.sage; ctx.globalAlpha = .4 * k * alpha; ctx.lineWidth = 9; strokePts(pts);
+    const wob = pts.map(([x, y], i) => [x + Math.sin(i * .9) * 1.1, y + Math.cos(i * .7) * 1.3]);
+    ctx.strokeStyle = STEM.moss; ctx.globalAlpha = .9 * k * alpha; ctx.lineWidth = 3.2; strokePts(wob);
+    ctx.strokeStyle = STEM.ink; ctx.globalAlpha = .55 * k * alpha; ctx.lineWidth = 1.3;
+    for (let i = 0; i < pts.length - 1; i += 7) if ((i / 7) % 3 !== 1) strokePts(pts.slice(i, Math.min(pts.length, i + 6)).map(([x, y], j) => [x + .8, y + .8 + Math.sin(i + j) * .4]));
+  }
+  ctx.globalAlpha = 1;
+}
+const toStem = t => esin(seg(t, 36.0, 37.6));
+function drawThread(t) {
+  if (t < TL.hush + .1) return;
+  const pts = threadGeom(t), col = mix(C.butter, C.cobalt, reveal(t)), k = toStem(t);
+  drawStemStroke(pts, k, col);
+  const tip = pts[pts.length - 1];
+  if (t < 38.0 && k < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - k;
+    const pulse = t < TL.pull ? 1 + .3 * Math.sin(t * 5) : 1;
+    const g = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 46 * pulse);
+    g.addColorStop(0, t < TL.pull + .6 ? rgba(C.butter, .8) : rgba(C.cobalt, .35)); g.addColorStop(1, rgba(C.butter, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tip[0], tip[1], 46 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(tip[0], tip[1], 6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+}
+
+/* ---------- scene 3: Claude, with Bloom's MCP tool ---------- */
+function drawChat(t) {
+  if (t < 16.8 || t > 29) return;
+  const a = eo(seg(t, TL.chatIn, TL.chatIn + .8)), s = lerp(.94, 1, a);
+  const x0 = 1970, y0 = 200, w = 860, h = 640;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(2400, 520); ctx.scale(s, s); ctx.translate(-2400, -520);
+  ctx.shadowColor = "rgba(30,42,90,.16)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 22;
+  rr(x0, y0, w, h, 24); ctx.fillStyle = C.card; ctx.fill(); ctx.shadowColor = "transparent";
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke();
+  for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(x0 + 30 + k * 22, y0 + 30, 6.5, 0, 7); ctx.fillStyle = C.line; ctx.fill(); }
+  font(600, 21, F.sans); ctx.fillStyle = C.ink2; ctx.textAlign = "center"; ctx.fillText("Claude", x0 + w / 2, y0 + 37); ctx.textAlign = "left";
+  ctx.beginPath(); ctx.moveTo(x0, y0 + 60); ctx.lineTo(x0 + w, y0 + 60); ctx.strokeStyle = C.line; ctx.stroke();
+  // the message, typed
+  const msg = "Save this to Bloom: a short film about my commute.";
+  const typed = msg.slice(0, Math.floor(msg.length * seg(t, TL.type0, TL.type1)));
+  font(500, 28, F.sans);
+  if (typed.length) {
+    const lines = wrap(typed, 500), bw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 48, bh = lines.length * 38 + 30;
+    const bx = x0 + w - 36 - bw, by = y0 + 90;
+    rr(bx, by, bw, bh, 22); ctx.fillStyle = C.periSoft; ctx.fill();
+    ctx.fillStyle = C.ink; lines.forEach((l, i) => ctx.fillText(l, bx + 24, by + 44 + i * 38));
+    if (t < TL.type1 + .1 && Math.sin(t * 18) > 0) { const lw = ctx.measureText(lines[lines.length - 1]).width; ctx.fillRect(bx + 26 + lw, by + 22 + (lines.length - 1) * 38, 2.5, 30); }
+  }
+  drawToolCall(t, x0 + 36, y0 + 226, a);
+  // the reply
+  font(400, 28, F.sans);
+  const reply = wrap("Planted in your garden. Your first step is to film 10 seconds of the platform.", 780);
+  let wi = 0;
+  reply.forEach((l, li) => {
+    let x = x0 + 36; const y = y0 + 474 + li * 40;
+    for (const word of l.split(" ")) {
+      const wa = eo(seg(t, TL.reply + wi * .06, TL.reply + .35 + wi * .06)); wi++;
+      ctx.fillStyle = rgba(C.ink, wa); ctx.fillText(word, x, y + (1 - wa) * 6); x += ctx.measureText(word + " ").width;
+    }
+  });
+  rr(x0 + 24, y0 + h - 78, w - 48, 54, 27); ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke();
+  font(400, 21, F.sans); ctx.fillStyle = rgba(C.muted, .8); ctx.fillText("Reply…", x0 + 50, y0 + h - 44);
+  ctx.restore();
+}
+function drawToolCall(t, cx, cy, parentA) {
+  const ca = eo(seg(t, TL.chip, TL.chip + .35)); if (ca <= 0) return;
+  const open = eio(seg(t, TL.zoomIn + .1, TL.zoomIn + .8));
+  const running = t < TL.mcpDone, cw = 600, ch = lerp(60, 206, open);
+  ctx.save(); ctx.globalAlpha = parentA * ca; ctx.translate(0, (1 - ca) * 10);
+  // a soft cobalt glow while the tool runs
+  const glow = seg(t, TL.zoomIn, TL.zoomIn + .5) * (1 - seg(t, TL.mcpDone + .4, TL.mcpDone + 1.2)) * (.75 + .25 * Math.sin(t * 6));
+  if (glow > 0) { ctx.save(); ctx.shadowColor = rgba(C.cobalt, .45 * glow); ctx.shadowBlur = 40; rr(cx, cy, cw, ch, 22); ctx.fillStyle = C.paper; ctx.fill(); ctx.restore(); }
+  rr(cx, cy, cw, ch, 22); ctx.fillStyle = C.paper; ctx.fill();
+  ctx.strokeStyle = glow > .05 ? mix(C.line, C.cobalt, .5 * glow) : C.line; ctx.lineWidth = 1.5; ctx.stroke();
+  drawIcon(cx + 14, cy + 13, 34);
+  font(600, 23, F.sans); ctx.fillStyle = C.ink; ctx.fillText("Bloom", cx + 62, cy + 38);
+  const w1 = ctx.measureText("Bloom").width;
+  font(500, 23, F.mono); ctx.fillStyle = C.cobalt; ctx.fillText("plant_idea", cx + 62 + w1 + 16, cy + 38);
+  // status
+  const ix = cx + cw - 34, iy = cy + 30;
+  font(500, 17, F.sans); ctx.textAlign = "right";
+  if (running) {
+    ctx.fillStyle = C.muted; ctx.fillText("running", ix - 24, iy + 6);
+    ctx.beginPath(); ctx.arc(ix, iy, 10, t * 9, t * 9 + 4.4); ctx.strokeStyle = C.cobalt; ctx.lineWidth = 3; ctx.stroke();
+  } else {
+    const k = back(seg(t, TL.mcpDone, TL.mcpDone + .3));
+    ctx.fillStyle = rgba(C.leaf, eo(seg(t, TL.mcpDone, TL.mcpDone + .3))); ctx.fillText("planted", ix - 24, iy + 6);
+    ctx.beginPath(); ctx.arc(ix, iy, 13 * k, 0, 7); ctx.fillStyle = C.leaf; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ix - 5.5, iy); ctx.lineTo(ix - 1, iy + 5); ctx.lineTo(ix + 6.5, iy - 4.5); ctx.strokeStyle = C.card; ctx.lineWidth = 2.8; ctx.stroke();
+  }
+  ctx.textAlign = "left";
+  // the call's arguments
+  if (open > 0) {
+    ctx.save(); rr(cx, cy, cw, ch, 22); ctx.clip();
+    ctx.globalAlpha *= seg(open, .4, 1);
+    ctx.beginPath(); ctx.moveTo(cx + 20, cy + 62); ctx.lineTo(cx + cw - 20, cy + 62); ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke();
+    const rows = [["title", "\"A short film about my commute\""], ["first_step", "\"Film 10 seconds of the platform\""], ["water_every", "\"3 days\""]];
+    rows.forEach(([k, v], i) => {
+      const ra = eo(seg(t, TL.zoomIn + .7 + i * .45, TL.zoomIn + 1.1 + i * .45)); if (ra <= 0) return;
+      ctx.save(); ctx.globalAlpha *= ra;
+      font(500, 19, F.mono); ctx.fillStyle = C.muted; ctx.fillText(k, cx + 28, cy + 100 + i * 38);
+      font(500, 19, F.mono); ctx.fillStyle = C.ink; ctx.fillText(v.slice(0, Math.ceil(v.length * seg(t, TL.zoomIn + .7 + i * .45, TL.zoomIn + 1.3 + i * .45))), cx + 178, cy + 100 + i * 38);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* ---------- scene 4: one phone, day to dusk ---------- */
+const PX = 4000, PY = 500, PW = 390, PH = 780;
+function drawPhone(t) {
+  if (t < 26.3 || t > 38) return;
+  const a = eo(seg(t, TL.phoneIn, TL.phoneIn + .9)), dusk = eio(seg(t, TL.dusk, TL.dusk + 1.6));
+  ctx.save(); ctx.globalAlpha = a;
+  const px0 = 3440, py0 = 150, pw = 1120, ph = 720;
+  ctx.save(); rr(px0, py0, pw, ph, 48); ctx.clip();
+  const g = ctx.createLinearGradient(0, py0, 0, py0 + ph);
+  g.addColorStop(0, mix(C.periSoft, "#2a3470", dusk)); g.addColorStop(.6, mix("#eef0fb", "#7e7cb8", dusk)); g.addColorStop(1, mix("#f8f1e6", C.blush, dusk));
+  ctx.fillStyle = g; ctx.fillRect(px0, py0, pw, ph);
+  const sy = lerp(330, 860, dusk), sr = 74;
+  const sg = ctx.createRadialGradient(3640, sy, 0, 3640, sy, sr * 2.2);
+  sg.addColorStop(0, rgba(mixHex(C.butter, C.blush, dusk), .45)); sg.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(3640, sy, sr * 2.2, 0, 7); ctx.fill();
+  ctx.fillStyle = mix(C.butter, "#f6b6a0", dusk); ctx.beginPath(); ctx.arc(3640, sy, sr, 0, 7); ctx.fill();
+  if (dusk > .4) { const r = rng(5); for (let k = 0; k < 26; k++) { const x = px0 + 40 + r() * (pw - 80), y = py0 + 30 + r() * 320, tw = .5 + .5 * Math.sin(t * 3 + k);
+      ctx.fillStyle = rgba(C.paper, seg(dusk, .4, 1) * (.3 + .5 * tw)); ctx.beginPath(); ctx.arc(x, y, 1.6 + r() * 1.6, 0, 7); ctx.fill(); } }
+  const sky = rng(9); let bx = px0;
+  ctx.fillStyle = mix("#d5d9ef", "#252d5e", dusk);
+  while (bx < px0 + pw) { const bw = 40 + sky() * 70, bh = 50 + sky() * 120; ctx.fillRect(bx, py0 + ph - bh, bw - 4, bh);
+    if (dusk > .5) { ctx.save(); ctx.fillStyle = rgba(C.butter, seg(dusk, .5, 1) * .7); for (let wy = py0 + ph - bh + 14; wy < py0 + ph - 12; wy += 22) for (let wx = bx + 8; wx < bx + bw - 14; wx += 16) if (sky() > .55) ctx.fillRect(wx, wy, 6, 9); ctx.restore(); }
+    bx += bw; }
+  ctx.restore();
+  const buzz = t > TL.notif && t < TL.notif + .45 ? 5 * Math.sin(t * 110) * (1 - seg(t, TL.notif, TL.notif + .45)) : 0;
+  const s = lerp(.93, 1, a);
+  ctx.translate(PX + buzz, PY); ctx.scale(s, s); ctx.translate(-PX, -PY);
+  const x0 = PX - PW / 2, y0 = PY - PH / 2;
+  ctx.shadowColor = "rgba(20,28,64,.35)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 26;
+  rr(x0, y0, PW, PH, 64); ctx.fillStyle = "#11173a"; ctx.fill(); ctx.shadowColor = "transparent";
+  const sx = x0 + 14, sy0 = y0 + 14, sw = PW - 28, sh = PH - 28;
+  ctx.save(); rr(sx, sy0, sw, sh, 50); ctx.clip();
+  ctx.fillStyle = C.paper; ctx.fillRect(sx, sy0, sw, sh);
+  drawPhoneDay(t, sx, sy0, sw, sh);
+  const lock = eio(seg(t, TL.lock, TL.lock + .8));
+  if (lock > 0) drawPhoneLock(t, sx, sy0, sw, sh, lock);
+  ctx.restore();
+  rr(PX - 56, y0 + 26, 112, 32, 16); ctx.fillStyle = "#11173a"; ctx.fill();
+  ctx.restore();
+}
+function drawPhoneDay(t, sx, sy, sw, sh) {
+  font(600, 20, F.sans); ctx.fillStyle = C.ink; ctx.fillText("8:12", sx + 34, sy + 44);
+  font(700, 50, F.hand); ctx.fillStyle = C.cobalt; ctx.fillText("Bloom", sx + 30, sy + 122);
+  font(500, 19, F.sans); ctx.fillStyle = C.muted; ctx.fillText("Voice chat", sx + 32, sy + 152);
+  const vA = eo(seg(t, TL.voice - .4, TL.voice)) * (1 - seg(t, TL.steps - .1, TL.steps + .25));
+  if (vA > 0) {
+    ctx.save(); ctx.globalAlpha *= vA;
+    const mx = PX, my = sy + 320;
+    for (let k = 0; k < 2; k++) { const ph = ((t * 1.1 + k * .5) % 1); ctx.beginPath(); ctx.arc(mx, my, 64 + ph * 60, 0, 7); ctx.strokeStyle = rgba(C.cobalt, .35 * (1 - ph)); ctx.lineWidth = 3; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(mx, my, 64, 0, 7); ctx.fillStyle = C.cobalt; ctx.fill();
+    rr(mx - 12, my - 32, 24, 42, 12); ctx.fillStyle = C.paper; ctx.fill();
+    ctx.beginPath(); ctx.arc(mx, my - 2, 20, .15, Math.PI - .15); ctx.strokeStyle = C.paper; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillRect(mx - 2, my + 18, 4, 12);
+    for (let k = 0; k < 24; k++) { const h = 8 + 44 * Math.abs(Math.sin(t * 9 + k * .7) * Math.sin(t * 4.3 + k * 1.3)); rr(PX - 166 + k * 14, sy + 470 - h / 2, 7, h, 3.5); ctx.fillStyle = rgba(C.cobalt, .7); ctx.fill(); }
+    const tr = "“uh, so… a little film? about the train, every morning, the light on the platform…”";
+    font("italic 400", 24, F.sans); ctx.fillStyle = C.ink2;
+    const typed = tr.slice(0, Math.floor(tr.length * seg(t, TL.voice + .2, TL.steps - .3)));
+    wrap(typed, sw - 64).forEach((l, i) => ctx.fillText(l, sx + 32, sy + 566 + i * 34));
+    ctx.restore();
+  }
+  const sA = eo(seg(t, TL.steps + .1, TL.steps + .45));
+  if (sA > 0) {
+    ctx.save(); ctx.globalAlpha *= sA;
+    font(600, 15, F.sans); ctx.fillStyle = C.muted; ctx.letterSpacing = "2px"; ctx.fillText("BROKEN INTO 3 STEPS", sx + 32, sy + 214); ctx.letterSpacing = "0px";
+    font(600, 27, F.sans); ctx.fillStyle = C.ink; wrap("A short film about my commute", sw - 64).forEach((l, i) => ctx.fillText(l, sx + 32, sy + 252 + i * 34));
+    ctx.restore();
+    ["Film 10 seconds of the platform", "Write 3 lines of voiceover", "Pick one song"].forEach((st, i) => {
+      const k = seg(t, TL.steps + .4 + i * .5, TL.steps + .9 + i * .5); if (k <= 0) return;
+      const y = sy + 330 + i * 112 - (1 - back(k)) * 40;
+      ctx.save(); ctx.globalAlpha *= eo(k);
+      rr(sx + 24, y, sw - 48, 96, 18); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx + 58, y + 48, 13, 0, 7); ctx.strokeStyle = C.cobalt; ctx.lineWidth = 2.5; ctx.stroke();
+      font(500, 23, F.sans); ctx.fillStyle = C.ink; const ls = wrap(st, sw - 140);
+      ls.forEach((l, j) => ctx.fillText(l, sx + 88, y + 56 - (ls.length - 1) * 15 + j * 30));
+      ctx.restore();
+    });
+  }
+}
+function drawPhoneLock(t, sx, sy, sw, sh, k) {
+  ctx.save(); ctx.globalAlpha *= k;
+  const g = ctx.createLinearGradient(0, sy, 0, sy + sh);
+  g.addColorStop(0, "#1b2452"); g.addColorStop(.55, "#5d5f9e"); g.addColorStop(1, C.blush);
+  ctx.fillStyle = g; ctx.fillRect(sx, sy, sw, sh);
+  ctx.fillStyle = C.paper; ctx.textAlign = "center";
+  font(500, 20, F.sans); ctx.globalAlpha *= .85; ctx.fillText("Thursday, 26 November", PX, sy + 128); ctx.globalAlpha /= .85;
+  font(600, 112, F.sans); ctx.fillText("7:42", PX, sy + 240);
+  ctx.textAlign = "left";
+  const n = eo(seg(t, TL.notif, TL.notif + .5));
+  if (n > 0) {
+    const x = sx + 10, w = sw - 20, tx = x + 66, tw = w - 66 - 18;
+    font(400, 19, F.sans); const body = wrap("Step 2: write 3 lines of voiceover.", tw);
+    const h = 100 + body.length * 25;
+    const y = lerp(sy - 220, sy + 290, n);
+    ctx.save(); ctx.shadowColor = "rgba(10,14,40,.3)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+    rr(x, y, w, h, 26); ctx.fillStyle = "rgba(251,248,242,.96)"; ctx.fill(); ctx.restore();
+    drawIcon(x + 14, y + 18, 40);
+    font(600, 13, F.sans); ctx.fillStyle = C.muted; ctx.letterSpacing = "1.5px"; ctx.fillText("BLOOM", tx, y + 32); ctx.letterSpacing = "0px";
+    ctx.textAlign = "right"; font(400, 14, F.sans); ctx.fillText("now", x + w - 18, y + 32); ctx.textAlign = "left";
+    font(600, 21, F.sans); ctx.fillStyle = C.ink; ctx.fillText("Your film idea is thirsty", tx, y + 62);
+    font(400, 19, F.sans); ctx.fillStyle = C.ink2; body.forEach((l, i) => ctx.fillText(l, tx, y + 92 + i * 25));
+  }
+  ctx.restore();
+}
+
+/* ---------- scene 5: the garden, grown with the app's own flower ---------- */
+const PLANT_BOX = { cx: 5620, ground: 884, w: 760 };   // 120 x 160 art, ground line at y = 150
+const STEP_LABELS = ["film the platform", "write voiceover", "pick a song"];
+function stageWeights(t) {
+  // seed after the thread lands, then one stage per watered step
+  const ts = [TL.seed, ...TL.water];
+  return STAGES.map((_, i) => {
+    const on = seg(t, ts[i], ts[i] + .5), off = i < 3 ? seg(t, ts[i + 1], ts[i + 1] + .5) : 0;
+    return on * (1 - off);
+  });
+}
+function drawPlantStages(t, alphaMul = 1) {
+  const { cx, ground, w } = PLANT_BOX, h = w * 160 / 120, top = ground - h * 150 / 160, left = cx - w / 2;
+  const ts = [TL.seed, ...TL.water];
+  stageWeights(t).forEach((a, i) => {
+    if (a <= 0 || !PLANT[STAGES[i]]) return;
+    const pop = lerp(.9, 1, back(seg(t, ts[i], ts[i] + .6)));
+    ctx.save(); ctx.globalAlpha = a * alphaMul;
+    ctx.translate(cx, ground); ctx.scale(pop, pop); ctx.translate(-cx, -ground);
+    ctx.drawImage(PLANT[STAGES[i]], left, top, w, h); ctx.restore();
+  });
+}
+function drawGarden(t) {
+  if (t < TL.garden - .5) return;
+  drawPlantStages(t);
+  const labelsA = 1 - seg(t, TL.word, TL.word + .6);
+  TL.water.forEach((tw, i) => {
+    // a drop falls, then the step is ticked
+    const df = seg(t, tw - .5, tw);
+    if (df > 0 && df < 1) {
+      const x = 5640, dy = lerp(120, 600, df * df);
+      ctx.fillStyle = rgba(C.cobalt, .8); ctx.beginPath();
+      ctx.moveTo(x, dy - 24); ctx.quadraticCurveTo(x + 14, dy, x, dy + 8); ctx.quadraticCurveTo(x - 14, dy, x, dy - 24); ctx.fill();
+    }
+    const splash = seg(t, tw, tw + .4);
+    if (splash > 0 && splash < 1) for (let s = 0; s < 6; s++) { const an = -Math.PI / 2 + (s - 2.5) * .45; ctx.fillStyle = rgba(C.peri, 1 - splash); ctx.beginPath(); ctx.arc(5640 + Math.cos(an) * 50 * splash, 610 + Math.sin(an) * 36 * splash, 4.5, 0, 7); ctx.fill(); }
+    const la = eo(seg(t, tw + .1, tw + .5)) * labelsA;
+    if (la > 0) {
+      const y = 560 + i * 62;
+      font(700, 38, F.hand); ctx.fillStyle = rgba(C.ink2, la); ctx.fillText(STEP_LABELS[i], 5820, y);
+      const lw = ctx.measureText(STEP_LABELS[i]).width;
+      ctx.beginPath(); ctx.arc(5820 + lw + 26, y - 12, 14 * back(seg(t, tw + .2, tw + .55)), 0, 7); ctx.fillStyle = rgba(C.leaf, la); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(5820 + lw + 20, y - 12); ctx.lineTo(5820 + lw + 25, y - 7); ctx.lineTo(5820 + lw + 33, y - 17); ctx.strokeStyle = rgba(C.card, la); ctx.lineWidth = 2.8; ctx.stroke();
+    }
+  });
+}
+
+/* ---------- scene 6: the wordmark ---------- */
+const WM = { x: 5860, base: 690, size: 370, w: 0, o1: 0, o2: 0, ow: 0 };
+function measureWordmark() {
+  font(700, WM.size, F.hand); WM.w = ctx.measureText("Bloom").width;
+  const bl = ctx.measureText("Bl").width, o = ctx.measureText("o").width;
+  WM.ow = o; WM.o1 = WM.x + bl + o / 2; WM.o2 = WM.x + bl + o * 1.5;
+}
+function drawWordmark(t) {
+  if (t < TL.pen0 - .4) return;
+  const pen = seg(t, TL.pen0, TL.pen1), penX = lerp(WM.x - 14, WM.x + WM.w + 14, pen);
+  const oy = WM.base - WM.size * .2;
+  [WM.o1, WM.o2].forEach((ox, j) => {
+    const t0 = TL.pen1 + j * .15;
+    for (let k = 0; k < 6; k++) {
+      const p = back(seg(t, t0 + k * .05, t0 + .5 + k * .05)); if (p <= 0) continue;
+      ctx.save(); ctx.translate(ox, oy); ctx.rotate(k / 6 * Math.PI * 2 + j * .5); ctx.scale(p, p);
+      ctx.beginPath(); ctx.ellipse(WM.ow * .66, 0, 24, 14, 0, 0, 7); ctx.fillStyle = "rgba(236,154,179,.85)"; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(WM.ow * .66 - 3, -2, 15, 8, 0, 0, 7); ctx.fillStyle = "rgba(245,201,214,.9)"; ctx.fill(); ctx.restore();
+    }
+    const d = back(seg(t, t0 + .3, t0 + .7)); if (d > 0) { ctx.beginPath(); ctx.arc(ox, oy, 13 * d, 0, 7); ctx.fillStyle = "#efc25c"; ctx.fill(); }
+  });
+  ctx.save(); ctx.beginPath(); ctx.rect(WM.x - 40, WM.base - WM.size, penX - WM.x + 40, WM.size * 1.4); ctx.clip();
+  font(700, WM.size, F.hand); ctx.fillStyle = C.cobalt; ctx.fillText("Bloom", WM.x, WM.base); ctx.restore();
+  const ta = 1 - seg(t, TL.pen1, TL.pen1 + .5);
+  if (pen > 0 && ta > 0) {
+    const tipY = WM.base - WM.size * .32 + WM.size * .2 * Math.sin(penX / 30);
+    const p0 = [5515, 878], c1 = [5700, 970], c2 = [penX - 160, WM.base + 120], p3 = [penX, tipY];
+    const pts = []; for (let k = 0; k <= 40; k++) { const u = k / 40, v = 1 - u; pts.push([0, 1].map(i => v * v * v * p0[i] + 3 * v * v * u * c1[i] + 3 * v * u * u * c2[i] + u * u * u * p3[i])); }
+    drawStemStroke(pts, 1, C.cobalt, ta);
+  }
+  const ta2 = eo(seg(t, TL.tagline, TL.tagline + .7));
+  if (ta2 > 0) { font(700, 72, F.hand); ctx.fillStyle = rgba(C.ink, ta2); ctx.fillText("Untangle one idea at a time.", WM.x + 14, WM.base + 120 + (1 - ta2) * 12); }
+}
+
+/* ---------- captions (screen space, the app's title font) ---------- */
+const CAPS = [
+  [7.6, 12.9, "Ideas don't arrive in order."],
+  [TL.hush + .6, TL.pull - .1, "Bloom finds the first thread."],
+  [18.6, 20.4, "Save it from the AI you already use."],
+  [20.8, 26.1, "Bloom's MCP tool plants it for you."],
+  [28.1, 32.2, "On the go, just talk."],
+  [32.6, 35.9, "Bloom nudges you when you're ready."],
+  [38.2, 42.2, "Every small step waters it."]
+];
+function drawCaptions(t) {
+  for (const [a, b, text] of CAPS) {
+    if (t < a || t > b) continue;
+    const k = eo(seg(t, a, a + .5)) * (1 - seg(t, b - .4, b));
+    const dark = a < TL.pull;
+    font(700, 70, F.hand); ctx.textAlign = "center";
+    ctx.fillStyle = dark ? rgba(C.paper, k) : rgba(C.ink, k);
+    ctx.fillText(text, 960, 1010 + (1 - k) * 14); ctx.textAlign = "left";
+  }
+}
+
+/* ---------- frame ---------- */
+function render(tIn) {
+  const t = tIn - OFF;
+  setCam(t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const rv = reveal(t);
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (rv < 1) {
+    screenT(); const v = ctx.createRadialGradient(960, 540, 300, 960, 540, 1150);
+    v.addColorStop(0, "rgba(10,14,40,0)"); v.addColorStop(1, "rgba(8,11,32,.55)"); ctx.fillStyle = v; ctx.fillRect(-2000, -2000, 6000, 6000);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  if (rv > 0) {
+    const geo = threadGeom(t), tip = geo[geo.length - 1], [tx, ty] = toScreen(tip[0], tip[1]);
+    ctx.fillStyle = C.paper; ctx.beginPath(); ctx.arc(OX + S * tx, OY + S * ty, rv * 2600 * S + (rv >= 1 ? 1e5 : 0), 0, 7); ctx.fill();
+  }
+  worldT();
+  drawSources(t); drawYarn(t);
+  drawThread(t);
+  drawChat(t); drawPhone(t); drawGarden(t); drawWordmark(t);
+  screenT(); drawCaptions(t);
+  const credit = eo(seg(t, TL.tagline + .4, TL.tagline + 1.2));
+  if (credit > 0) { font(700, 26, F.hand); ctx.textAlign = "right"; ctx.fillStyle = rgba(C.ink, .55 * credit); ctx.fillText("Made by Kehan", 1880, 1050); ctx.textAlign = "left"; }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (!grainPat) grainPat = ctx.createPattern(grain, "repeat");
+  ctx.globalAlpha = .045; ctx.globalCompositeOperation = "overlay"; ctx.fillStyle = grainPat; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+}
+
+/* ---------- sound ---------- */
+const AU = {
+  ctx: null, bus: null, out: null, muted: false, rec: null,
+  init() {
+    if (this.ctx) { if (this.ctx.state === "suspended") this.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = this.ctx = new AC();
+    this.comp = c.createDynamicsCompressor(); this.comp.threshold.value = -16; this.comp.ratio.value = 4;
+    this.out = c.createGain(); this.out.gain.value = this.muted ? 0 : .9;
+    this.comp.connect(this.out); this.out.connect(c.destination);
+    this.rec = c.createMediaStreamDestination(); this.out.connect(this.rec);
+    const len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), r = rng(2);
+    for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; this.noise = buf;
+  },
+  setMuted(m) { this.muted = m; if (this.out) this.out.gain.setTargetAtTime(m ? 0 : .9, this.ctx.currentTime, .03); },
+  stop() { if (!this.bus) return; const b = this.bus; b.gain.setTargetAtTime(0, this.ctx.currentTime, .03); setTimeout(() => b.disconnect(), 400); this.bus = null; },
+  play(from) {
+    if (!this.ctx) return; this.stop();
+    const c = this.ctx; this.bus = c.createGain(); this.bus.connect(this.comp);
+    const now = c.currentTime + .04;
+    for (const ev of SCORE) {
+      if (ev.t + (ev.d || 0) < from) continue;
+      if (ev.t < from && !ev.d) continue;
+      ev.f(now + Math.max(0, ev.t - from), Math.max(0, from - ev.t));
+    }
+  },
+  pluck(when, freq, gain = .12, dur = .8, type = "triangle") {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
+    o.type = type; o.frequency.value = freq; lp.type = "lowpass"; lp.frequency.value = 3200;
+    g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(gain, when + .006); g.gain.exponentialRampToValueAtTime(.0001, when + dur);
+    o.connect(lp); lp.connect(g); g.connect(this.bus); o.start(when); o.stop(when + dur + .05);
+  },
+  sweep(when, dur, o) {
+    const c = this.ctx, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = this.noise; src.loop = true; f.type = o.type || "bandpass"; f.Q.value = o.q || 1;
+    const k0 = o.off ? o.off / (dur + o.off) : 0;
+    f.frequency.setValueAtTime(lerp(o.f0, o.f1, k0), when); f.frequency.exponentialRampToValueAtTime(o.f1, when + dur);
+    g.gain.setValueAtTime(o.g0 != null ? lerp(o.g0, o.gain, k0) : 0, when);
+    if (o.g0 != null) g.gain.linearRampToValueAtTime(o.gain, when + dur - .04);
+    else { g.gain.linearRampToValueAtTime(o.gain, when + (o.attack || .02)); g.gain.linearRampToValueAtTime(0, when + dur); }
+    g.gain.linearRampToValueAtTime(0, when + dur + .03);
+    src.connect(f); f.connect(g); g.connect(this.bus); src.start(when); src.stop(when + dur + .1);
+  },
+  glide(when, f0, f1, dur, gain, type = "sine") {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, when); o.frequency.exponentialRampToValueAtTime(f1, when + dur);
+    g.gain.setValueAtTime(gain, when); g.gain.exponentialRampToValueAtTime(.0001, when + dur);
+    o.connect(g); g.connect(this.bus); o.start(when); o.stop(when + dur + .05);
+  },
+  pad(when, freqs, end, attack, gain, release = 1.2) {
+    const c = this.ctx;
+    freqs.forEach(fr => [0, 1].forEach(d => {
+      const o = c.createOscillator(), g = c.createGain(); o.type = d ? "triangle" : "sine"; o.frequency.value = fr * (d ? 1.003 : 1);
+      g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(gain * (d ? .35 : 1), when + attack);
+      g.gain.setValueAtTime(gain * (d ? .35 : 1), Math.max(when + attack, end)); g.gain.linearRampToValueAtTime(0, Math.max(when + attack, end) + release);
+      o.connect(g); g.connect(this.bus); o.start(when); o.stop(Math.max(when + attack, end) + release + .1);
+    }));
+  },
+  drone(when, end, off, total) {
+    const c = this.ctx, o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+    o.type = o2.type = "sawtooth"; o.frequency.value = 55; o2.frequency.value = 58.3;
+    f.type = "lowpass"; const k0 = off / total;
+    f.frequency.setValueAtTime(lerp(300, 1100, k0), when); f.frequency.linearRampToValueAtTime(1100, end);
+    g.gain.setValueAtTime(lerp(0, .07, k0), when); g.gain.linearRampToValueAtTime(.07, end - .05); g.gain.linearRampToValueAtTime(0, end);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(this.bus); o.start(when); o2.start(when); o.stop(end + .05); o2.stop(end + .05);
+  }
+};
+const SCORE = []; {
+  const ev = (t, f, d) => SCORE.push({ t, f, d });
+  const penta = [523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568];
+  SRC.forEach((t, i) => ev(t, w => AU.pluck(w, [392, 440, 493.9, 523.3, 587.3, 659.3, 698.5, 784][i], .09, 1.4, "sine")));
+  FRAGS.forEach((f, i) => ev(f.t, w => AU.pluck(w, penta[i], .07, 1.0, "sine")));
+  // the winding: rising noise and drone, a pluck each time a thread starts to be pulled, then a busier cluster
+  const W0 = TL.wind, W1 = TL.hush - .4, WD = W1 - W0;
+  ev(W0, (w, off) => AU.sweep(w, WD - off, { f0: 250, f1: 1700, q: .9, gain: .2, g0: 0, off }), WD);
+  ev(W0, (w, off) => AU.drone(w, w + WD - off, off, WD), WD);
+  FRAGS.forEach(f => ev(f.w0, w => AU.sweep(w, .5, { f0: 900, f1: 2400, q: 1.4, gain: .05, attack: .1 })));
+  { const r = rng(8), cl = [440, 466.2, 493.9, 523.3, 554.4, 587.3, 622.3]; let tt = W0 + .1;
+    while (tt < W1) { const f = cl[Math.floor(r() * cl.length)] * (r() < .5 ? 1 : 2); ev(tt, w => AU.pluck(w, f, .045, .22)); tt += lerp(.4, .06, (tt - W0) / WD); } }
+  ev(TL.hush + .3, w => AU.pluck(w, 1318.5, .16, 2.6, "sine"));
+  ev(TL.hush + 1.5, w => AU.pluck(w, 1568, .1, 2.2, "sine"));
+  ev(TL.pull, w => AU.sweep(w, .7, { type: "highpass", f0: 3200, f1: 500, q: .7, gain: .2 }));
+  [16.4, 26.3, 36.0, TL.word].forEach(t => ev(t, w => AU.sweep(w, 1.6, { f0: 380, f1: 1200, q: .8, gain: .07, attack: .7 })));
+  for (let k = 0; k < 22; k++) ev(TL.type0 + .05 + k * .068, w => AU.sweep(w, .025, { type: "highpass", f0: 4000, f1: 4200, gain: .05 }));
+  ev(TL.type1 + .05, w => AU.pluck(w, 880, .07, .5, "sine"));
+  ev(TL.zoomIn + .1, w => AU.sweep(w, TL.mcpDone - TL.zoomIn - .1, { f0: 700, f1: 1400, q: 6, gain: .035, attack: .5 }));
+  [0, 1, 2].forEach(i => ev(TL.zoomIn + .7 + i * .45, w => AU.pluck(w, [659.3, 784, 987.8][i], .05, .3, "sine")));
+  ev(TL.mcpDone, w => AU.pluck(w, 1046.5, .12, 1.4, "sine")); ev(TL.mcpDone + .15, w => AU.pluck(w, 1568, .09, 1.6, "sine"));
+  [659.3, 784, 987.8].forEach((f, i) => ev(TL.steps + .4 + i * .5, w => AU.pluck(w, f, .1, .7)));
+  ev(TL.dusk, w => AU.pad(w, [164.8, 246.9], w + 2.4, 1.2, .05, 1.2));
+  ev(TL.notif, w => { AU.pluck(w, 1760, .12, .9, "sine"); AU.pluck(w + .12, 2349.3, .09, 1.1, "sine"); });
+  ev(TL.notif + .02, w => AU.glide(w, 160, 150, .3, .05, "sawtooth"));
+  ev(TL.seed, w => AU.glide(w, 120, 42, .5, .35));
+  TL.water.forEach((tw, i) => ev(tw, w => { AU.glide(w, 1500, 480, .14, .14); AU.pluck(w + .05, [523.3, 659.3, 784][i], .09, .9); }));
+  const B0 = TL.water[2], B1 = END - .6;
+  ev(B0, (w, off) => AU.pad(w, [261.6, 329.6, 392, 493.9, 587.3], w + (B1 - B0 - off), off > 0 ? .3 : 1.6, .045, 1.4), B1 - B0);
+  [784, 987.8, 1174.7, 1568].forEach((f, i) => ev(B0 + i * .08, w => AU.pluck(w, f, .08, 1.4, "sine")));
+  ev(TL.pen0, w => AU.sweep(w, TL.pen1 - TL.pen0, { f0: 2200, f1: 2800, q: 2, gain: .03, attack: .3 }));
+  ev(TL.pen1, w => AU.pluck(w, 2093, .07, 1.2, "sine")); ev(TL.pen1 + .15, w => AU.pluck(w, 2637, .06, 1.2, "sine"));
+}
+
+/* ---------- playback ---------- */
+let T = DUR, playing = false, wall = 0, from = 0;
+const $ = id => document.getElementById(id);
+const bar = $("bar"), pp = $("pp"), scrub = $("scrub"), clock = $("clock"), mute = $("mute");
+function play(at) {
+  if (at != null) T = at; if (T >= DUR - .01) T = 0;
+  AU.init(); AU.play(T - OFF);
+  from = T; wall = performance.now(); playing = true; pp.textContent = "Pause"; $("start").hidden = true; bar.hidden = false; poke();
+}
+function pause() { playing = false; AU.stop(); pp.textContent = T >= DUR - .01 ? "Replay" : "Play"; bar.classList.remove("idle"); }
+function seek(t) { T = clamp(t, 0, DUR); if (playing) play(T); else render(T); sync(); }
+function sync() { scrub.value = T.toFixed(2); clock.textContent = T.toFixed(1) + "s"; }
+let idleTimer = 0;
+function poke() { bar.classList.remove("idle"); clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (playing) bar.classList.add("idle"); }, 1800); }
+function frame(now) {
+  if (playing) { T = from + (now - wall) / 1000; if (T >= DUR) { T = DUR; render(T); pause(); if (REC) window.__done && window.__done(); } else render(T); sync(); }
+  requestAnimationFrame(frame);
+}
+$("start").addEventListener("click", () => play(0));
+pp.addEventListener("click", () => playing ? pause() : play());
+$("restart").addEventListener("click", () => play(0));
+scrub.addEventListener("input", () => seek(+scrub.value));
+mute.addEventListener("click", () => { AU.setMuted(!AU.muted); mute.textContent = AU.muted ? "Sound off" : "Sound on"; });
+$("fs").addEventListener("click", () => { const el = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen())?.catch?.(() => {}); });
+addEventListener("mousemove", poke); addEventListener("touchstart", poke, { passive: true });
+addEventListener("keydown", e => {
+  if (e.target === scrub && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+  if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); }
+  else if (e.key === "ArrowRight") seek(T + (e.shiftKey ? .1 : 1));
+  else if (e.key === "ArrowLeft") seek(T - (e.shiftKey ? .1 : 1));
+  else if (e.key === "r" || e.key === "R") play(0);
+  else if (e.key === "m" || e.key === "M") mute.click();
+  else if (e.key === "f" || e.key === "F") $("fs").click();
+  poke();
+});
+addEventListener("resize", resize);
+
+/* export hook: renders the whole score offline, so a video export can be frame-exact */
+window.renderAudio = async (sr = 48000) => {
+  const oc = new OfflineAudioContext(2, Math.ceil(sr * (DUR + .5)), sr);
+  const keep = { ctx: AU.ctx, comp: AU.comp, out: AU.out, noise: AU.noise, bus: AU.bus };
+  AU.ctx = oc; AU.bus = null;
+  AU.comp = oc.createDynamicsCompressor(); AU.comp.threshold.value = -16; AU.comp.ratio.value = 4;
+  AU.out = oc.createGain(); AU.out.gain.value = .9; AU.comp.connect(AU.out); AU.out.connect(oc.destination);
+  const len = sr * 2, nb = oc.createBuffer(1, len, sr), d = nb.getChannelData(0), r = rng(2);
+  for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; AU.noise = nb;
+  AU.play(-OFF - .04);
+  const buf = await oc.startRendering();
+  Object.assign(AU, keep);
+  return buf;
+};
+window.PROMO_DUR = DUR;
+
+const fontsReady = Promise.all([
+  document.fonts.load(`700 370px Gaegu`), document.fonts.load(`700 44px "Bricolage Grotesque"`),
+  document.fonts.load(`500 28px "Instrument Sans"`), document.fonts.load(`600 28px "Instrument Sans"`), document.fonts.load(`italic 400 24px "Instrument Sans"`), document.fonts.load(`400 24px "Instrument Sans"`)
+]).catch(() => {});
+window.promoReady = Promise.all([fontsReady, plantsReady]).then(() => { measureWordmark(); });
+if (REC) document.body.classList.add("rec");
+if (Q.has("t")) T = clamp(+Q.get("t"), 0, DUR);
+resize(); measureWordmark(); render(T); sync();
+window.promoReady.then(() => { if (!playing) render(T); });
+window.renderAt = t => { T = t; render(t); };
+requestAnimationFrame(frame);
+})();
+</script>

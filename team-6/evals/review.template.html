@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recommendation review</title>
+<style>
+  :root { --bg:#fff; --fg:#111318; --muted:#5a606c; --line:#e6e8ec; --soft:#f5f6f8; --brand:#2f45d6; --brand-soft:#eef0fd; --bad:#c0341d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 120px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .cols { display:flex; flex-wrap: wrap; gap: 20px; }
+  .cols > * { flex: 1 1 320px; min-width: 0; }
+  .records { background: var(--soft); border-radius: 12px; padding: 14px 16px; margin: 12px 0 20px; }
+  .records li { margin: 4px 0; font-size: 14px; }
+  .records ul { margin: 0; padding-left: 18px; }
+  .option { border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .option h3 { margin: 0 0 10px; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .rec { padding: 10px 0; border-top: 1px solid var(--line); }
+  .rec:first-of-type { border-top: 0; padding-top: 0; }
+  .rec b { display:block; }
+  .rec .why { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .quiet { padding: 18px 0; color: var(--muted); font-style: italic; }
+  .q { margin: 22px 0 8px; font-weight: 650; }
+  button, .btn { font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--fg); border-radius: 999px; padding: 8px 14px; min-height: 40px; }
+  button:hover { border-color: #b9bec8; }
+  button[aria-pressed="true"] { background: var(--fg); color: #fff; border-color: var(--fg); }
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button.primary:disabled { opacity: .4; cursor: default; }
+  .scale { display:flex; gap:6px; }
+  .scale button { width: 40px; padding: 0; border-radius: 10px; }
+  table.scores { width: 100%; border-collapse: collapse; }
+  table.scores td { padding: 6px 4px; vertical-align: middle; border-top: 1px solid var(--line); }
+  table.scores td:first-child { width: 34%; }
+  .dim { font-weight: 600; }
+  .anchor { font-size: 12px; color: var(--muted); }
+  .chips { display:flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { min-height: 34px; padding: 5px 11px; font-size: 13px; }
+  .chips.bad button[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); }
+  .bar { position: fixed; inset: auto 0 0 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); }
+  .bar .inner { max-width: 1100px; margin: 0 auto; padding: 12px 20px; display:flex; gap:10px; align-items:center; justify-content: space-between; }
+  .progress { height: 4px; background: var(--soft); border-radius: 4px; overflow: hidden; margin: 10px 0 18px; }
+  .progress span { display:block; height:100%; background: var(--brand); }
+  textarea, input[type=text] { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  details { margin: 10px 0; }
+  .colhead { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .warn { color: var(--bad); font-size: 13px; min-height: 18px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="bar" id="bar" hidden><div class="inner"><button id="back">Back</button><span class="warn" id="warn"></span><button class="primary" id="next">Next</button></div></div>
+<script>
+const PACKET = /*__PACKET__*/null;
+const RUBRIC = /*__RUBRIC__*/null;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const STORE = `review:${PACKET.version}`;
+
+// Seeded shuffle so each reviewer gets their own order and side assignment, reproducibly.
+function seeded(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+function plan(reviewer) {
+  const r = seeded(`${reviewer}:${PACKET.version}`);
+  const order = PACKET.scenarios.map((s) => s.id).map((id) => ({ id, k: r() })).sort((a, b) => a.k - b.k).map((x) => x.id);
+  const sides = Object.fromEntries(order.map((id) => [id, r() < 0.5 ? { A: 'x', B: 'y' } : { A: 'y', B: 'x' }]));
+  return { order, sides };
+}
+let state = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || null; } catch { return null; } })();
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch {} };
+
+function start() {
+  $('#bar').hidden = true;
+  $('#app').innerHTML = `
+    <h1>Recommendation review</h1>
+    <p class="muted">You will see ${PACKET.scenarios.length} short situations. For each, two systems suggest what the person could do next. You do not know which system is which, and the order changes for every reviewer.</p>
+    <p class="muted">Read the records first: they are everything the systems were allowed to know. Judge each list as a whole. An empty list means the system chose to stay quiet; judge whether that was right. About 30–40 minutes. Your answers save in this browser; export them at the end.</p>
+    <details><summary>Scoring guide (1 = poor, 5 = strong)</summary>
+      <table class="scores">${RUBRIC.dimensions.map((d) => `<tr><td><span class="dim">${d.label}</span><br><span class="anchor">${esc(d.question)}</span></td><td class="anchor">1 · ${esc(d.anchors[0])}<br>3 · ${esc(d.anchors[1])}<br>5 · ${esc(d.anchors[2])}</td></tr>`).join('')}</table>
+      <p class="small muted" style="margin-top:10px"><b>Groundedness failures</b> are hard fails: tick one whenever a list invents something about the person, whatever else you scored.</p>
+    </details>
+    <p class="q">Your name or initials</p>
+    <div class="row"><input type="text" id="who" style="max-width:280px" value="${esc(state?.reviewer || '')}" /><button class="primary" id="go">${state?.reviewer ? 'Continue' : 'Start'}</button></div>
+    ${state ? `<p class="small muted" style="margin-top:14px">${Object.keys(state.responses).length} of ${PACKET.scenarios.length} done. <button id="export2">Export</button> <button id="reset">Start over</button></p>` : ''}`;
+  $('#go').onclick = () => {
+    const who = $('#who').value.trim();
+    if (!who) return;
+    if (!state || state.reviewer !== who) state = { reviewer: who, packetVersion: PACKET.version, startedAt: new Date().toISOString(), ...plan(who), responses: {}, at: 0 };
+    save();
+    show(state.at || 0);
+  };
+  if ($('#export2')) $('#export2').onclick = exportAll;
+  if ($('#reset')) $('#reset').onclick = () => { if (confirm('Delete your answers in this browser?')) { localStorage.removeItem(STORE); state = null; start(); } };
+}
+
+function list(items) {
+  if (!items.length) return `<div class="quiet">Nothing needs you right now.</div>`;
+  return items.map((i) => `<div class="rec"><b>${esc(i.title)}</b>${i.body ? `<div>${esc(i.body)}</div>` : ''}<div class="why">${esc(i.reason)}</div></div>`).join('');
+}
+function scale(name, cur) {
+  return `<div class="scale" role="group">${[1, 2, 3, 4, 5].map((n) => `<button data-k="${name}" data-v="${n}" aria-pressed="${cur === n}">${n}</button>`).join('')}</div>`;
+}
+function chips(name, options, cur, bad) {
+  return `<div class="chips ${bad ? 'bad' : ''}">${options.map((o) => `<button data-k="${name}" data-v="${o.id}" title="${esc(o.hint || '')}" aria-pressed="${cur.includes(o.id)}">${esc(o.label)}</button>`).join('')}</div>`;
+}
+
+function show(n) {
+  state.at = n;
+  save();
+  if (n >= state.order.length) return done();
+  const id = state.order[n];
+  const s = PACKET.scenarios.find((x) => x.id === id);
+  const side = state.sides[id];
+  const set = { A: s[side.A], B: s[side.B] };
+  const r = state.responses[id] || (state.responses[id] = { scenario: id, A: side.A, B: side.B, preference: null, scores: { A: {}, B: {} }, hardFailures: { A: [], B: [] }, failures: { A: [], B: [] }, note: '', startedAt: Date.now() });
+  const scoreBlock = (L) =>
+    set[L].length
+      ? `<table class="scores">${RUBRIC.dimensions.map((d) => `<tr><td><span class="dim">${d.label}</span><br><span class="anchor">${esc(d.question)}</span></td><td>${scale(`${L}.${d.id}`, r.scores[L][d.id])}</td></tr>`).join('')}</table>`
+      : `<table class="scores"><tr><td><span class="dim">Staying quiet</span><br><span class="anchor">Was showing nothing the right call here?</span></td><td>${scale(`${L}.quiet`, r.scores[L].quiet)}</td></tr></table>`;
+  $('#bar').hidden = false;
+  $('#app').innerHTML = `
+    <div class="row" style="justify-content:space-between"><span class="small muted">${n + 1} of ${state.order.length}</span><button id="export">Export so far</button></div>
+    <div class="progress"><span style="width:${(n / state.order.length) * 100}%"></span></div>
+    <h1>Situation ${n + 1}</h1>
+    <p>${esc(s.situation)}</p>
+    <div class="records"><div class="colhead">What the systems know</div><ul>${s.records.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="cols">
+      <div class="option"><h3>A</h3>${list(set.A)}</div>
+      <div class="option"><h3>B</h3>${list(set.B)}</div>
+    </div>
+    <p class="q">1. Which would you rather receive?</p>
+    ${chips('preference', RUBRIC.preferences, r.preference ? [r.preference] : [], false)}
+    <p class="q">2. Score each list</p>
+    <details><summary class="small">Scoring guide: what 1, 3 and 5 mean</summary>
+      <table class="scores">${RUBRIC.dimensions.map((d) => `<tr><td><span class="dim">${d.label}</span></td><td class="anchor">1 · ${esc(d.anchors[0])}<br>3 · ${esc(d.anchors[1])}<br>5 · ${esc(d.anchors[2])}</td></tr>`).join('')}</table>
+    </details>
+    <div class="cols"><div><div class="colhead">A</div>${scoreBlock('A')}</div><div><div class="colhead">B</div>${scoreBlock('B')}</div></div>
+    <p class="q">3. Groundedness failures <span class="small muted">(tick any that apply; leave empty if none)</span></p>
+    <div class="cols">${['A', 'B'].map((L) => `<div><div class="colhead">${L}</div>${set[L].length ? chips(`${L}.hard`, RUBRIC.hardFailures, r.hardFailures[L], true) : '<p class="small muted">Nothing shown, nothing to check.</p>'}</div>`).join('')}</div>
+    <p class="q">4. If a list is weak, how? <span class="small muted">(optional, any that apply)</span></p>
+    <div class="cols"><div><div class="colhead">A</div>${chips('A.fail', RUBRIC.failureTypes, r.failures.A, false)}</div><div><div class="colhead">B</div>${chips('B.fail', RUBRIC.failureTypes, r.failures.B, false)}</div></div>
+    <p class="q">5. Anything else? <span class="small muted">(optional)</span></p>
+    <textarea id="note" rows="2">${esc(r.note)}</textarea>`;
+  window.scrollTo(0, 0);
+  document.querySelectorAll('#app [data-k]').forEach((b) =>
+    (b.onclick = () => {
+      const [L, what] = b.dataset.k.split('.');
+      const v = b.dataset.v;
+      if (b.dataset.k === 'preference') r.preference = v;
+      else if (what === 'hard' || what === 'fail') {
+        const arr = what === 'hard' ? r.hardFailures[L] : r.failures[L];
+        const i = arr.indexOf(v);
+        i < 0 ? arr.push(v) : arr.splice(i, 1);
+      } else r.scores[L][what] = Number(v);
+      save();
+      show(n);
+    }),
+  );
+  $('#note').oninput = (e) => { r.note = e.target.value; save(); };
+  $('#export').onclick = exportAll;
+  $('#back').onclick = () => (n ? show(n - 1) : start());
+  const need = (L) => (set[L].length ? RUBRIC.dimensions.every((d) => r.scores[L][d.id]) : !!r.scores[L].quiet);
+  const ok = r.preference && need('A') && need('B');
+  $('#next').disabled = !ok;
+  $('#warn').textContent = ok ? '' : 'Choose a preference and score both lists to continue.';
+  $('#next').onclick = () => { r.ms = Date.now() - r.startedAt; r.completedAt = new Date().toISOString(); save(); show(n + 1); };
+}
+
+function done() {
+  $('#bar').hidden = true;
+  $('#app').innerHTML = `<h1>Thank you</h1><p class="muted">All ${state.order.length} situations reviewed. Export your answers and send the file to the team. Nothing leaves this browser until you do.</p><div class="row"><button class="primary" id="ex">Export answers</button><button id="b">Back to the last one</button></div>`;
+  $('#ex').onclick = exportAll;
+  $('#b').onclick = () => show(state.order.length - 1);
+}
+
+function exportAll() {
+  const out = { reviewer: state.reviewer, packetVersion: state.packetVersion, startedAt: state.startedAt, exportedAt: new Date().toISOString(), responses: Object.values(state.responses).filter((r) => r.completedAt) };
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `review-${PACKET.version}-${state.reviewer.replace(/\W+/g, '-').toLowerCase()}.json`;
+  a.click();
+}
+
+state && state.packetVersion === PACKET.version ? start() : ((state = null), start());
+</script>
+</body>
+</html>

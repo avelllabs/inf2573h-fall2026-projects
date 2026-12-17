@@ -1,0 +1,5 @@
+__pycache__/
+generated/*.sqlite
+generated/*.sqlite-*
+generated/test-*/
+raw/

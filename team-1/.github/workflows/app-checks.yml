@@ -1,0 +1,79 @@
+name: App checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mobile:
+    name: Typecheck and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Mobile state, reminders, and household resolver
+        run: npm exec --yes --package=bun@1.3.13 -- bun test --isolate tests ../supabase/tests/household-resolver.test.ts
+
+
+  shared_fridges:
+    name: Shared fridge database contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: shared_fridges
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SHARED_FRIDGES_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/shared_fridges
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: bash supabase/tests/test-shared-fridges.sh
+      - name: Smart Reminders database contracts
+        run: >-
+          psql "$SHARED_FRIDGES_TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1
+          -f supabase/tests/smart-reminders-bootstrap.sql
+          -f supabase/migrations/20261019001702_smart_reminders.sql
+          -f supabase/migrations/20261019040445_recipe_reminders.sql
+          -f supabase/migrations/20261021013104_shelf_life_reminders.sql
+          -f supabase/tests/smart-reminders.sql
+          -f supabase/tests/shelf-life-reminders.sql
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: '2.9.6'
+      - name: Check household consumers
+        run: deno check supabase/functions/recipes/index.ts supabase/functions/lifecycle/index.ts supabase/functions/weekly-recap/index.ts supabase/functions/smart-reminders/index.ts supabase/functions/haul/index.ts supabase/functions/household-push/index.ts supabase/functions/welcome-email/index.ts supabase/functions/unsubscribe/index.ts supabase/functions/delete-account/index.ts supabase/functions/waitlist/index.ts supabase/functions/email-art/index.ts
+      - name: Smart Reminders delivery contracts
+        run: deno test --no-lock --allow-env=GEMINI_MODEL,GEMINI_FALLBACK_MODEL supabase/functions/smart-reminders/ supabase/functions/haul/ supabase/functions/_shared/comms_test.ts

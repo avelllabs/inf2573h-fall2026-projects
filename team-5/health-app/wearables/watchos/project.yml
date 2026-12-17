@@ -1,0 +1,83 @@
+name: FormeWatch
+options:
+  minimumXcodeGenVersion: 2.44.0
+  deploymentTarget:
+    watchOS: "10.0"
+    macOS: "13.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: 1
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  FormeWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - Sources
+      - Assets.xcassets
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Forme
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.eddie.form
+        WKRunsIndependentlyOfCompanionApp: true
+        NSHealthShareUsageDescription: Forme reads your heart rate only during workouts you choose to monitor. Readings are not sent to Forme cloud or AI.
+        NSMotionUsageDescription: Forme uses wrist motion only when you enable experimental automatic repetition estimates. Motion stays in memory on this watch.
+        NSHealthUpdateUsageDescription: Forme starts a workout session to enable live heart-rate monitoring. Forme does not save a duplicate workout to Apple Health.
+        WKBackgroundModes:
+          - workout-processing
+    entitlements:
+      path: FormeWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eddie.form.watchkitapp
+        PRODUCT_NAME: FormeWatch
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: YES
+        TARGETED_DEVICE_FAMILY: "4"
+  FormeWatchCore:
+    type: framework
+    platform: macOS
+    sources:
+      - Sources/WorkoutModel.swift
+      - Sources/MotionRepDetector.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eddie.form.watchcore
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+  FormeWatchCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: FormeWatchCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eddie.form.watchcore.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  FormeWatch:
+    build:
+      targets:
+        FormeWatch: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  FormeWatchCoreTests:
+    build:
+      targets:
+        FormeWatchCore: all
+        FormeWatchCoreTests: [test]
+    test:
+      targets:
+        - FormeWatchCoreTests

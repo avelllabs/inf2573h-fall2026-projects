@@ -1,0 +1,105 @@
+section,question,answer,count
+funnel,Consented and started,,18
+funnel,Finished,,18
+assignment,Order,AB (Concierge first),8
+assignment,Order,BA (Friend first),10
+q1,Going out per month,1-2,4
+q1,Going out per month,3-4,8
+q1,Going out per month,5+,5
+q1,Going out per month,Skipped,1
+q2,Kinds of nights,Live music,11
+q2,Kinds of nights,Comedy,4
+q2,Kinds of nights,Markets,12
+q2,Kinds of nights,Board games,9
+q2,Kinds of nights,Dance,6
+q2,Kinds of nights,Art shows,4
+q2,Kinds of nights,Food pop-ups,11
+q2,Kinds of nights,Theatre,6
+q2,Kinds of nights,Jazz,4
+q2,Kinds of nights,Zines,0
+q3,Ideal night (1 chill-5 wild),1,2
+q3,Ideal night (1 chill-5 wild),2,5
+q3,Ideal night (1 chill-5 wild),3,4
+q3,Ideal night (1 chill-5 wild),4,1
+q3,Ideal night (1 chill-5 wild),5,0
+q3,Ideal night (1 chill-5 wild),Skipped,6
+q4,New places or favourites (1 favourites-5 new),2,6
+q4,New places or favourites (1 favourites-5 new),3,4
+q4,New places or favourites (1 favourites-5 new),4,3
+q4,New places or favourites (1 favourites-5 new),Skipped,5
+q5,Nights that work,Mon,4
+q5,Nights that work,Tue,4
+q5,Nights that work,Wed,4
+q5,Nights that work,Thu,6
+q5,Nights that work,Fri,15
+q5,Nights that work,Sat,16
+q5,Nights that work,Sun,9
+q5,Nights that work,Skipped,1
+q6,Start time,Before 6,2
+q6,Start time,6-8 PM,14
+q6,Start time,After 8,2
+q6,Start time,After 10,0
+q7,Travel,15 min,0
+q7,Travel,30 min,11
+q7,Travel,45 min,3
+q7,Travel,60+ min,3
+q7,Travel,Skipped,1
+q8,Usual spend,Under $20,3
+q8,Usual spend,$20-40,4
+q8,Usual spend,$40-80,9
+q8,Usual spend,$80+,1
+q8,Usual spend,Skipped,1
+q9,Group size,2,2
+q9,Group size,3-4,13
+q9,Group size,5+,2
+q9,Group size,Skipped,1
+q10,Who makes the plan,Me,5
+q10,Who makes the plan,Someone else,6
+q10,Who makes the plan,We vote,6
+q10,Who makes the plan,Nobody,1
+q11,What stalls a plan,Cost,5
+q11,What stalls a plan,Timing,7
+q11,What stalls a plan,No one decides,2
+q11,What stalls a plan,Too far,0
+q11,What stalls a plan,Nothing appeals,2
+q11,What stalls a plan,Something else,1
+q11,What stalls a plan,Skipped,1
+voice,Voice kept,A Concierge,7
+voice,Voice kept,B Friend,11
+voice,Order,Kept first heard,13
+voice,Order,Kept second heard,5
+last,Overall ease SEQ (1-7),1,1
+last,Overall ease SEQ (1-7),2,0
+last,Overall ease SEQ (1-7),3,1
+last,Overall ease SEQ (1-7),4,2
+last,Overall ease SEQ (1-7),5,5
+last,Overall ease SEQ (1-7),6,5
+last,Overall ease SEQ (1-7),7,4
+last,Part used most,Discover,4
+last,Part used most,Map,3
+last,Part used most,Squads,3
+last,Part used most,Plan with Sidekick,8
+last,Part used most,Profile,0
+last,Call or form (1 call-5 form),1,1
+last,Call or form (1 call-5 form),2,3
+last,Call or form (1 call-5 form),3,2
+last,Call or form (1 call-5 form),4,6
+last,Call or form (1 call-5 form),5,6
+last,Comfortable sharing (1-5),1,1
+last,Comfortable sharing (1-5),2,1
+last,Comfortable sharing (1-5),3,2
+last,Comfortable sharing (1-5),4,4
+last,Comfortable sharing (1-5),5,10
+last,Taste match (1-5),2,1
+last,Taste match (1-5),3,6
+last,Taste match (1-5),4,10
+last,Taste match (1-5),5,1
+last,Send link this week (1-5),1,2
+last,Send link this week (1-5),2,1
+last,Send link this week (1-5),3,8
+last,Send link this week (1-5),4,5
+last,Send link this week (1-5),5,2
+look,Look vote,Paper & Yellow,4
+look,Look vote,Current design,4
+look,Look vote,Violet Night,2
+look,Look vote,Tomato Glow,2

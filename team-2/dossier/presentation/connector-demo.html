@@ -1,0 +1,579 @@
+<title>Bloom connector demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Gaegu:wght@700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* 1920x1080 stage, letterboxed. Bloom's own tokens (app/src/app/globals.css). */
+:root {
+  --paper: #f5efe4; --card: #fbf8f2; --ink: #1e2a5a; --ink-2: #4a5280; --muted: #6c6886; --line: #e2d8c8;
+  --cobalt: #3155c9; --peri: #aab6ee; --peri-soft: #dfe4fa; --blush: #f4d2de; --blush-deep: #efa8c0; --leaf: #5e8f62; --butter: #f2c45a;
+  --night: #1e2a5a; --deep: #141c40;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Gaegu", "Comic Neue", cursive;
+  --display: "Bricolage Grotesque", "Instrument Sans", sans-serif;
+  /* the assistant's side: warm neutral, kept simple */
+  --c-bg: #faf9f5; --c-side: #f3f1ea; --c-ink: #2b2a27; --c-muted: #77746b; --c-line: #e6e2d6; --c-accent: #c96442;
+  --serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; background: #0f1530; overflow: hidden; font-family: var(--sans); }
+#wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--night); overflow: hidden; color: var(--paper); }
+
+/* ---------- top: the five beats ---------- */
+#beats { position: absolute; left: 110px; top: 46px; display: flex; gap: 14px; }
+.beat { display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 12px; border-radius: 999px; font: 600 26px/1 var(--sans); color: rgba(245,239,228,.5); background: rgba(245,239,228,.06); transition: none; }
+.beat b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(245,239,228,.12); font-size: 22px; }
+.beat.on { color: var(--ink); background: var(--paper); }
+.beat.on b { background: var(--blush); color: #8c2f4f; }
+.beat.done { color: rgba(245,239,228,.8); }
+.beat.done b { background: var(--leaf); color: var(--paper); }
+
+/* ---------- the laptop window ---------- */
+#win { position: absolute; left: 110px; top: 122px; width: 1700px; height: 860px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(5,10,30,.45); transform-origin: 0 50%; }
+#chrome { height: 64px; background: #ece8df; display: flex; align-items: center; gap: 22px; padding: 0 24px; border-bottom: 1px solid #ddd6c8; }
+.lights { display: flex; gap: 10px; }
+.lights i { width: 16px; height: 16px; border-radius: 50%; background: #e0574f; } .lights i:nth-child(2) { background: #e9b33b; } .lights i:nth-child(3) { background: #5fb752; }
+#url { flex: 1; max-width: 980px; margin: 0 auto; height: 42px; border-radius: 12px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 18px; font: 500 22px/1 var(--sans); color: #4b4a46; white-space: nowrap; overflow: hidden; }
+#url svg { width: 18px; height: 18px; flex: none; opacity: .55; }
+#url .host { color: #1d1d1b; }
+#view { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; overflow: hidden; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.cam { position: absolute; inset: 0; transform-origin: 0 0; }
+
+/* ---------- Bloom web: Settings ---------- */
+.bloom { background: var(--paper); color: var(--ink); display: flex; height: 100%; }
+.side { width: 300px; flex: none; background: var(--ink); color: var(--paper); padding: 34px 22px; display: flex; flex-direction: column; }
+.brand { font: 700 50px/1 var(--hand); padding: 0 12px; color: var(--paper); }
+.brand-sub { color: var(--peri); margin: 8px 12px 34px; font-size: 19px; }
+.nav { display: flex; flex-direction: column; gap: 6px; }
+.nav span { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 12px; font-size: 22px; color: rgba(245,239,228,.78); }
+.nav span.plant { border: 1.5px dashed rgba(244,210,222,.6); color: var(--blush); margin: 6px 0; }
+.nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.side-foot { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--paper); color: var(--ink); font-size: 21px; font-weight: 600; }
+.avatar { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blush); color: #8c2f4f; font: 700 18px/1 var(--sans); flex: none; }
+.main { flex: 1; padding: 56px 72px; overflow: hidden; }
+.eyebrow { font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+.display-sm { font: 700 64px/1.05 var(--hand); margin: 0 0 30px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 30px 34px; }
+.card + .card { margin-top: 22px; }
+.section-title { font: 700 26px/1.3 var(--sans); margin: 0 0 8px; }
+.sub { color: var(--ink-2); font-size: 21px; line-height: 1.5; margin: 0; }
+.connect-url { display: flex; gap: 14px; margin-top: 22px; align-items: center; }
+.input { flex: 1; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 15px 18px; font: 500 22px/1 var(--sans); color: var(--ink); white-space: nowrap; overflow: hidden; }
+.input .sel { background: transparent; }
+.input.selected .sel { background: #c9d4f7; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid transparent; border-radius: 999px; padding: 14px 28px; font: 600 22px/1 var(--sans); white-space: nowrap; }
+.btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-dark { background: var(--ink); color: var(--paper); }
+.btn.pressed { transform: scale(.96); }
+.dim-card { opacity: .55; }
+.copied { background: var(--ink); color: var(--paper); }
+
+/* ---------- Bloom web: permission page ---------- */
+.consent { background: var(--paper); color: var(--ink); height: 100%; display: grid; justify-items: center; overflow: hidden; }
+.consent-in { width: 900px; padding: 56px 0; }
+.consent-in .display-sm { margin-bottom: 24px; }
+.who { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font-size: 21px; color: var(--ink-2); }
+.who .link { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+.consent ul { margin: 0 0 18px; padding-left: 1.2em; display: grid; gap: 10px; font-size: 21px; line-height: 1.45; }
+.consent ul:last-child { margin-bottom: 0; }
+.fine { font-size: 18px; color: var(--muted); margin: 22px 0; }
+.actions { display: flex; gap: 14px; }
+.leaving { font-size: 22px; color: var(--ink-2); }
+
+/* ---------- the assistant ---------- */
+.cl { background: var(--c-bg); color: var(--c-ink); height: 100%; display: flex; }
+.cl-side { width: 84px; flex: none; background: var(--c-side); border-right: 1px solid var(--c-line); display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 28px; }
+.cl-side i { width: 34px; height: 34px; border-radius: 10px; background: #e4e0d4; }
+.cl-side i.mark { background: var(--c-accent); border-radius: 50%; }
+.cl-main { flex: 1; position: relative; overflow: hidden; }
+.crumb { font-size: 20px; color: var(--c-muted); margin: 0 0 8px; }
+.cl-h { font: 500 50px/1.1 var(--serif); margin: 0 0 10px; color: var(--c-ink); }
+.cl-sub { font-size: 21px; color: var(--c-muted); margin: 0 0 30px; }
+.cl-pad { padding: 52px 80px; }
+.cl-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cl-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 12px; font: 600 21px/1 var(--sans); background: var(--c-ink); color: #fff; border: 1.5px solid var(--c-ink); }
+.cl-btn.light { background: #fff; color: var(--c-ink); border-color: var(--c-line); }
+.cl-list { border: 1px solid var(--c-line); border-radius: 16px; background: #fff; }
+.cl-row { display: flex; align-items: center; gap: 18px; padding: 22px 26px; font-size: 22px; }
+.cl-row + .cl-row { border-top: 1px solid var(--c-line); }
+.cl-row .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font: 700 22px/1 var(--sans); color: #fff; flex: none; }
+.cl-row .nm { flex: 1; } .cl-row .nm small { display: block; font-size: 17px; color: var(--c-muted); margin-top: 4px; }
+.menu { position: absolute; right: 80px; top: 122px; width: 380px; background: #fff; border: 1px solid var(--c-line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.12); padding: 8px; font-size: 21px; }
+.menu div { padding: 16px 18px; border-radius: 10px; }
+.menu div.hl { background: #f1eee6; }
+.veil { position: absolute; inset: 0; background: rgba(40,38,34,.32); }
+.modal { position: absolute; left: 50%; top: 50%; width: 860px; transform: translate(-50%,-50%); background: #fff; border-radius: 20px; padding: 40px 44px; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+.modal h3 { font: 500 36px/1.1 var(--serif); margin: 0 0 10px; }
+.modal p { font-size: 19px; color: var(--c-muted); margin: 0 0 26px; }
+.field { margin-bottom: 22px; } .field label { display: block; font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.field .box { border: 1.5px solid var(--c-line); border-radius: 12px; padding: 16px 18px; font-size: 22px; min-height: 58px; white-space: nowrap; overflow: hidden; }
+.field .box.focus { border-color: #8a877d; }
+.field .ph { color: #a8a59b; }
+.modal .row { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.caret { display: inline-block; width: 2px; height: 1.05em; background: currentColor; vertical-align: -0.15em; margin-left: 1px; }
+.paste { background: #dbe3fb; border-radius: 4px; }
+.toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--c-ink); color: #fff; padding: 16px 26px; border-radius: 12px; font-size: 21px; display: flex; gap: 12px; align-items: center; }
+
+/* chat */
+.chat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+.thread { width: 1120px; flex: 1; padding: 54px 0 0; display: flex; flex-direction: column; gap: 26px; overflow: hidden; }
+.hello { font: 500 52px/1.15 var(--serif); text-align: center; margin: 120px 0 0; color: var(--c-ink); }
+.me { align-self: flex-end; max-width: 820px; background: #efece3; border-radius: 18px; padding: 18px 24px; font-size: 24px; line-height: 1.45; }
+.tool { display: flex; align-items: center; gap: 14px; font-size: 21px; color: var(--c-muted); border: 1px solid var(--c-line); border-radius: 12px; padding: 12px 18px; align-self: flex-start; background: #fff; }
+.tool .bl { width: 30px; height: 30px; border-radius: 8px; background: var(--cobalt); color: var(--paper); display: grid; place-items: center; font: 700 17px/1 var(--hand); }
+.tool code { font: 600 20px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--c-ink); }
+.tool .st { width: 24px; height: 24px; }
+.spin { border: 3px solid #d8d4c8; border-top-color: var(--c-ink); border-radius: 50%; }
+.reply { font: 400 25px/1.55 var(--serif); color: var(--c-ink); max-width: 1000px; }
+.reply p { margin: 0 0 10px; }
+.reply ol { margin: 0; padding-left: 1.4em; }
+.reply li { margin: 4px 0; }
+.composer { width: 1120px; margin: 0 0 40px; border: 1px solid var(--c-line); border-radius: 22px; background: #fff; padding: 22px 26px 18px; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+.composer .txt { font-size: 24px; min-height: 36px; line-height: 1.45; }
+.composer .ph { color: #a8a59b; }
+.composer .bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--c-line); border-radius: 999px; padding: 8px 16px 8px 8px; font-size: 18px; color: var(--c-muted); }
+.chip .bl { width: 26px; height: 26px; border-radius: 50%; background: var(--cobalt); color: var(--paper); display: grid; place-items: center; font: 700 15px/1 var(--hand); }
+.send { margin-left: auto; width: 46px; height: 46px; border-radius: 12px; background: var(--c-accent); display: grid; place-items: center; }
+.send svg { width: 22px; height: 22px; }
+
+/* ---------- the phone ---------- */
+#phone { position: absolute; left: 1390px; top: 150px; width: 420px; height: 870px; border-radius: 66px; background: #16161a; padding: 14px; box-shadow: 0 40px 90px rgba(5,10,30,.5); opacity: 0; }
+#screen { position: relative; width: 100%; height: 100%; border-radius: 54px; overflow: hidden; background: var(--paper); color: var(--ink); }
+.island { position: absolute; left: 50%; top: 14px; width: 118px; height: 34px; border-radius: 20px; background: #000; transform: translateX(-50%); z-index: 3; }
+.status { display: flex; justify-content: space-between; padding: 22px 34px 0; font: 600 17px/1 var(--sans); }
+.ph-body { padding: 30px 22px 0; }
+.ph-date { font-size: 15px; color: var(--ink-2); margin: 0 0 4px; }
+.ph-hi { font: 700 34px/1.1 var(--hand); margin: 0 0 16px; } .ph-hi em { font-style: normal; color: var(--cobalt); }
+.ph-garden { height: 150px; border-radius: 18px; background: linear-gradient(180deg, #ece9f2 0%, #e8eef5 45%, #f1ece0 100%); box-shadow: 6px 6px 0 var(--blush-deep); padding: 14px 16px; position: relative; overflow: hidden; }
+.ph-garden b { font: 700 22px/1 var(--hand); display: block; } .ph-garden small { font-size: 13px; color: var(--ink-2); }
+.ph-garden svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 92px; }
+.ph-today { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 2px 10px; } .ph-today b { font-size: 20px; } .ph-today span { font-size: 14px; color: var(--muted); }
+.ph-step { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px; margin-bottom: 10px; }
+.ph-step i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #9a96ad; flex: none; margin-top: 1px; }
+.ph-step div { font-size: 16px; line-height: 1.3; } .ph-step small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.ph-step.new { box-shadow: 0 0 0 2px var(--peri); }
+.ph-tabs { position: absolute; left: 16px; right: 16px; bottom: 18px; height: 70px; border-radius: 36px; background: rgba(251,248,242,.96); border: 1px solid var(--line); display: flex; justify-content: space-around; align-items: center; font-size: 11px; font-weight: 600; }
+.ph-tabs span { display: grid; justify-items: center; gap: 4px; } .ph-tabs span.on { color: var(--cobalt); }
+.ph-tabs i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid currentColor; }
+.sync { position: absolute; left: 22px; right: 22px; top: 60px; z-index: 2; background: rgba(30,42,90,.94); color: var(--paper); border-radius: 18px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-size: 15px; line-height: 1.3; }
+.sync .bl { width: 34px; height: 34px; border-radius: 9px; background: var(--paper); color: var(--cobalt); display: grid; place-items: center; font: 700 19px/1 var(--hand); flex: none; }
+
+/* ---------- overlays ---------- */
+#title { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: var(--night); }
+#title .k { font: 600 28px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--peri); margin-bottom: 22px; }
+#title h1 { font: 700 128px/1 var(--hand); margin: 0; color: var(--paper); }
+#title h1 em { font-style: normal; color: var(--blush); }
+#cap { position: absolute; left: 110px; right: 110px; bottom: 24px; text-align: center; font: 600 30px/1.2 var(--sans); color: var(--paper); opacity: 0; }
+#endcap { position: absolute; left: 110px; top: 470px; width: 1180px; opacity: 0; }
+#endcap .k { font: 600 26px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--peri); margin-bottom: 18px; }
+#endcap h2 { font: 700 92px/1.02 var(--hand); margin: 0; color: var(--paper); }
+#endcap h2 em { font-style: normal; color: var(--blush); }
+#cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; pointer-events: none; z-index: 20; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+#ring { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 4px solid var(--cobalt); opacity: 0; z-index: 19; pointer-events: none; }
+
+/* ---------- player ---------- */
+#bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; width: min(720px, calc(100% - 32px)); display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(20,28,64,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--paper); transition: opacity .3s ease; z-index: 50; }
+#bar.idle { opacity: 0; }
+#bar button { font: inherit; color: inherit; background: rgba(245,239,228,.1); border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+#bar button:hover { background: rgba(245,239,228,.2); }
+#bar button:focus-visible, #scrub:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
+#scrub { flex: 1; min-width: 0; accent-color: var(--peri); }
+#clock { font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; opacity: .8; }
+body.rec #bar { display: none; }
+</style>
+
+<div id="wrap">
+<div id="stage" role="img" aria-label="Animated demo: Kehan copies Bloom's connector address, adds it in Claude, allows it on Bloom's permission page, asks Claude to plant an idea, and the idea appears on the phone">
+
+  <div id="beats">
+    <div class="beat" data-b="0"><b>1</b>Copy the address</div>
+    <div class="beat" data-b="1"><b>2</b>Add it in Claude</div>
+    <div class="beat" data-b="2"><b>3</b>Allow</div>
+    <div class="beat" data-b="3"><b>4</b>Just ask</div>
+    <div class="beat" data-b="4"><b>5</b>On the phone</div>
+  </div>
+
+  <div id="win">
+    <div id="chrome">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div id="url"><svg viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg><span id="urltext"></span></div>
+    </div>
+    <div id="view">
+
+      <!-- A · Bloom → Settings → Use Bloom from your AI (ConnectAssistant.tsx) -->
+      <section class="scene" id="sA"><div class="cam" id="camA">
+        <div class="bloom">
+          <aside class="side">
+            <div class="brand">Bloom</div>
+            <p class="brand-sub">From someday to started.</p>
+            <nav class="nav">
+              <span><svg viewBox="0 0 24 24"><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8"/></svg>Home</span>
+              <span><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg>Growing</span>
+              <span class="plant"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Plant an idea</span>
+              <span><svg viewBox="0 0 24 24"><path d="M4 6h6l2 2h8v10H4zM8 14l2.5-3l2.5 3l2-2l3 3"/></svg>Materials</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c0-4 3-6 6-6c0 4-3 6-6 6M12 14c0-3-2.5-5-5.5-5c0 3 2.5 5 5.5 5M6 20h12"/></svg>Garden</span>
+              <span><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M16 10.5a2.5 2.5 0 1 0-1-4.8M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 14.2c2.6.3 4.5 2.2 4.5 4.8"/></svg>Community</span>
+            </nav>
+            <div class="side-foot"><span class="avatar">K</span>Kehan</div>
+          </aside>
+          <main class="main">
+            <h1 class="display-sm">Settings</h1>
+            <section class="card dim-card"><h2 class="section-title">Notifications</h2><p class="sub">Gentle reminders for the steps you've given a time.</p></section>
+            <section class="card" id="connectCard">
+              <h2 class="section-title">Use Bloom from your AI</h2>
+              <p class="sub">Add Bloom as a connector in Claude, ChatGPT or another assistant that supports MCP: paste this address, then sign in with Google and allow it. Your assistant can then see today's steps, plant ideas and tick steps done. It never deletes anything, and it doesn't use your AI breakdowns.</p>
+              <div class="connect-url">
+                <div class="input" id="addrBox"><span class="sel">https://inf2573-group-two.vercel.app/api/mcp</span></div>
+                <span class="btn btn-ghost" id="copyBtn">Copy</span>
+              </div>
+            </section>
+            <section class="card dim-card"><h2 class="section-title">Your plan: Free</h2><p class="sub">The whole core loop, forever.</p></section>
+          </main>
+        </div>
+      </div></section>
+
+      <!-- B · Claude → Customize → Connectors → Add custom connector -->
+      <section class="scene" id="sB"><div class="cam" id="camB">
+        <div class="cl">
+          <aside class="cl-side"><i class="mark"></i><i></i><i></i><i></i></aside>
+          <main class="cl-main">
+            <div class="cl-pad">
+              <div class="cl-top">
+                <div>
+                  <p class="crumb">Customize › Connectors</p>
+                  <h2 class="cl-h">Connectors</h2>
+                  <p class="cl-sub">Let Claude use your tools and data.</p>
+                </div>
+                <span class="cl-btn light" id="addBtn">+ Add</span>
+              </div>
+              <div class="cl-list">
+                <div class="cl-row"><span class="ic" style="background:#6b7280">G</span><span class="nm">Google Drive<small>Connected</small></span></div>
+                <div class="cl-row"><span class="ic" style="background:#8b8f99">C</span><span class="nm">Calendar<small>Connected</small></span></div>
+                <div class="cl-row" id="bloomRow" style="opacity:0"><span class="ic" style="background:var(--cobalt);font-family:var(--hand);font-size:26px">B</span><span class="nm">Bloom<small>Custom · inf2573-group-two.vercel.app</small></span><span class="cl-btn" id="connectBtn">Connect</span></div>
+              </div>
+            </div>
+            <div class="menu" id="menu"><div>Browse connectors</div><div id="customItem">Add custom connector</div></div>
+            <div class="veil" id="veil"></div>
+            <div class="modal" id="modal">
+              <h3>Add custom connector</h3>
+              <p>Paste the address of a remote MCP server.</p>
+              <div class="field"><label>Name</label><div class="box" id="nameBox"></div></div>
+              <div class="field"><label>Remote MCP server URL</label><div class="box" id="urlBox"></div></div>
+              <div class="row"><span class="cl-btn light">Cancel</span><span class="cl-btn" id="modalAdd">Add</span></div>
+            </div>
+          </main>
+        </div>
+      </div></section>
+
+      <!-- C · Bloom's permission page (oauth/consent + ConsentChoice.tsx) -->
+      <section class="scene" id="sC"><div class="cam" id="camC">
+        <div class="consent"><div class="consent-in">
+          <p class="eyebrow">Bloom connector</p>
+          <h1 class="display-sm">Connect Claude to your garden?</h1>
+          <div id="askC">
+            <div class="who"><span class="avatar">K</span>Signed in as kehan@example.test <span class="link">Use another account</span></div>
+            <section class="card">
+              <h2 class="section-title">Claude will be able to</h2>
+              <ul>
+                <li>See your ideas, their steps and today's list</li>
+                <li>Read the notes and voice memo transcripts on your Materials shelf</li>
+                <li>Plant ideas, add steps, change reminders and tick steps done</li>
+              </ul>
+              <h2 class="section-title">It can't</h2>
+              <ul><li>Delete anything, or open your photos and files</li></ul>
+            </section>
+            <p class="fine">You'll go back to claude.ai. You can disconnect Claude any time in Settings.</p>
+            <div class="actions"><span class="btn btn-dark" id="allowBtn">Allow</span><span class="btn btn-ghost">Don't allow</span></div>
+          </div>
+          <p class="leaving" id="leaving">Taking you back to your assistant…</p>
+        </div></div>
+      </div></section>
+
+      <!-- D · Asking Claude -->
+      <section class="scene" id="sD"><div class="cam" id="camD">
+        <div class="cl">
+          <aside class="cl-side"><i class="mark"></i><i></i><i></i><i></i></aside>
+          <main class="cl-main">
+            <div class="chat">
+              <div class="thread" id="thread">
+                <p class="hello" id="hello">Good afternoon, Kehan</p>
+                <div class="me" id="meMsg"></div>
+                <div class="tool" id="tool1"><span class="bl">B</span>Bloom <code>plant_idea</code><span class="st" id="st1"></span></div>
+                <div class="reply" id="reply"></div>
+              </div>
+              <div class="composer">
+                <div class="txt" id="compose"></div>
+                <div class="bar"><span class="chip"><span class="bl">B</span>Bloom</span><span class="send" id="sendBtn"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              </div>
+            </div>
+            <div class="toast" id="toast"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#9fd49a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Bloom is connected</div>
+          </main>
+        </div>
+      </div></section>
+
+    </div>
+  </div>
+
+  <!-- E · the phone: the same garden, Today -->
+  <div id="phone"><div id="screen">
+    <div class="island"></div>
+    <div class="status"><span>2:14</span><span>●●● ▮</span></div>
+    <div class="sync" id="sync"><span class="bl">B</span><span><b>Bloom</b><br>New idea from Claude: Paint a portrait series of my cat</span></div>
+    <div class="ph-body">
+      <p class="ph-date">Thursday, December 3</p>
+      <p class="ph-hi">Good afternoon, <em>Kehan</em></p>
+      <div class="ph-garden"><b>Your garden</b><small id="phCount">4 growing · 3 bloomed</small>
+        <svg viewBox="0 0 380 92" preserveAspectRatio="none"><path d="M0 70 C80 60 160 78 240 66 S340 64 380 70 V92 H0Z" fill="#dce6d3"/>
+          <g stroke="#5e8f62" stroke-width="3" fill="none"><path d="M70 72V40"/><path d="M190 70V30"/><path d="M300 72V46"/></g>
+          <circle cx="70" cy="36" r="9" fill="#efa8c0"/><circle cx="300" cy="42" r="9" fill="#f2c45a"/>
+          <g id="newBud" opacity="0"><path d="M190 30 c-8 -4 -8 -16 0 -20 c8 4 8 16 0 20z" fill="#8e9deb"/></g>
+        </svg>
+      </div>
+      <div class="ph-today"><b>Today</b><span id="phDone">0 of 3 done</span></div>
+      <div id="phSteps"></div>
+    </div>
+    <div class="ph-tabs"><span class="on"><i></i>Today</span><span><i></i>Growing</span><span><i></i>Plant</span><span><i></i>Garden</span><span><i></i>You</span></div>
+  </div></div>
+
+  <div id="endcap"><div class="k">From Claude to your phone</div><h2>Now, <em>on the phone</em> →</h2></div>
+  <div id="cap"></div>
+  <div id="title"><div class="k">Bloom connector · MCP</div><h1>Bloom, <em>inside Claude</em></h1></div>
+  <div id="ring"></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.4 3.9 7.4-2.9 1.5-3.9-7.5L4.4 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+</div>
+
+<div id="bar">
+  <button id="pp" type="button">Play</button>
+  <input id="scrub" type="range" min="0" max="30" step="0.01" value="0" aria-label="Timeline">
+  <span id="clock">0.0s</span>
+  <button id="fs" type="button">Full screen</button>
+</div>
+
+<script>
+"use strict";
+/* ============ content: edit here ============ */
+const ADDR = "https://inf2573-group-two.vercel.app/api/mcp";
+const PROMPT = "I want to paint a portrait series of my cat. Plant it in Bloom with a few small first steps.";
+const IDEA = "Paint a portrait series of my cat";
+// These are the steps actually planted through the Bloom connector on Nov 27 (idea 670d0f8b…), so the phone matches live.
+const STEPS = [
+  "Take 10 photos of your cat in window light",
+  "Pick the 3 poses you like most",
+  "Sketch the first pose in pencil for 20 minutes",
+];
+const REPLY_HEAD = `Done. I planted <b>${IDEA}</b> in your Bloom garden with three small first steps:`;
+const REPLY_TAIL = "Start with the photos tonight. It only takes a few minutes, and you'll see the idea growing on your phone.";
+
+/* ============ timeline (seconds) ============ */
+const DUR = 30;
+window.PROMO_DUR = DUR;
+// Each beat: [start, end] for its scene, plus the caption under the window
+const BEATS = [[1.6, 6.6], [6.6, 13.4], [13.4, 17.6], [17.6, 25.4], [25.4, DUR]];
+const CAPS = [
+  "In Bloom's Settings, copy the connector address.",
+  "In Claude: Customize › Connectors › Add custom connector. Paste it.",
+  "Bloom asks first. Kehan sees exactly what Claude can and can't do.",
+  "Now just ask. Claude plants the idea in Kehan's own garden.",
+  "",
+];
+
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const out = x => 1 - Math.pow(1 - x, 3);
+const k = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const fade = (t, a, b, f = .35) => Math.min(k(t, a - f, a + f * 0), 1) * (1 - k(t, b - f * 0, b + f)); // in at a, out at b
+
+const stage = $("stage");
+let S = 1;
+function fit() {
+  if (document.body.classList.contains("rec")) { S = 1; stage.style.transform = "none"; return; }
+  S = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${(innerWidth - 1920 * S) / 2}px, ${(innerHeight - 1080 * S) / 2}px) scale(${S})`;
+}
+addEventListener("resize", () => { fit(); renderAt(T); });
+
+// where an element's centre sits on the stage, in stage pixels
+function at(id, dx = 0, dy = 0) {
+  const r = $(id).getBoundingClientRect(), s = stage.getBoundingClientRect();
+  return [(r.left + r.width / 2 - s.left) / S + dx, (r.top + r.height / 2 - s.top) / S + dy];
+}
+
+// cursor path: [time, target] — target is an element id, or [x, y]
+const PATH = [
+  [0, [1500, 1200]],
+  [2.2, [1300, 760]],
+  [3.5, "copyBtn"], [4.4, "copyBtn"],
+  [6.0, [1500, 900]],
+  [7.6, "addBtn"], [8.2, "addBtn"],
+  [8.9, "customItem"], [9.2, "customItem"],
+  [10.0, "urlBox"], [10.8, "urlBox"],
+  [11.5, "modalAdd"], [11.9, "modalAdd"],
+  [12.5, "connectBtn"], [13.1, "connectBtn"],
+  [14.6, [1100, 900]],
+  [15.6, "allowBtn"], [16.2, "allowBtn"],
+  [17.6, [1300, 980]],
+  [20.8, "sendBtn"], [21.4, "sendBtn"],
+  [23.0, [1700, 1150]],
+];
+const CLICKS = [3.9, 8.0, 9.0, 10.5, 11.7, 12.8, 15.9, 21.2];
+
+function cursorAt(t) {
+  let i = 0; while (i < PATH.length - 1 && PATH[i + 1][0] <= t) i++;
+  const p = PATH[i], q = PATH[Math.min(i + 1, PATH.length - 1)];
+  const pos = g => typeof g === "string" ? at(g, 6, 8) : g;
+  const a = pos(p[1]), b = pos(q[1]);
+  const x = q === p ? 1 : ease(k(t, p[0], q[0]));
+  return [lerp(a[0], b[0], x), lerp(a[1], b[1], x)];
+}
+
+function typed(text, t, a, b) { return text.slice(0, Math.round(text.length * k(t, a, b))); }
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function renderAt(t) {
+  // beats + captions
+  const beat = BEATS.findIndex(([a, b]) => t >= a && t < b);
+  document.querySelectorAll(".beat").forEach((el, i) => {
+    el.classList.toggle("on", i === beat);
+    el.classList.toggle("done", beat > i || (beat === -1 && t >= DUR - .01));
+  });
+  const ci = beat === -1 ? -1 : beat;
+  const capO = ci >= 0 && CAPS[ci] ? Math.min(k(t, BEATS[ci][0] + .2, BEATS[ci][0] + .6), 1 - k(t, BEATS[ci][1] - .3, BEATS[ci][1])) : 0;
+  $("cap").textContent = ci >= 0 ? CAPS[ci] : ""; $("cap").style.opacity = capO;
+
+  // title card
+  $("title").style.opacity = 1 - k(t, 1.2, 1.8);
+  $("beats").style.opacity = k(t, 1.2, 1.8);
+
+  // scenes
+  const sc = { sA: [1.2, 6.6], sB: [6.6, 13.4], sC: [13.4, 17.6], sD: [17.6, DUR + 1] };
+  for (const [id, [a, b]] of Object.entries(sc)) $(id).style.opacity = clamp(Math.min(k(t, a - .25, a + .25), 1 - k(t, b - .25, b + .25)));
+  const url = t < 6.6 ? ["inf2573-group-two.vercel.app", "/settings#connect"]
+    : t < 13.4 ? ["claude.ai", "/customize/connectors"]
+    : t < 17.6 ? ["inf2573-group-two.vercel.app", "/oauth/consent?authorization_id=…"]
+    : ["claude.ai", "/new"];
+  $("urltext").innerHTML = `<span class="host">${url[0]}</span>${url[1]}`;
+
+  // A · settings: drift in toward the card, select + copy
+  const zA = ease(k(t, 1.6, 3.2));
+  $("camA").style.transform = `translate(${lerp(0, -310, zA)}px, ${lerp(0, -190, zA)}px) scale(${lerp(1, 1.2, zA)})`;
+  $("addrBox").classList.toggle("selected", t >= 3.9 && t < 5.4);
+  const copied = t >= 3.95;
+  $("copyBtn").textContent = copied ? "Copied" : "Copy";
+  $("copyBtn").classList.toggle("copied", copied);
+  $("copyBtn").classList.toggle("pressed", t >= 3.85 && t < 4.0);
+
+  // B · connectors
+  $("menu").style.opacity = t >= 8.05 && t < 9.05 ? 1 : 0;
+  $("customItem").classList.toggle("hl", t >= 8.7);
+  const modalOn = t >= 9.05 && t < 11.75;
+  $("veil").style.opacity = modalOn ? 1 : 0; $("modal").style.opacity = modalOn ? 1 : 0;
+  const nm = typed("Bloom", t, 9.3, 9.8);
+  $("nameBox").innerHTML = nm ? esc(nm) + (t < 10.0 ? '<span class="caret"></span>' : "") : '<span class="ph">e.g. My server</span>';
+  $("nameBox").classList.toggle("focus", t >= 9.2 && t < 10.0);
+  const pasted = t >= 10.55;
+  $("urlBox").innerHTML = pasted ? `<span class="${t < 11.2 ? "paste" : ""}">${ADDR}</span>` : (t >= 10.0 ? '<span class="caret"></span>' : '<span class="ph">https://</span>');
+  $("urlBox").classList.toggle("focus", t >= 10.0 && t < 11.75);
+  $("bloomRow").style.opacity = k(t, 11.75, 12.1);
+  $("connectBtn").classList.toggle("pressed", t >= 12.75 && t < 12.9);
+  const zB = ease(k(t, 11.9, 12.6)) * (1 - k(t, 13.2, 13.4));
+  $("camB").style.transform = `translate(${lerp(0, -150, zB)}px, ${lerp(0, -170, zB)}px) scale(${lerp(1, 1.12, zB)})`;
+
+  // C · permission
+  const zC = ease(k(t, 13.8, 15.2));
+  $("camC").style.transform = `translate(${lerp(0, -170, zC)}px, ${lerp(0, -40, zC)}px) scale(${lerp(1, 1.12, zC)})`;
+  $("allowBtn").textContent = t >= 15.9 ? "Allowing…" : "Allow";
+  const leaving = t >= 16.7;
+  $("askC").style.display = leaving ? "none" : "";
+  $("leaving").style.display = leaving ? "" : "none";
+
+  // D · chat
+  $("toast").style.opacity = clamp(Math.min(k(t, 17.7, 18.0), 1 - k(t, 19.6, 19.9)));
+  const sent = t >= 21.25;
+  const draft = typed(PROMPT, t, 18.4, 20.6);
+  $("compose").innerHTML = sent ? '<span class="ph">Reply to Claude…</span>' : draft ? esc(draft) + '<span class="caret"></span>' : '<span class="ph">How can I help you today?</span>';
+  $("hello").style.display = sent ? "none" : "";
+  $("meMsg").style.display = sent ? "" : "none"; $("meMsg").textContent = PROMPT;
+  $("tool1").style.display = t >= 21.8 ? "" : "none";
+  $("st1").className = "st " + (t < 22.9 ? "spin" : "");
+  $("st1").innerHTML = t >= 22.9 ? '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#5e8f62" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : "";
+  const r = k(t, 23.1, 25.0);
+  if (r > 0) {
+    const nItems = Math.floor(r * (STEPS.length + 2));
+    let h = `<p>${REPLY_HEAD}</p>`;
+    if (nItems >= 1) h += "<ol>" + STEPS.slice(0, Math.min(STEPS.length, nItems)).map(s => `<li>${esc(s)}</li>`).join("") + "</ol>";
+    if (nItems >= STEPS.length + 1) h += `<p style="margin-top:12px">${REPLY_TAIL}</p>`;
+    $("reply").innerHTML = h;
+  } else $("reply").innerHTML = "";
+  const zD = ease(k(t, 21.4, 22.4));
+  $("camD").style.transform = `translate(${lerp(0, -60, zD)}px, ${lerp(0, -30, zD)}px) scale(${lerp(1, 1.08, zD)})`;
+
+  // E · the phone
+  const e = ease(k(t, 25.4, 26.6));
+  $("win").style.transform = `translateX(${lerp(0, -40, e)}px) scale(${lerp(1, .74, e)})`;
+  $("win").style.opacity = lerp(1, .08, ease(k(t, 27.2, 28.2)));
+  $("phone").style.opacity = e;
+  $("phone").style.transform = `translateX(${lerp(260, 0, e)}px)`;
+  $("sync").style.opacity = clamp(Math.min(k(t, 26.4, 26.8), 1 - k(t, 28.6, 29.0)));
+  $("sync").style.transform = `translateY(${lerp(-30, 0, out(k(t, 26.4, 26.8)))}px)`;
+  const nS = Math.floor(clamp((t - 26.9) / .3, 0, STEPS.length));
+  $("phSteps").innerHTML = STEPS.slice(0, nS).map(s => `<div class="ph-step new"><i></i><div>${esc(s)}<small>${IDEA}</small></div></div>`).join("");
+  $("phCount").textContent = t >= 26.9 ? "5 growing · 3 bloomed" : "4 growing · 3 bloomed";
+  $("newBud").setAttribute("opacity", k(t, 26.9, 27.4));
+  $("endcap").style.opacity = k(t, 27.8, 28.5);
+  $("endcap").style.transform = `translateY(${lerp(20, 0, out(k(t, 27.8, 28.5)))}px)`;
+
+  // cursor + click rings
+  const [cx, cy] = cursorAt(t);
+  const cv = t > 1.6 && t < 24 ? 1 : 0;
+  $("cursor").style.opacity = cv;
+  $("cursor").style.transform = `translate(${cx - 6}px, ${cy - 4}px)`;
+  const c = CLICKS.find(c => t >= c && t < c + .45);
+  if (c !== undefined && cv) {
+    const p = k(t, c, c + .45);
+    Object.assign($("ring").style, { left: cx + "px", top: cy + "px", opacity: 1 - p, transform: `scale(${.4 + p * .8})` });
+  } else $("ring").style.opacity = 0;
+}
+window.renderAt = renderAt;
+
+/* ============ player ============ */
+const REC = location.hash === "#record";
+if (REC) document.body.classList.add("rec");
+let T = 0, playing = false, last = 0;
+const bar = $("bar"), pp = $("pp"), scrub = $("scrub"), clock = $("clock");
+function sync() { scrub.value = T.toFixed(2); clock.textContent = T.toFixed(1) + "s"; }
+function frame(now) {
+  if (!playing) return;
+  T = Math.min(DUR, T + (now - last) / 1000); last = now;
+  renderAt(T); sync();
+  if (T >= DUR) { pause(); return; }
+  requestAnimationFrame(frame);
+}
+function play() { if (T >= DUR - .01) T = 0; playing = true; pp.textContent = "Pause"; last = performance.now(); requestAnimationFrame(frame); poke(); }
+function pause() { playing = false; pp.textContent = T >= DUR - .01 ? "Replay" : "Play"; bar.classList.remove("idle"); }
+function seek(x) { T = clamp(x, 0, DUR); renderAt(T); sync(); }
+let idleTimer = 0;
+function poke() { bar.classList.remove("idle"); clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (playing) bar.classList.add("idle"); }, 1800); }
+pp.addEventListener("click", () => playing ? pause() : play());
+scrub.addEventListener("input", () => { pause(); seek(+scrub.value); });
+$("fs").addEventListener("click", () => { const el = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen())?.catch?.(() => {}); });
+addEventListener("mousemove", poke);
+addEventListener("keydown", e => {
+  if (e.target === scrub && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+  if (e.key === " " || e.key === "k") { e.preventDefault(); playing ? pause() : play(); }
+  else if (e.key === "ArrowRight") seek(T + 1);
+  else if (e.key === "ArrowLeft") seek(T - 1);
+  else if (e.key === "f") $("fs").click();
+});
+// ?t=12.5 opens at that moment (handy for reviewing one beat)
+const q = new URLSearchParams(location.search).get("t");
+fit();
+window.promoReady = document.fonts.ready.then(() => { seek(q ? +q : 0); });
+</script>

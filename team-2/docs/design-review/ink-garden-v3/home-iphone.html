@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom · iPhone Home with the ink garden (mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* A mock of the iPhone app's Today screen (TodayView.swift), riso look, light mode. Only the garden's plants are new. */
+  :root { --paper: #f5efe4; --card: #fbf8f2; --ink: #1e2a5a; --ink-2: #4a5280; --muted: #6c6886; --line: #e2d8c8;
+          --cobalt: #3155c9; --peri: #aab6ee; --peri-soft: #dfe4fa; --blush-deep: #efa8c0; --due: #8c2f4f;
+          --hill-back: #bfd0bb; --hill-front: #d5dfcf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e2d6; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; color: var(--ink); }
+  .phone { width: 390px; height: 844px; margin: 0 auto; background: var(--paper); position: relative; overflow: hidden; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 600; font-size: 16px; }
+  .status .icons { display: flex; gap: 6px; align-items: center; }
+  .top { display: flex; justify-content: flex-end; padding: 4px 18px 0; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--cobalt); font-weight: 600; font-size: 15px; }
+  .hello { padding: 10px 20px 0; }
+  .hello .date { color: var(--muted); font-size: 15px; margin: 0; }
+  .hello h1 { font-family: "Gaegu", cursive; font-size: 38px; line-height: 1.1; margin: 2px 0 0; letter-spacing: 0.01em; }
+  .hello h1 em { font-style: normal; color: var(--cobalt); }
+  .garden-card { position: relative; margin: 22px 27px 0 20px; height: 250px; }
+  .garden-card::before { content: ""; position: absolute; inset: 0; transform: translate(7px, 7px); border-radius: 28px; background: var(--blush-deep); }
+  .scene { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: var(--peri-soft); }
+  /* B: the same sky, sun and hills, painted in the plants' hand on the card colour */
+  .ink .scene { background: var(--card); }
+  .ink .sun, .ink .hills { display: none; }
+  .scene svg.paint { position: absolute; inset: 0; }
+  .scene svg.hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sun { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: var(--blush-deep); opacity: 0.9; box-shadow: 0 0 0 2.5px var(--peri); right: 52px; top: 30px; }
+  .card-title { position: absolute; left: 20px; top: 16px; }
+  .card-title b { display: block; font-family: "Gaegu", cursive; font-size: 26px; font-weight: 700; }
+  .card-title span { font-size: 14px; color: rgba(30, 42, 90, 0.7); }
+  .plant { position: absolute; transform: translate(-50%, -100%); }
+  .week { padding: 30px 20px 0; }
+  .week h2 { font-size: 20px; margin: 0 0 14px; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 4px; }
+  .days .l { font-size: 13px; color: var(--muted); }
+  .days .l.on { color: var(--cobalt); font-weight: 600; }
+  .days .d { width: 40px; height: 40px; margin: 6px auto 0; border-radius: 50%; display: block; line-height: 40px; text-align: center; font-size: 17px; }
+  .days .d.ring { box-shadow: inset 0 0 0 2px #d8dcef; }
+  .days .d.now { background: var(--cobalt); color: #fff; font-weight: 700; box-shadow: 0 0 0 4px #dfe4fa; }
+  .today { padding: 30px 20px 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .today h2 { font-size: 24px; margin: 0; }
+  .today span { color: var(--muted); font-size: 15px; }
+  .step { margin: 12px 20px 0; background: var(--card); border-radius: 22px; padding: 18px 18px 22px; display: flex; gap: 14px; }
+  .step .circle { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #b6b2c2; flex: none; margin-top: 2px; }
+  .step b { display: block; font-weight: 500; font-size: 17px; }
+  .step .due { color: var(--due); font-size: 15px; margin-top: 6px; }
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 20px; height: 64px; border-radius: 99px; background: rgba(251, 248, 242, 0.92); border: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 0 6px; box-shadow: 0 6px 24px rgba(30, 42, 90, 0.08); }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--ink); }
+  .tab.on { color: var(--cobalt); background: #ebe5da; border-radius: 99px; padding: 6px 0; }
+  .tab svg { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="icons">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1e2a5a"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1e2a5a"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1e2a5a"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1e2a5a"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#1e2a5a" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#1e2a5a"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#1e2a5a" opacity="0.4"/></svg>
+  </span></div>
+  <div class="top"><span class="pill"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#3155c9" stroke-width="1.8"><rect x="4" y="1" width="15" height="11" rx="2"/><path d="M1 4v9a2 2 0 0 0 2 2h12"/><circle cx="9" cy="5" r="1.4"/><path d="M5 11l4-3 3 2 3-3 4 4"/></svg>Materials</span></div>
+  <div class="hello"><p class="date">Monday, November 23</p><h1>Good morning, <em>Demo</em></h1></div>
+
+  <div class="garden-card">
+    <div class="scene" id="scene">
+      <div class="sun"></div>
+      <svg class="hills" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 170 C180 110 380 120 560 165 C740 210 860 175 1000 120 L1000 420 L0 420 Z" fill="var(--hill-back)"/>
+        <path d="M0 255 C220 200 480 290 720 250 C960 210 920 215 1000 235 L1000 420 L0 420 Z" fill="var(--hill-front)"/>
+      </svg>
+      <div class="card-title"><b>Your garden</b><span>5 growing · 3 bloomed</span></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <h2>November 2026</h2>
+    <div class="days">
+      <span class="l">S</span><span class="l on">M</span><span class="l">T</span><span class="l">W</span><span class="l">T</span><span class="l">F</span><span class="l">S</span>
+      <span class="d ring">22</span><span class="d now">23</span><span class="d ring">24</span><span class="d">25</span><span class="d ring">26</span><span class="d">27</span><span class="d">28</span>
+    </div>
+  </div>
+  <div class="today"><h2>Today</h2><span>1 of 5 done</span></div>
+  <div class="step"><span class="circle"></span><div><b>Cast on and knit 10 rows</b><div class="due">◷ Yesterday, 21:00</div></div></div>
+
+  <nav class="tabbar">
+    <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Today</span>
+    <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="7" r="2.5"/><circle cx="5" cy="17" r="2.5"/><path d="M11 7h10M11 17h10"/></svg>Growing</span>
+    <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fbf8f2" stroke-width="2.2" stroke-linecap="round"/></svg>Plant</span>
+    <span class="tab"><svg viewBox="0 0 24 24"><path d="M4 18c2-9 9-13 17-13-1 8-6 14-14 14" fill="currentColor"/><path d="M3 21c3-4 6-7 10-9" stroke="#fbf8f2" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Garden</span>
+    <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="10" r="3.6" fill="#fbf8f2"/><path d="M5.5 18.5c1.5-2.6 4-3.8 6.5-3.8s5 1.2 6.5 3.8" fill="#fbf8f2"/></svg>You</span>
+  </nav>
+</div>
+
+<script type="module">
+  import { filterDefs, plantSvg, sceneFilterDefs } from "./flowers.js";
+  document.getElementById("defs").innerHTML = filterDefs() + sceneFilterDefs();
+  const ink = new URLSearchParams(location.search).get("scene") === "ink";
+  if (ink) {
+    document.getElementById("phone").classList.add("ink");
+    // Hill paths from GardenScene (a 1000 × 420 box), turned into card pixels (343 × 250)
+    const fit = (d) => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${(x * 0.343).toFixed(1)} ${(y * 0.595).toFixed(1)}`);
+    const back = fit("M-20 170 C180 110 380 120 560 165 C740 210 860 175 1020 120 L1020 440 L-20 440 Z");
+    const front = fit("M-20 255 C220 200 480 290 720 250 C960 210 920 215 1020 235 L1020 440 L-20 440 Z");
+    document.getElementById("scene").insertAdjacentHTML("afterbegin", `
+      <svg class="paint" viewBox="0 0 343 250" width="343" height="250" aria-hidden="true">
+        <path d="M-12 -12 H355 V132 C300 120 250 142 190 128 C130 114 70 136 -12 122 Z" fill="#dfe4fa" fill-opacity="0.85" filter="url(#scene0)"/>
+        <path d="M-12 -12 H355 V58 C280 72 200 48 120 64 C60 74 20 56 -12 64 Z" fill="#c4cdf3" fill-opacity="0.35" filter="url(#scene1)"/>
+        <circle cx="254" cy="66" r="32" fill="#efa8c0" fill-opacity="0.55" filter="url(#scene2)"/>
+        <path d="${back}" fill="#bfd0bb" fill-opacity="0.75" filter="url(#scene1)"/>
+        <path d="${front}" fill="#d5dfcf" fill-opacity="0.95" filter="url(#scene0)"/>
+      </svg>`);
+  }
+  // The demo garden's five growing ideas, with the species the app would give each (by id) and their colours
+  const ideas = [
+    { id: "s-knit", species: "bellflower", stage: "bud", color: "blush" },
+    { id: "s-zine", species: "bellflower", stage: "bud", color: "cobalt" },
+    { id: "s-cat", species: "tulip", stage: "bud", color: "butter" },
+    { id: "s-riso", species: "dandelion", stage: "bud", color: "plum" },
+    { id: "s-site", species: "aster", stage: "sprout", color: "periwinkle" },
+  ];
+  // GardenScene.spots: across and down the planting bed, and width. The back row stands in the gaps of the front.
+  const spots = [[0.20, 0.97, 96], [0.52, 0.99, 104], [0.84, 0.97, 96], [0.36, 0.79, 76], [0.68, 0.79, 76]];
+  const scene = document.getElementById("scene");
+  const W = 343, H = 250, bed = { x: 34, y: 0, w: W - 68, h: H - 14 };
+  // Back row first so the front row is drawn over it
+  spots.map((s, i) => [s, ideas[i]]).sort((a, b) => a[0][1] - b[0][1]).forEach(([[x, y, w], idea]) => {
+    const el = document.createElement("div");
+    el.className = "plant";
+    el.style.left = `${bed.x + x * bed.w}px`;
+    el.style.top = `${bed.y + y * bed.h}px`;
+    el.innerHTML = plantSvg(idea, { width: w * 1.35, garden: true, label: idea.id });
+    scene.appendChild(el);
+  });
+</script>
+</body>
+</html>

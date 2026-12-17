@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+    <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    <item name="expoEnforceNavigationBarContrast">false</item>
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:textViewStyle">@style/Widget.Forme.TextView</item>
+  </style>
+  <style name="Widget.Forme.TextView" parent="Widget.AppCompat.TextView">
+    <!-- RN 0.86.3 measures glyph advances. Android 15+ must draw with the same
+         line-breaking metrics, or the last character can wrap below the measured
+         height. Keep until RN includes upstream fix dcdb52b. Older Android
+         versions ignore this API 35 attribute. -->
+    <item name="android:useBoundsForWidth" tools:targetApi="35">false</item>
+  </style>
+  <style name="Theme.App.SplashScreen" parent="AppTheme">
+    <item name="android:windowBackground">@drawable/ic_launcher_background</item>
+  </style>
+</resources>

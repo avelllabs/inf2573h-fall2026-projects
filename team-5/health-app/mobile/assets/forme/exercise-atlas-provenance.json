@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "generator": "Built-in ImageGen",
+  "generatedOn": "2026-10-22",
+  "release": "forme-exercise-stills-v1",
+  "catalogVersion": "2026-10-09.1",
+  "scope": "60 exercise identities × 2 independently selected presenters. Illustrative studio stills, with existing Motion guides and written instructions retained.",
+  "sourcePolicy": "Original generated PNG bytes retained; crops use reviewed pixel seams in src/lib/exercise-images.ts. All inputs are existing original Forme presenter artwork. No third-party reference imagery.",
+  "limitations": "Generated figures are illustrations, not certified technique or individual suitability assessments. Presenter selection is independent of gender. Unknown exercise IDs remain neutral.",
+  "atlases": [
+    {
+      "file": "exercises-woman-01.png",
+      "presenter": "woman",
+      "atlas": 1,
+      "referenceFile": "presenter-woman.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: one finished exercise-thumbnail atlas for the Forme fitness app. Reference image is IDENTITY AND WARDROBE REFERENCE ONLY, not an edit target. Create a NEW square photographic contact sheet with EXACTLY FOUR columns by FOUR rows, sixteen equal SQUARE cells, edge-to-edge, no outer margins, no gutters, no labels, no borders, no text. Each cell is a separate realistic studio photograph of the SAME adult woman in the reference: identical face, hair, natural athletic build, navy short-sleeve shirt, taupe tapered exercise trousers, white trainers. Warm taupe seamless studio, soft diffuse light, black equipment, black floor mat for floor moves. Preserve recognizable identity and same clothes across all16cells. One whole person per cell, entire body and required equipment visible with enough breathing room, no limbs cropped, realistic anatomy and grasp. Camera adapts slightly per move to make action clear. No decorative weights or other people. It will be clipped into sixteen square thumbnails, so each action must stay strictly in its own cell. All poses are instructional stills, no motion trails. Correct hand/foot contact and stable equipment. Place these EXACT movements in ROW-MAJOR order (left-to-right then top-to-bottom): 1 bodyweight squat: bottom of a comfortable squat, hands extended forward, NO weight. 2 reverse lunge: one foot stepped back, back knee close to ground. 3 glute bridge: lying on back, knees bent, hips lifted, arms on ground. 4 push-up: straight full body from toes, hands on floor, elbows bent at bottom. 5 knee push-up: knees supported on mat, body straight knee-to-head, elbows bent. 6 wall push-up: standing at arm length leaning to a vertical wall, hands at shoulder level. 7 front plank: forearms and toes on mat, straight body. 8 side plank: one forearm on mat, feet stacked, hips raised, other hand on hip. 9 bird dog: hands and knees with opposite arm and leg extended horizontally. 10 dead bug: supine opposite arm and leg extended, other knee bent90degrees. 11 crunch: supine knees bent, small shoulder lift, hands across chest. 12 step-up: one foot on a low stable step, rising onto it. 13 standing calf raise: standing on floor raised onto toes, no weight. 14 pull-up: hanging from stable overhead bar, elbows bent chin nearbar, legs visible. 15 dumbbell goblet squat: two hands holding ONE dumbbell at chest in squat. 16 dumbbell chest press: lying on FLAT bench, feet on floor, TWO dumbbells above chest.",
+      "sha256": "c980bfe52d012a0b4490e65e2f8b1286407f655318e4b689335524c820f433c8",
+      "bytes": 1910269,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "9bcf1dd08e9120533330e111e486c8f011842e2208066e3700926d00f3ea13cc",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "bodyweight_squat"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "reverse_lunge"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "glute_bridge"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "push_up"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "knee_push_up"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "wall_push_up"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "front_plank"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "side_plank"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "bird_dog"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "dead_bug"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "crunch"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "step_up"
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "exerciseId": "standing_calf_raise"
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "exerciseId": "pull_up"
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "exerciseId": "dumbbell_goblet_squat"
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "exerciseId": "dumbbell_chest_press"
+        }
+      ]
+    },
+    {
+      "file": "exercises-woman-02.png",
+      "presenter": "woman",
+      "atlas": 2,
+      "referenceFile": "presenter-woman.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: finished exercise-thumbnail atlas for Forme. Reference image is IDENTITY/CLOTHING REFERENCE only. Create a NEW SQUARE photographic sheet, exactly FOUR columns by FOUR rows,16 equal SQUARE cells edge-to-edge, no outer margins/gutters/borders/text/labels. Same adult woman from reference in every cell, same recognizable face/hair/naturalbuild/navyshortsleeve shirt/taupe exercise trousers/whitetrainers. Photoreal editorial studio stills on seamless warmtaupe background, softdiffuselight, blackgym equipment and blackmat. One entire person per cell with fullrequired equipment visible, generousframing, nothing crosses cellboundaries. Match referencevisualstyle. Neutralspine, plausibleanatomy, correct contact withequipment, noextra limbs/fingers orfloatingweights. Camera adapts forclear action. No logos, no watermarks. Separate movement percell in exact row-major order: 1 dumbbell incline press: reclining on45degree inclined bench, two dumbbells over upperchest. 2 seated dumbbell shoulder press: seated upright on backed bench, two dumbbells at shoulder/overheadlevel. 3 dumbbell lateral raise: standing lifting two dumbbells out to sides just belowshoulders. 4 dumbbell hammer curl: standing elbows near ribs, neutral palms towardeachother, bent elbows. 5 dumbbell biceps curl: standing underhand palms up, elbows near ribs, curl halfway. 6 single-arm dumbbell row: one hand and knee supported on flatbench, opposite hand rowing dumbbell towardhip. 7 dumbbell triceps extension: standing holding one dumbbell with both hands above and behindhead, bent elbows. 8 dumbbell farmer carry: walking upright carrying two dumbbells at sides. 9 dumbbell Romanian deadlift: standing hip hinge with soft knees, two dumbbells near shins, neutralback. 10 barbell back squat: in safety squat rack with barbell across upperback, balanced squat. 11 barbell deadlift: hinged lift fromfloor, bar atshin level, plated barbell, neutralspine. 12 barbell bench press: supine flatbench in safety rack, hands holding bar abovechest, feetgrounded. 13 barbell bent-over row: standing hinged torso, barbell pulled toward lower ribs. 14 barbell overhead press: standing in rack pressing barbell abovehead, stable torso. 15 barbell Romanian deadlift: standing hinge, barbell nearshins, soft knees and neutralback. 16 lat pulldown: seated thighpads, cablepulleyabove, widebar pulled toward upperchest.",
+      "sha256": "f533f1902fa2f221e63c2bcba542d509180288ee76756dd7f049978cd079cdc7",
+      "bytes": 2021491,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "9bcf1dd08e9120533330e111e486c8f011842e2208066e3700926d00f3ea13cc",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "dumbbell_incline_press"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "dumbbell_shoulder_press"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "dumbbell_lateral_raise"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "dumbbell_hammer_curl"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "dumbbell_biceps_curl"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "dumbbell_single_arm_row"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "dumbbell_triceps_extension"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "dumbbell_farmer_carry"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "dumbbell_romanian_deadlift"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "barbell_back_squat"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "barbell_deadlift"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "barbell_bench_press"
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "exerciseId": "barbell_bent_over_row"
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "exerciseId": "barbell_overhead_press"
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "exerciseId": "barbell_romanian_deadlift"
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "exerciseId": "cable_lat_pulldown"
+        }
+      ]
+    },
+    {
+      "file": "exercises-woman-03.png",
+      "presenter": "woman",
+      "atlas": 3,
+      "referenceFile": "presenter-woman.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: finished exercise-thumbnail atlas for Forme. Reference image is IDENTITY/CLOTHING REFERENCE only. Create a NEW SQUARE photographic sheet, exactly FOUR columns by FOUR rows,16 equal SQUARE cells edge-to-edge, no outer margins/gutters/borders/text/labels. Same adult woman from reference in every cell, same recognizable face/hair/naturalbuild/navyshortsleeve shirt/taupe exercise trousers/whitetrainers. Photoreal editorial studio stills on seamless warmtaupe background, softdiffuselight, blackgym equipment and blackmat. One entire person per cell with fullrequired equipment visible, generousframing, nothing crosses cellboundaries. Match referencevisualstyle. Neutralspine, plausibleanatomy, correct contact withequipment, noextra limbs/fingers orfloatingweights. Camera adapts forclear action. No logos, no watermarks. Separate movement percell in exact row-major order: 1 standing single-arm cable row: cable attached chestheight ahead, onehand draws handle toward ribs, stable stance. 2 cable triceps pressdown: standing facing highpulley, ropehandle pressed down besidehips, elbows near torso. 3 cable Pallof press: standing sideways to cable, twohands extended infrontchest resisting rotation, cable from side. 4 machine leg press: reclined sled machine with feet on plate and bent knees. 5 machine leg extension: seated upright, shins against roller, knees extending. 6 machine seated leg curl: seated machine with thigh restraint and ankle roller, bending knees underseat. 7 machine chest press: seated against backpad, pushing paired handles forward fromchest. 8 machine close-grip shoulder press: seated shoulder machine, close neutral handles pushed overhead. 9 machine high row: seated chest-supported row machine, pulling overhead angled handles down toward upperribs. 10 machine hip abduction: seated machine with outerthigh pads, knees movingapart. 11 treadmill walking: fullbody side threequarter on treadmill, comfortable walk no running. 12 stationary bike: upright stationary bicycle, feet on pedals, comfortable riding. 13 elliptical: standing on elliptical pedals holding movinghandles. 14 rowing ergometer: seated indoor rowing machine, knees partlyextended, handle near lowerribs. 15 stair climber: standing on rotating stair-step machine, stepping. 16 brisk level walk: walking on plain studiofloor, opposite arm/leg swing, no machine.",
+      "sha256": "dbdee1b46a4f040ac536cdc2605363b993ab25eb51fd30c9a1dd1eb46699479a",
+      "bytes": 2198230,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "9bcf1dd08e9120533330e111e486c8f011842e2208066e3700926d00f3ea13cc",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "cable_single_arm_row"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "cable_triceps_pressdown"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "cable_pallof_press"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "machine_leg_press"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "machine_leg_extension"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "machine_seated_leg_curl"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "machine_chest_press"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "machine_close_grip_shoulder_press"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "machine_high_row"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "machine_hip_abduction"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "treadmill_walk_3mph"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "stationary_bike_50w"
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "exerciseId": "elliptical_moderate"
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "exerciseId": "rowing_ergometer_under_100w"
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "exerciseId": "stair_climber_general"
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "exerciseId": "brisk_level_walk"
+        }
+      ]
+    },
+    {
+      "file": "exercises-woman-04.png",
+      "presenter": "woman",
+      "atlas": 4,
+      "referenceFile": "presenter-woman.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: finished exercise-thumbnail atlas for Forme. Reference image is IDENTITY/CLOTHING REFERENCE only. Create a NEW SQUARE photographic sheet, exactly FOUR columns by FOUR rows,16 equal SQUARE cells edge-to-edge, no outer margins/gutters/borders/text/labels. Same adult woman from reference in every cell, same recognizable face/hair/naturalbuild/navyshortsleeve shirt/taupe exercise trousers/whitetrainers. Photoreal editorial studio stills on seamless warmtaupe background, softdiffuselight, blackgym equipment and blackmat. One entire person per cell with fullrequired equipment visible, generousframing, nothing crosses cellboundaries. Match referencevisualstyle. Neutralspine, plausibleanatomy, correct contact withequipment, noextra limbs/fingers orfloatingweights. Camera adapts forclear action. No logos, no watermarks. Separate movement percell in exact row-major order: 1 jogging: light jogging on plain studiofloor, onefoot inair, bentarms. 2 jump rope: holding both ropehandles, ropevisible curving overhead, smalljump. 3 cat-cow: on handsandknees on mat, gentle rounded spine, no equipment. 4 child's pose: kneeling seatedtowardheels, torso folded forward, arms extended onmat. 5 kneeling hipflexor stretch: halfkneeling with frontfoot planted and otherknee down, uprighttorso. 6 standing calf stretch: bothhands onwall, backleg straight heelgrounded, frontkneebent. 7 supine hamstring stretch: lying onback oneleg extendedup, hands gently supporting thigh, otherleg onmat. 8 kettlebell swing: standing hiphinge-driven swing ONE kettlebell with twohands forward belowshoulders. 9 bear crawl: handsandtoes onmat, bentknees hovering, onehand movingforward. 10 jumping jack: standing smalljump with feetapart, botharms raised outward overhead. 11 resistanceband standing row: standing holding two bandends attached to secure chestheightpost, pulling towardribs. 12 resistanceband lateral walk: short loopband aroundthighs above knees, slight squat side-step. CELLS13,14,15,16 plain empty taupe background.",
+      "sha256": "ae9a9edb0c68dd516e9f407562b02a487da1d171dafb669bab71f1fdd69c90b1",
+      "bytes": 1763182,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "9bcf1dd08e9120533330e111e486c8f011842e2208066e3700926d00f3ea13cc",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "jogging_self_selected"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "jump_rope"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "cat_cow"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "child_pose"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "kneeling_hip_flexor_stretch"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "standing_calf_stretch"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "supine_hamstring_stretch"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "kettlebell_swing"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "bear_crawl"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "jumping_jack"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "band_standing_row"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "band_lateral_walk"
+        }
+      ]
+    },
+    {
+      "file": "exercises-man-01.png",
+      "presenter": "man",
+      "atlas": 1,
+      "referenceFile": "presenter-man.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: one finished exercise-thumbnail atlas for the Forme fitness app. Reference image is IDENTITY AND WARDROBE REFERENCE ONLY, not an edit target. Create a NEW square photographic contact sheet with EXACTLY FOUR columns by FOUR rows, sixteen equal SQUARE cells, edge-to-edge, no outer margins, no gutters, no labels, no borders, no text. Each cell is a separate realistic studio photograph of the SAME adult man in the reference: identical face, hair, natural athletic build, navy short-sleeve shirt, taupe tapered exercise trousers, white trainers. Warm taupe seamless studio, soft diffuse light, black equipment, black floor mat for floor moves. Preserve recognizable identity and same clothes across all16cells. One whole person per cell, entire body and required equipment visible with enough breathing room, no limbs cropped, realistic anatomy and grasp. Camera adapts slightly per move to make action clear. No decorative weights or other people. It will be clipped into sixteen square thumbnails, so each action must stay strictly in its own cell. All poses are instructional stills, no motion trails. Correct hand/foot contact and stable equipment. Place these EXACT movements in ROW-MAJOR order (left-to-right then top-to-bottom): 1 bodyweight squat: bottom of a comfortable squat, hands extended forward, NO weight. 2 reverse lunge: one foot stepped back, back knee close to ground. 3 glute bridge: lying on back, knees bent, hips lifted, arms on ground. 4 push-up: straight full body from toes, hands on floor, elbows bent at bottom. 5 knee push-up: knees supported on mat, body straight knee-to-head, elbows bent. 6 wall push-up: standing at arm length leaning to a vertical wall, hands at shoulder level. 7 front plank: forearms and toes on mat, straight body. 8 side plank: one forearm on mat, feet stacked, hips raised, other hand on hip. 9 bird dog: hands and knees with opposite arm and leg extended horizontally. 10 dead bug: supine opposite arm and leg extended, other knee bent90degrees. 11 crunch: supine knees bent, small shoulder lift, hands across chest. 12 step-up: one foot on a low stable step, rising onto it. 13 standing calf raise: standing on floor raised onto toes, no weight. 14 pull-up: hanging from stable overhead bar, elbows bent chin nearbar, legs visible. 15 dumbbell goblet squat: two hands holding ONE dumbbell at chest in squat. 16 dumbbell chest press: lying on FLAT bench, feet on floor, TWO dumbbells above chest.",
+      "sha256": "543bb5852536e00784bf5bf5df46802a83f6eb850e9b31705ca4ab3b1cb15283",
+      "bytes": 1922108,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "3f66e5deef3dbeaa5daa61d383d5dbe5b26e1f0a2c17582d5aa0bc33aa0ede9b",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "bodyweight_squat"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "reverse_lunge"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "glute_bridge"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "push_up"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "knee_push_up"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "wall_push_up"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "front_plank"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "side_plank"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "bird_dog"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "dead_bug"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "crunch"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "step_up"
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "exerciseId": "standing_calf_raise"
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "exerciseId": "pull_up"
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "exerciseId": "dumbbell_goblet_squat"
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "exerciseId": "dumbbell_chest_press"
+        }
+      ]
+    },
+    {
+      "file": "exercises-man-02.png",
+      "presenter": "man",
+      "atlas": 2,
+      "referenceFile": "presenter-man.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: finished exercise-thumbnail atlas for Forme. Reference image is IDENTITY/CLOTHING REFERENCE only. Create a NEW SQUARE photographic sheet, exactly FOUR columns by FOUR rows,16 equal SQUARE cells edge-to-edge, no outer margins/gutters/borders/text/labels. Same adult man from reference in every cell, same recognizable face/hair/naturalbuild/navyshortsleeve shirt/taupe exercise trousers/whitetrainers. Photoreal editorial studio stills on seamless warmtaupe background, softdiffuselight, blackgym equipment and blackmat. One entire person per cell with fullrequired equipment visible, generousframing, nothing crosses cellboundaries. Match referencevisualstyle. Neutralspine, plausibleanatomy, correct contact withequipment, noextra limbs/fingers orfloatingweights. Camera adapts forclear action. No logos, no watermarks. Separate movement percell in exact row-major order: 1 dumbbell incline press: reclining on45degree inclined bench, two dumbbells over upperchest. 2 seated dumbbell shoulder press: seated upright on backed bench, two dumbbells at shoulder/overheadlevel. 3 dumbbell lateral raise: standing lifting two dumbbells out to sides just belowshoulders. 4 dumbbell hammer curl: standing elbows near ribs, neutral palms towardeachother, bent elbows. 5 dumbbell biceps curl: standing underhand palms up, elbows near ribs, curl halfway. 6 single-arm dumbbell row: one hand and knee supported on flatbench, opposite hand rowing dumbbell towardhip. 7 dumbbell triceps extension: standing holding one dumbbell with both hands above and behindhead, bent elbows. 8 dumbbell farmer carry: walking upright carrying two dumbbells at sides. 9 dumbbell Romanian deadlift: standing hip hinge with soft knees, two dumbbells near shins, neutralback. 10 barbell back squat: in safety squat rack with barbell across upperback, balanced squat. 11 barbell deadlift: hinged lift fromfloor, bar atshin level, plated barbell, neutralspine. 12 barbell bench press: supine flatbench in safety rack, hands holding bar abovechest, feetgrounded. 13 barbell bent-over row: standing hinged torso, barbell pulled toward lower ribs. 14 barbell overhead press: standing in rack pressing barbell abovehead, stable torso. 15 barbell Romanian deadlift: standing hinge, barbell nearshins, soft knees and neutralback. 16 lat pulldown: seated thighpads, cablepulleyabove, widebar pulled toward upperchest.",
+      "sha256": "f8d5e41db0f39ae2f67ebead18ead82598cb0bc5f39e682d750ccc11015e5e51",
+      "bytes": 2014019,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "3f66e5deef3dbeaa5daa61d383d5dbe5b26e1f0a2c17582d5aa0bc33aa0ede9b",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "dumbbell_incline_press"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "dumbbell_shoulder_press"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "dumbbell_lateral_raise"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "dumbbell_hammer_curl"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "dumbbell_biceps_curl"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "dumbbell_single_arm_row"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "dumbbell_triceps_extension"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "dumbbell_farmer_carry"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "dumbbell_romanian_deadlift"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "barbell_back_squat"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "barbell_deadlift"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "barbell_bench_press"
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "exerciseId": "barbell_bent_over_row"
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "exerciseId": "barbell_overhead_press"
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "exerciseId": "barbell_romanian_deadlift"
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "exerciseId": "cable_lat_pulldown"
+        }
+      ]
+    },
+    {
+      "file": "exercises-man-03.png",
+      "presenter": "man",
+      "atlas": 3,
+      "referenceFile": "presenter-man.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: finished exercise-thumbnail atlas for Forme. Reference image is IDENTITY/CLOTHING REFERENCE only. Create a NEW SQUARE photographic sheet, exactly FOUR columns by FOUR rows,16 equal SQUARE cells edge-to-edge, no outer margins/gutters/borders/text/labels. Same adult man from reference in every cell, same recognizable face/hair/naturalbuild/navyshortsleeve shirt/taupe exercise trousers/whitetrainers. Photoreal editorial studio stills on seamless warmtaupe background, softdiffuselight, blackgym equipment and blackmat. One entire person per cell with fullrequired equipment visible, generousframing, nothing crosses cellboundaries. Match referencevisualstyle. Neutralspine, plausibleanatomy, correct contact withequipment, noextra limbs/fingers orfloatingweights. Camera adapts forclear action. No logos, no watermarks. Separate movement percell in exact row-major order: 1 standing single-arm cable row: cable attached chestheight ahead, onehand draws handle toward ribs, stable stance. 2 cable triceps pressdown: standing facing highpulley, ropehandle pressed down besidehips, elbows near torso. 3 cable Pallof press: standing sideways to cable, twohands extended infrontchest resisting rotation, cable from side. 4 machine leg press: reclined sled machine with feet on plate and bent knees. 5 machine leg extension: seated upright, shins against roller, knees extending. 6 machine seated leg curl: seated machine with thigh restraint and ankle roller, bending knees underseat. 7 machine chest press: seated against backpad, pushing paired handles forward fromchest. 8 machine close-grip shoulder press: seated shoulder machine, close neutral handles pushed overhead. 9 machine high row: seated chest-supported row machine, pulling overhead angled handles down toward upperribs. 10 machine hip abduction: seated machine with outerthigh pads, knees movingapart. 11 treadmill walking: fullbody side threequarter on treadmill, comfortable walk no running. 12 stationary bike: upright stationary bicycle, feet on pedals, comfortable riding. 13 elliptical: standing on elliptical pedals holding movinghandles. 14 rowing ergometer: seated indoor rowing machine, knees partlyextended, handle near lowerribs. 15 stair climber: standing on rotating stair-step machine, stepping. 16 brisk level walk: walking on plain studiofloor, opposite arm/leg swing, no machine.",
+      "sha256": "f1c14251b725f1529df39aaeaee3ba7664ce6ecec650a124856a39acf65d3370",
+      "bytes": 2231700,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "3f66e5deef3dbeaa5daa61d383d5dbe5b26e1f0a2c17582d5aa0bc33aa0ede9b",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "cable_single_arm_row"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "cable_triceps_pressdown"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "cable_pallof_press"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "machine_leg_press"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "machine_leg_extension"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "machine_seated_leg_curl"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "machine_chest_press"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "machine_close_grip_shoulder_press"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "machine_high_row"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "machine_hip_abduction"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "treadmill_walk_3mph"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "stationary_bike_50w"
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "exerciseId": "elliptical_moderate"
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "exerciseId": "rowing_ergometer_under_100w"
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "exerciseId": "stair_climber_general"
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "exerciseId": "brisk_level_walk"
+        }
+      ]
+    },
+    {
+      "file": "exercises-man-04.png",
+      "presenter": "man",
+      "atlas": 4,
+      "referenceFile": "presenter-man.png",
+      "generationPrompt": "Use case: scientific-educational. Asset type: finished exercise-thumbnail atlas for Forme. Reference image is IDENTITY/CLOTHING REFERENCE only. Create a NEW SQUARE photographic sheet, exactly FOUR columns by FOUR rows,16 equal SQUARE cells edge-to-edge, no outer margins/gutters/borders/text/labels. Same adult man from reference in every cell, same recognizable face/hair/naturalbuild/navyshortsleeve shirt/taupe exercise trousers/whitetrainers. Photoreal editorial studio stills on seamless warmtaupe background, softdiffuselight, blackgym equipment and blackmat. One entire person per cell with fullrequired equipment visible, generousframing, nothing crosses cellboundaries. Match referencevisualstyle. Neutralspine, plausibleanatomy, correct contact withequipment, noextra limbs/fingers orfloatingweights. Camera adapts forclear action. No logos, no watermarks. Separate movement percell in exact row-major order: 1 jogging: light jogging on plain studiofloor, onefoot inair, bentarms. 2 jump rope: holding both ropehandles, ropevisible curving overhead, smalljump. 3 cat-cow: on handsandknees on mat, gentle rounded spine, no equipment. 4 child's pose: kneeling seatedtowardheels, torso folded forward, arms extended onmat. 5 kneeling hipflexor stretch: halfkneeling with frontfoot planted and otherknee down, uprighttorso. 6 standing calf stretch: bothhands onwall, backleg straight heelgrounded, frontkneebent. 7 supine hamstring stretch: lying onback oneleg extendedup, hands gently supporting thigh, otherleg onmat. 8 kettlebell swing: standing hiphinge-driven swing ONE kettlebell with twohands forward belowshoulders. 9 bear crawl: handsandtoes onmat, bentknees hovering, onehand movingforward. 10 jumping jack: standing smalljump with feetapart, botharms raised outward overhead. 11 resistanceband standing row: standing holding two bandends attached to secure chestheightpost, pulling towardribs. 12 resistanceband lateral walk: short loopband aroundthighs above knees, slight squat side-step. CELLS13,14,15,16 plain empty taupe background.",
+      "sha256": "7f378652a9bca5c2210cdccc046bb2f615afb83f47e6244b3effd4b72540f342",
+      "bytes": 1830220,
+      "width": 1254,
+      "height": 1254,
+      "referenceSha256": "3f66e5deef3dbeaa5daa61d383d5dbe5b26e1f0a2c17582d5aa0bc33aa0ede9b",
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "exerciseId": "jogging_self_selected"
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "exerciseId": "jump_rope"
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "exerciseId": "cat_cow"
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "exerciseId": "child_pose"
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "exerciseId": "kneeling_hip_flexor_stretch"
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "exerciseId": "standing_calf_stretch"
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "exerciseId": "supine_hamstring_stretch"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "exerciseId": "kettlebell_swing"
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "exerciseId": "bear_crawl"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "exerciseId": "jumping_jack"
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "exerciseId": "band_standing_row"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "exerciseId": "band_lateral_walk"
+        }
+      ]
+    }
+  ]
+}

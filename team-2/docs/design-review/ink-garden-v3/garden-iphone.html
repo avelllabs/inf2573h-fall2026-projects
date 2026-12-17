@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom · iPhone Garden with the ink plants (mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* A mock of the iPhone app's Garden tab (GardenView.swift), riso look, light mode.
+     ?scene=today  A: today's landscape (sky, riso sun, cloud, three hills, grass, print grain)
+     ?scene=ink    B: the same landscape painted as watercolour
+     ?scene=paper  C: no landscape, Bloom's paper only
+     ?scene=field  A, with the landscape pushed back to a strip at the top and the flowers on a pale field in front
+     ?tab=bloomed|growing
+     ?many=1       a garden of 16 growing ideas: a denser bed, names on tap
+     ?ground=beds|lines|meadow|dusk   with scene=field: what the flowers stand on (no specks, no scattered tufts)
+     ?scene=pond   a painted scene: pink sky, teal trees, a lily pond, a loose bank where the flowers grow
+     ?scene=path   a painted scene: a misty garden with a stone path, the flowers along both sides
+     ?scene=quiet  the pond, said quietly as in Chinese watercolour: mostly paper, faint far hills, a few strokes of water
+     ?scene=calm   the same quiet and white space, less Chinese in its motifs: rolling hills, a pond, a corner of wildflowers
+     ?scene=hills  coloured pencil: layered rolling hills fading to a lilac ridge, a winding path, a pale meadow in front
+     ?scene=dream  coloured pencil, dreamy: a wide pastel sky with a crescent moon, a low horizon, a pale shimmering plain */
+  :root { --paper: #f5efe4; --card: #fbf8f2; --ink: #1e2a5a; --ink-2: #4a5280; --muted: #6c6886; --line: #e2d8c8;
+          --cobalt: #3155c9; --peri: #aab6ee; --peri-soft: #dfe4fa; --blush-deep: #efa8c0; --soil: #e3d6c1;
+          --hill-back: #bfd0bb; --hill-mid: #cad8c5; --hill-front: #d5dfcf; --leaf2: #a9c9a0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e2d6; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; color: var(--ink); }
+  .phone { width: 390px; height: 844px; margin: 0 auto; background: var(--paper); position: relative; overflow: hidden; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 600; font-size: 16px; }
+  .status .icons { display: flex; gap: 6px; align-items: center; }
+  .head { padding: 18px 20px 0; }
+  .head .eyebrow { color: var(--muted); font-size: 15px; margin: 0; }
+  .head h1 { font-family: "Gaegu", cursive; font-size: 40px; line-height: 1.1; margin: 2px 0 0; }
+  .head { position: relative; }
+  /* ?collect=1: the way into the flower collection, as a clear button by the title */
+  .collect { position: absolute; right: 20px; bottom: 4px; display: none; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--cobalt); font-weight: 600; font-size: 14px; }
+  .collect svg { width: 26px; height: 30px; }
+  .collect em { font-style: normal; color: var(--ink-2); font-weight: 500; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px 20px 0; padding: 2px; border-radius: 9px; background: #e8e2d6; font-size: 14px; }
+  .seg span { text-align: center; padding: 6px 0; border-radius: 7px; color: var(--ink); }
+  .seg span.on { background: #fff; font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+  .ground { position: absolute; left: 0; right: 0; top: 226px; bottom: 0; border-radius: 32px 32px 0 0; overflow: hidden; }
+  .ground svg.land { position: absolute; left: 0; top: 0; }
+  .rows { position: absolute; left: 0; right: 0; top: 104px; display: grid; gap: 14px; }
+  .row { display: flex; justify-content: center; }
+  .cell { width: 130px; display: flex; flex-direction: column; align-items: center; padding: 0 10px 10px; text-align: center; }
+  .art { position: relative; height: 148px; display: flex; align-items: flex-end; justify-content: center; }
+  .soil { position: absolute; bottom: 9px; left: 50%; width: 76px; height: 9px; margin-left: -38px; border-radius: 50%; background: var(--soil); }
+  .art svg { position: relative; }
+  .cell b { font-size: 13px; font-weight: 500; line-height: 1.25; margin-top: 4px; }
+  .cell small { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  /* A full garden: four across, rows staggered, no names under the flowers */
+  .bed { position: absolute; left: 0; right: 0; }
+  .bed .p { position: absolute; transform: translate(-50%, -100%); }
+  .bed .p.dim svg { filter: saturate(0.45); opacity: 0.8; }
+  .bed-note { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--ink-2); }
+  .namecard { position: absolute; width: 196px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(30, 42, 90, 0.14); z-index: 4; }
+  .namecard b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .namecard small { display: block; font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+  .namecard span { display: block; font-size: 13px; color: var(--cobalt); font-weight: 600; margin-top: 8px; }
+  .namecard::after { content: ""; position: absolute; left: var(--arrow, 50%); bottom: -7px; width: 12px; height: 12px; background: var(--card); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: translateX(-50%) rotate(45deg); }
+  /* Names on painted scenes sit on small paper labels so they stay readable */
+  .chip { position: absolute; transform: translateX(-50%); background: rgba(251, 248, 242, 0.92); border-radius: 10px; padding: 4px 8px; text-align: center; width: max-content; max-width: 116px; box-shadow: 0 1px 4px rgba(30, 42, 90, 0.12); z-index: 3; }
+  .chip b { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.25; }
+  .chip small { display: block; font-size: 10.5px; color: var(--ink-2); }
+  .chip.plain { background: none; box-shadow: none; }
+  .painted .bed-note { color: var(--ink); background: rgba(251, 248, 242, 0.92); width: max-content; margin: 0 auto; padding: 5px 12px; border-radius: 99px; }
+  .dusk .cell b { color: #f5efe4; }
+  .dusk .cell small, .dusk .bed-note { color: #c9cdea; }
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 20px; height: 64px; border-radius: 99px; background: rgba(251, 248, 242, 0.94); border: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 0 6px; box-shadow: 0 6px 24px rgba(30, 42, 90, 0.1); z-index: 5; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--ink); }
+  .tab.on { color: var(--cobalt); background: #ebe5da; border-radius: 99px; padding: 6px 0; }
+  .tab svg { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1e2a5a"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1e2a5a"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1e2a5a"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1e2a5a"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#1e2a5a" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#1e2a5a"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#1e2a5a" opacity="0.4"/></svg>
+  </span></div>
+  <div class="head"><p class="eyebrow">5 growing · 3 bloomed</p><h1>Garden</h1><span class="collect" id="collect"></span></div>
+  <div class="seg" id="seg"><span>Growing</span><span>Bloomed</span><span>Together</span></div>
+  <div class="ground" id="ground"><div class="rows" id="rows"></div></div>
+  <nav class="tabbar">
+    <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Today</span>
+    <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="7" r="2.5"/><circle cx="5" cy="17" r="2.5"/><path d="M11 7h10M11 17h10"/></svg>Growing</span>
+    <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fbf8f2" stroke-width="2.2" stroke-linecap="round"/></svg>Plant</span>
+    <span class="tab on"><svg viewBox="0 0 24 24"><path d="M4 18c2-9 9-13 17-13-1 8-6 14-14 14" fill="currentColor"/><path d="M3 21c3-4 6-7 10-9" stroke="#ebe5da" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Garden</span>
+    <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="10" r="3.6" fill="#fbf8f2"/><path d="M5.5 18.5c1.5-2.6 4-3.8 6.5-3.8s5 1.2 6.5 3.8" fill="#fbf8f2"/></svg>You</span>
+  </nav>
+</div>
+
+<script type="module">
+  import { filterDefs, plantSvg, sceneFilterDefs } from "./flowers.js";
+  document.getElementById("defs").innerHTML = filterDefs() + sceneFilterDefs();
+  const q = new URLSearchParams(location.search);
+  if (q.get("collect") === "1") {
+    const c = document.getElementById("collect");
+    c.style.display = "inline-flex";
+    c.innerHTML = `${plantSvg({ species: "lotus", stage: "bloom", id: "badge" }, { width: 26, garden: true, label: "" })}Your flowers <em>8/12</em>`;
+  }
+  const scene = q.get("scene") || "today";
+  const tab = q.get("tab") || "bloomed";
+  document.querySelectorAll("#seg span").forEach((s) => s.classList.toggle("on", s.textContent.toLowerCase() === tab));
+
+  // The demo garden, most recently watered first, with the kind the app gives each id
+  const GARDEN = {
+    bloomed: [
+      { id: "s-bread", species: "dandelion", stage: "bloom", color: "butter", title: "Bake sourdough from scratch", note: "In bloom · 6 of 6" },
+      { id: "s-books", species: "bellflower", stage: "bloom", color: "plum", title: "Read 3 books by Ursula K. Le Guin", note: "In bloom · 3 of 3" },
+      { id: "s-5k", species: "cosmos", stage: "bloom", color: "cobalt", title: "Run my first 5K", note: "In bloom · 5 of 5" },
+    ],
+    growing: [
+      { id: "s-riso", species: "dandelion", stage: "bud", color: "plum", title: "Learn riso printing at the community studio", note: "Growing · 1 of 3" },
+      { id: "s-cat", species: "tulip", stage: "bud", color: "butter", title: "Paint a portrait series of my cat", note: "Growing · 2 of 3" },
+      { id: "s-zine", species: "bellflower", stage: "bud", color: "cobalt", title: "A tiny zine about my walks along the lake", note: "Growing · 2 of 3" },
+      { id: "s-knit", species: "bellflower", stage: "bud", color: "blush", title: "Knit a scarf for Mia's birthday", note: "Growing · 1 of 3" },
+      { id: "s-site", species: "aster", stage: "sprout", color: "periwinkle", title: "Personal portfolio website", note: "First bud · 0 of 1" },
+    ],
+  }[tab];
+  // ?lotus=1: one of the ideas grows a lotus (it's unlocked, so new ideas can get it), to see it in its pond
+  if (q.get("lotus") === "1") {
+    if (tab === "bloomed") Object.assign(GARDEN[2], { species: "lotus", color: null });
+    else Object.assign(GARDEN[1], { species: "lotus", color: null });
+  }
+
+  const many = q.get("many") === "1";
+  const MORE = [
+    ["m-uke", "aster", "bud", "blush", "Learn 20 songs on the ukulele", "Growing · 3 of 6"],
+    ["m-herbs", "tulip", "sprout", "butter", "Start a balcony herb garden", "First bud · 0 of 2"],
+    ["m-story", "tulip", "bud", "plum", "Write one short story a month", "Growing · 1 of 4"],
+    ["m-pottery", "bellflower", "bud", "periwinkle", "Throw my first bowl at the pottery class", "Growing · 2 of 5"],
+    ["m-french", "dandelion", "seed", "cobalt", "Brush up my French for the trip", "Seed · no steps yet"],
+    ["m-run", "cosmos", "bud", "cobalt", "Run 5K under 30 minutes", "Growing · 4 of 6"],
+    ["m-quilt", "cosmos", "sprout", "blush", "Sew a small quilt from old shirts", "First bud · 0 of 3"],
+    ["m-photo", "cosmos", "bud", "butter", "Print a photo book of the summer", "Growing · 1 of 3"],
+    ["m-podcast", "tulip", "bud", "periwinkle", "Record a pilot podcast episode", "Resting · 8 days", true],
+    ["m-bike", "dandelion", "sprout", "plum", "Fix up the old bike", "First bud · 0 of 2"],
+    ["m-recipes", "tulip", "seed", "blush", "Collect grandma's recipes", "Seed · no steps yet"],
+  ].map(([id, species, stage, color, title, note, resting]) => ({ id, species, stage, color, title, note, resting }));
+  const plants = many && tab === "growing" ? [...GARDEN, ...MORE] : GARDEN;
+  if (many && tab === "growing") document.querySelector(".head .eyebrow").textContent = "16 growing · 3 bloomed";
+
+  // Rows of three, then two in the gaps
+  const rows = [];
+  for (let i = 0, r = 0; i < GARDEN.length; r++) { const n = r % 2 ? 2 : 3; rows.push(GARDEN.slice(i, i + n)); i += n; }
+  const fieldTop = scene === "field" ? (many && tab === "growing" ? 138 : 158) : 104;
+  document.getElementById("rows").style.top = `${fieldTop}px`;
+  if (["pond", "path", "quiet", "calm", "hills", "dream"].includes(scene)) paintedGarden();
+  else if (many && tab === "growing") {
+    // A bed: four across, then three in the gaps; each row stands a little in front of the one behind
+    document.getElementById("rows").remove();
+    const ground0 = document.getElementById("ground");
+    const bed = document.createElement("div");
+    bed.className = "bed";
+    bed.style.top = "0px";
+    // Bigger flowers, rows that overlap like a real bed: each row's heads sit among the leaves of the row behind
+    const across = 4, cell = 390 / across, width = 104, step = 60, first = fieldTop + 92;
+    let html = "", i = 0, r = 0, cardFor = null;
+    while (i < plants.length) {
+      const n = r % 2 ? across - 1 : across;
+      const row = plants.slice(i, i + n);
+      row.forEach((p, k) => {
+        const x = (r % 2 ? cell : cell / 2) + k * cell + (((i + k) * 37) % 13) - 6;
+        const y = first + r * step + (((i + k) * 53) % 7) - 3;
+        html += `<div class="p ${p.resting ? "dim" : ""}" style="left:${x}px;top:${y}px;z-index:${r}">${plantSvg(p, { width, garden: true, label: p.title })}</div>`;
+        if (p.id === "m-run") cardFor = { x, y, p };
+      });
+      i += n; r++;
+    }
+    const height = first + (r - 1) * step;
+    html += `<p class="bed-note" style="top:${height + 10}px">Tap a flower to see its name</p>`;
+    if (cardFor) {
+      const left = Math.max(12, Math.min(390 - 196 - 12, cardFor.x - 98));
+      html += `<div class="namecard" style="left:${left}px;top:${cardFor.y - 196}px;--arrow:${cardFor.x - left}px"><b>${cardFor.p.title}</b><small>${cardFor.p.note}</small><span>Open this idea</span></div>`;
+    }
+    bed.innerHTML = html;
+    ground0.appendChild(bed);
+  } else document.getElementById("rows").innerHTML = rows.map((row) => `<div class="row">${row.map((p) => `
+    <div class="cell">
+      <div class="art">${scene === "today" ? `<span class="soil"></span>` : ""}${plantSvg(p, { width: 112, garden: true, label: p.title })}</div>
+      <b>${p.title}</b><small>${p.note}</small>
+    </div>`).join("")}</div>`).join("");
+
+  // ---------- painted scenes (pond, path) ----------
+  function paintedGarden() {
+    document.getElementById("rows").remove();
+    document.querySelector(".phone").classList.add("painted");
+    const g = document.getElementById("ground");
+    const W = 390, H = g.clientHeight;
+    let sd = 101;
+    const rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+    const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+    const f = (n) => n.toFixed(1);
+    // ----- brushwork -----
+    // An irregular blob: a ring of points at uneven distances, smoothed (Catmull-Rom), then washed
+    const smooth = (pts) => {
+      const n = pts.length;
+      let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+        d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+      }
+      return d + " Z";
+    };
+    const blob = (x, y, rx, ry, rot, color, a, filt = `scene${Math.floor(rnd() * 3)}`, jag = 0.45) => {
+      const n = 6 + Math.floor(rnd() * 5), c = Math.cos(rot * Math.PI / 180), si = Math.sin(rot * Math.PI / 180);
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const t = (i / n) * Math.PI * 2 + (rnd() - 0.5) * 0.6, k = 1 - jag / 2 + rnd() * jag;
+        const u = Math.cos(t) * rx * k, v = Math.sin(t) * ry * k;
+        pts.push([x + u * c - v * si, y + u * si + v * c]);
+      }
+      return `<path d="${smooth(pts)}" fill="${color}" fill-opacity="${a.toFixed(2)}" filter="url(#${filt})"/>`;
+    };
+    // A pointed leaf-shaped stroke, the way a round brush is pressed and lifted
+    const leafStroke = (x, y, len, wid, ang, color, a) => {
+      const r = ang * Math.PI / 180, c = Math.cos(r), si = Math.sin(r);
+      const P = (u, v) => `${f(x + u * c - v * si)} ${f(y + u * si + v * c)}`;
+      const k = (rnd() - 0.5) * 0.5;
+      return `<path d="M${P(0, 0)} C${P(len * 0.3, -wid * (1 + k))} ${P(len * 0.75, -wid * 0.8)} ${P(len, 0)} C${P(len * 0.7, wid * (0.9 - k))} ${P(len * 0.25, wid)} ${P(0, 0)} Z" fill="${color}" fill-opacity="${a.toFixed(2)}" filter="url(#scene${Math.floor(rnd() * 3)})"/>`;
+    };
+    // A spike of tiny pink dots, like a knotweed or lupin
+    const spike = (x, y, h, color) => {
+      let o = "";
+      for (let i = 0; i < 10; i++) { const t = i / 9, w = (1 - t) * 3.4 + 1; o += `<circle cx="${f(x + (rnd() - 0.5) * w * 1.4)}" cy="${f(y - t * h)}" r="${f(1.2 + rnd() * 1.1)}" fill="${color}" fill-opacity="0.85"/>`; }
+      return o;
+    };
+    let art = `<defs><filter id="mist" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>`;
+    const list = many && tab === "growing" ? plants : GARDEN;
+    const spots = [];
+
+    if (scene === "dream") {
+      // Coloured pencil laid in horizontal strokes: a wide pastel sky, a low horizon, a pale plain that shimmers in
+      // pink, mint, lavender and cream. The flowers grow on the plain, below the horizon.
+      const HORIZON = 206;
+      art += `<defs>
+        <filter id="pencilH" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="w"/>
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+          <feGaussianBlur in="shape" stdDeviation="14 3.5" result="soft"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.35 1.5" numOctaves="2" seed="17" result="t"/>
+          <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.35" result="tooth"/>
+          <feComposite in="soft" in2="tooth" operator="in"/>
+        </filter>
+        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>`;
+      const streak = (x, y, len, h, color, a) => `<rect x="${f(x)}" y="${f(y)}" width="${f(len)}" height="${f(h)}" rx="${f(h / 2)}" fill="${color}" fill-opacity="${a.toFixed(2)}" filter="url(#pencilH)"/>`;
+      art += `<rect width="${W}" height="${H}" fill="#f5f2f1"/>`;
+      // the sky, in bands from lavender-grey at the top to a warm cream near the clouds
+      [["#e4e2ee", 0, 70], ["#ece4ea", 50, 70], ["#f6e7e1", 100, 50]].forEach(([c, y, h]) => { art += streak(-20, y, W + 40, h, c, 0.9); });
+      // a crescent moon and a small glowing sun
+      art += `<circle cx="${W * 0.8}" cy="42" r="12" fill="#fff1cf" filter="url(#glow)"/><circle cx="${W * 0.8}" cy="42" r="6" fill="#ffe6ad"/>`;
+      art += `<path d="M ${W * 0.2} 20 A 20 20 0 1 0 ${W * 0.2 + 14} 56 A 16 16 0 1 1 ${W * 0.2} 20 Z" fill="#fffaf0" filter="url(#glow)" opacity="0.9"/>`;
+      art += `<path d="M ${W * 0.2} 20 A 20 20 0 1 0 ${W * 0.2 + 14} 56 A 16 16 0 1 1 ${W * 0.2} 20 Z" fill="#fff6e4"/>`;
+      // soft clouds: cream streaks lit pink underneath, and a band of periwinkle cloud above the horizon
+      for (let i = 0; i < 5; i++) { const x = 40 + rnd() * 240, y = 92 + rnd() * 26; art += streak(x, y, 70 + rnd() * 90, 8 + rnd() * 6, pick(["#fffaf2", "#f9e4df"]), 0.8); }
+      for (let i = 0; i < 5; i++) { const y = 140 + rnd() * 26; art += streak(-60 + rnd() * W * 0.8, y, 160 + rnd() * 220, 12 + rnd() * 10, pick(["#b4bfe8", "#c2cbee", "#aab6e4"]), 0.45 + rnd() * 0.2); }
+      for (let i = 0; i < 3; i++) art += streak(60 + rnd() * 200, 158 + rnd() * 12, 60 + rnd() * 70, 8, "#f8dccf", 0.6);
+      // low blue-violet mountains and a thin band of teal fields
+      art += `<path d="M-10 ${HORIZON - 18} C40 ${HORIZON - 26} 90 ${HORIZON - 20} 140 ${HORIZON - 24} C200 ${HORIZON - 30} 250 ${HORIZON - 18} 300 ${HORIZON - 25} C340 ${HORIZON - 30} 370 ${HORIZON - 22} 400 ${HORIZON - 24} L400 ${HORIZON - 4} L-10 ${HORIZON - 4} Z" fill="#a3acd8" fill-opacity="0.75" filter="url(#pencilH)"/>`;
+      for (let i = 0; i < 5; i++) art += streak(-60 + rnd() * W * 0.8, HORIZON - 6 + rnd() * 10, 160 + rnd() * 200, 6 + rnd() * 4, pick(["#9cc2b0", "#b3d0c0", "#c3b8dc"]), 0.6);
+      // the plain: long horizontal strokes of pale pastel, growing wider towards the front
+      for (let i = 0; i < 34; i++) {
+        const y = HORIZON + 10 + rnd() * (H - HORIZON), near = (y - HORIZON) / (H - HORIZON);
+        art += streak(-120 + rnd() * W * 0.9, y, 220 + rnd() * 260, 10 + near * 22 + rnd() * 8, pick(["#f4d6de", "#d6ece0", "#ddd8f1", "#f7efdf", "#f6dfcf", "#cfe6ea"]), 0.4 + rnd() * 0.3);
+      }
+      // the check measures against __meadow - 16: keep flowers clear of the teal fields too (HORIZON + 14)
+      window.__meadow = HORIZON + 30;
+      if (many && tab === "growing") {
+        const across = 4, cell = W / across;
+        let i = 0, r = 0;
+        while (i < list.length) {
+          const n = r % 2 ? across - 1 : across;
+          list.slice(i, i + n).forEach((p, k) => spots.push({ p, x: (r % 2 ? cell : cell / 2) + k * cell + ((i + k) * 37 % 13) - 6, y: 324 + r * 56, w: 104 }));
+          i += n; r++;
+        }
+      } else if (tab === "bloomed") {
+        GARDEN.forEach((p, k) => spots.push({ p, x: W / 2 + (k - 1) * 130, y: 378, w: 126, chip: true, plain: true }));
+      } else {
+        rows.forEach((row, r) => row.forEach((p, k) => spots.push({ p, x: W / 2 + (k - (row.length - 1) / 2) * 130, y: 330 + r * 166, w: 118, chip: true, plain: true })));
+      }
+    } else if (scene === "hills") {
+      // Coloured pencil: every area is laid in with grain, so paper shows through like pencil on toothy paper.
+      // Hills recede in layers, paler and bluer with distance, to a lilac ridge; a few small details; a pale meadow in front.
+      art += `<defs>
+        <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="6" result="w"/>
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+          <feGaussianBlur in="shape" stdDeviation="0.7" result="soft"/>
+          <feTurbulence type="fractalNoise" baseFrequency="1.1 0.75" numOctaves="2" seed="13" result="t"/>
+          <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.62" result="tooth"/>
+          <feComposite in="soft" in2="tooth" operator="in"/>
+        </filter>
+        <filter id="crayon2" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="21" result="w"/>
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+          <feGaussianBlur in="shape" stdDeviation="1" result="soft"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.85 1.2" numOctaves="2" seed="29" result="t"/>
+          <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.05" result="tooth"/>
+          <feComposite in="soft" in2="tooth" operator="in"/>
+        </filter>
+      </defs>`;
+      // a rolling band: a smooth top through the given points (bumpy where it's a line of trees), filled to `base`
+      const band = (tops, base) => {
+        let d = `M${f(tops[0][0])} ${f(base)} L${f(tops[0][0])} ${f(tops[0][1])}`;
+        for (let i = 0; i < tops.length - 1; i++) {
+          const p0 = tops[Math.max(0, i - 1)], p1 = tops[i], p2 = tops[i + 1], p3 = tops[Math.min(tops.length - 1, i + 2)];
+          d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+        }
+        return d + ` L${f(tops[tops.length - 1][0])} ${f(base)} Z`;
+      };
+      const treeline = (y, amp, n, x0 = -10, x1 = W + 10) => Array.from({ length: n + 1 }, (_, i) => [x0 + ((x1 - x0) * i) / n, y - (i % 2 ? amp * (0.6 + rnd() * 0.6) : amp * 0.15 * rnd())]);
+      const lay = (d, a, b, op = 1) => `<path d="${d}" fill="${a}" fill-opacity="${op}" filter="url(#crayon)"/><path d="${d}" fill="${b}" fill-opacity="${op * 0.7}" filter="url(#crayon2)"/>`;
+      // The landscape keeps its full depth; the meadow starts at MEADOW and every flower is planted low enough to
+      // stand wholly inside it, never against the hills. The garden scrolls, so later rows are a swipe away.
+      const K = 1, MEADOW = 238;
+      art += `<rect width="${W}" height="${H}" fill="#f7f6ee"/>`;
+      art += `<g transform="scale(1 ${K})">`;
+      art += lay(`M0 0 H${W} V130 H0 Z`, "#eef1e2", "#f2eee6", 0.9);
+      // the far lilac ridge
+      art += lay(band([[-10, 62], [60, 46], [140, 40], [210, 52], [280, 38], [340, 46], [400, 58]], 140), "#d4c8dc", "#c9c0d9", 0.9);
+      // blue-green hills, then sage with a line of trees, then yellow-green
+      art += lay(band(treeline(96, 9, 14), 180), "#b9cdc2", "#aac4bf", 0.95);
+      art += lay(band([[-10, 118], [80, 108], [170, 120], [260, 106], [340, 116], [400, 110]], 210), "#c3d6b2", "#b0c9a6", 0.95);
+      art += lay(band(treeline(132, 8, 16), 166), "#a9c3a6", "#9cbca0", 0.85);
+      // two small white houses with terracotta roofs, sitting on the sage hills
+      [[70, 120, 15], [300, 112, 12]].forEach(([x, y, w]) => {
+        art += `<rect x="${x}" y="${y}" width="${w}" height="${w * 0.5}" fill="#fbf8f2"/><path d="M${x - 1} ${y} L${x + w * 0.2} ${y - w * 0.22} L${x + w + 1} ${y - w * 0.22} L${x + w + 1} ${y} Z" fill="#d98f6a"/><rect x="${x + w * 0.62}" y="${y + w * 0.18}" width="${w * 0.14}" height="${w * 0.2}" fill="#8a7a62" fill-opacity="0.6"/>`;
+      });
+      art += lay(band([[-10, 160], [90, 150], [190, 162], [290, 146], [400, 156]], 260), "#ccdcab", "#bdd29e", 0.95);
+      // a soft ploughed field on the right
+      art += lay(`M262 176 C300 170 352 166 400 168 L400 192 C356 196 310 198 270 194 Z`, "#ecd3b3", "#e5c6a2", 0.8);
+      // a nearer rise on the left with a cypress
+      art += lay(band([[-10, 200], [60, 186], [140, 200], [220, 214], [400, 224]], 300), "#b6cf98", "#a8c78e", 0.95);
+      art += lay(`M58 212 C50 196 52 166 62 146 C72 166 74 196 66 212 Z`, "#8fae7e", "#7fa274", 1);
+      art += `</g>`;
+      // the pale meadow, where the flowers grow
+      art += lay(band([[-10, MEADOW - 6], [100, MEADOW - 14], [210, MEADOW - 6], [300, MEADOW - 16], [400, MEADOW - 8]], H + 10), "#e6edcf", "#eef1dc", 1);
+      // a path winding up from the front and disappearing into the hills
+      art += lay(`M${W * 0.06} ${H} C${W * 0.22} ${H - 170} ${W * 0.6} ${H - 230} ${W * 0.58} 300 C${W * 0.55} 262 ${W * 0.66} 238 ${W * 0.78} 214 L${W * 0.8} 216 C${W * 0.7} 242 ${W * 0.58} 266 ${W * 0.62} 302 C${W * 0.68} ${H - 220} ${W * 0.34} ${H - 150} ${W * 0.22} ${H} Z`, "#efe2c6", "#e8d8b8", 1);
+      window.__meadow = MEADOW;
+      if (many && tab === "growing") {
+        const across = 4, cell = W / across;
+        let i = 0, r = 0;
+        while (i < list.length) {
+          const n = r % 2 ? across - 1 : across;
+          list.slice(i, i + n).forEach((p, k) => spots.push({ p, x: (r % 2 ? cell : cell / 2) + k * cell + ((i + k) * 37 % 13) - 6, y: 330 + r * 56, w: 104 }));
+          i += n; r++;
+        }
+      } else if (tab === "bloomed") {
+        GARDEN.forEach((p, k) => spots.push({ p, x: W / 2 + (k - 1) * 130, y: 386, w: 126, chip: true, plain: true }));
+      } else {
+        rows.forEach((row, r) => row.forEach((p, k) => spots.push({ p, x: W / 2 + (k - (row.length - 1) / 2) * 130, y: 338 + r * 166, w: 118, chip: true, plain: true })));
+      }
+    } else if (scene === "calm") {
+      // Mostly paper. A faint peach sky and a pale sun, low rolling hills with a few small trees, a little water with
+      // two lily pads, and a corner of wildflowers. Bloom's own colours, all of them faint.
+      art += `<rect width="${W}" height="${H}" fill="#fbf8f2"/>`;
+      art += `<path d="M-10 -10 H${W + 10} V44 C${W * 0.7} 56 ${W * 0.3} 34 -10 50 Z" fill="#f6dccf" fill-opacity="0.5" filter="url(#mist)"/>`;
+      art += `<circle cx="${W * 0.24}" cy="50" r="16" fill="#f5c7b8" fill-opacity="0.5" filter="url(#scene2)"/>`;
+      // two low, rolling hills, then mist where they meet the water
+      const roll = (tops, base) => {
+        let d = `M${f(tops[0][0])} ${f(base)} L${f(tops[0][0])} ${f(tops[0][1])}`;
+        for (let i = 0; i < tops.length - 1; i++) {
+          const p0 = tops[Math.max(0, i - 1)], p1 = tops[i], p2 = tops[i + 1], p3 = tops[Math.min(tops.length - 1, i + 2)];
+          d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+        }
+        return d + ` L${f(tops[tops.length - 1][0])} ${f(base)} Z`;
+      };
+      art += `<path d="${roll([[-10, 104], [70, 92], [160, 100], [250, 86], [330, 94], [400, 90]], 140)}" fill="#b8d0c6" fill-opacity="0.45" filter="url(#scene1)"/>`;
+      art += `<path d="${roll([[-10, 112], [90, 106], [190, 114], [280, 104], [400, 110]], 144)}" fill="#c9dbbd" fill-opacity="0.55" filter="url(#scene0)"/>`;
+      // a few small trees on the far hill
+      [[262, 84, 7], [276, 86, 5], [92, 90, 6]].forEach(([x, y, r]) => { art += blob(x, y - r, r, r * 1.2, 0, "#9fc0b3", 0.6, "scene2", 0.3); art += `<path d="M${x} ${y} v4" stroke="#8a7a62" stroke-opacity="0.4" stroke-width="0.8"/>`; });
+      art += `<rect x="-20" y="114" width="${W + 40}" height="44" fill="#fbf8f2" filter="url(#mist)"/>`;
+      // a little water: short periwinkle strokes and two lily pads
+      for (let i = 0; i < 5; i++) {
+        const y = 156 + i * 14 + rnd() * 4, x0 = 150 + rnd() * 120, len = 70 + rnd() * 120;
+        art += leafStroke(x0, y, len, 1.2 + rnd() * 1, (rnd() - 0.5) * 1, pick(["#bcc6ec", "#c9d1f1", "#aeb9e6"]), 0.4 + rnd() * 0.2);
+      }
+      [[318, 178, 13], [292, 196, 9]].forEach(([x, y, r]) => {
+        art += `<path d="M${x} ${y} L${f(x + r)} ${f(y - r * 0.14)} A${r} ${r * 0.34} 0 1 0 ${f(x + r * 0.96)} ${f(y + r * 0.1)} Z" fill="#c7d79d" fill-opacity="0.7" filter="url(#scene0)"/>`;
+      });
+      // a corner of wildflowers, lower left: a few leaves and three small flowers
+      for (let i = 0; i < 6; i++) art += leafStroke(24 + rnd() * 40, H - 78 - rnd() * 14, 26 + rnd() * 26, 2.4 + rnd() * 1.6, -90 - 25 + rnd() * 50, pick(["#a9c3a0", "#93b383", "#b9cda8"]), 0.55 + rnd() * 0.2);
+      [[30, H - 128, "#efa8c0"], [56, H - 116, "#f2c45a"], [44, H - 140, "#c2b3ea"]].forEach(([x, y, c]) => { art += blob(x, y, 3.4, 3, 0, c, 0.85, "scene2", 0.4); });
+      if (many && tab === "growing") {
+        const across = 4, cell = W / across;
+        let i = 0, r = 0;
+        while (i < list.length) {
+          const n = r % 2 ? across - 1 : across;
+          list.slice(i, i + n).forEach((p, k) => spots.push({ p, x: (r % 2 ? cell : cell / 2) + k * cell + ((i + k) * 37 % 13) - 6, y: 300 + r * 62, w: 104 }));
+          i += n; r++;
+        }
+      } else if (tab === "bloomed") {
+        GARDEN.forEach((p, k) => spots.push({ p, x: W / 2 + (k - 1) * 130, y: 330, w: 126, chip: true, plain: true }));
+      } else {
+        rows.forEach((row, r) => row.forEach((p, k) => spots.push({ p, x: W / 2 + (k - (row.length - 1) / 2) * 130, y: 310 + r * 190, w: 118, chip: true, plain: true })));
+      }
+    } else if (scene === "quiet") {
+      // Mostly paper. A pale sun, two far hills fading into mist, a few strokes of water, lotus leaves to one side,
+      // reeds in one corner. Everything faint, so the flowers are the only thing said clearly.
+      art += `<rect width="${W}" height="${H}" fill="#fbf8f2"/>`;
+      art += `<path d="M-10 -10 H${W + 10} V40 C${W * 0.7} 52 ${W * 0.3} 30 -10 46 Z" fill="#f4dcd6" fill-opacity="0.45" filter="url(#mist)"/>`;
+      art += `<circle cx="${W * 0.76}" cy="44" r="17" fill="#efb9c4" fill-opacity="0.5" filter="url(#scene2)"/>`;
+      // far hills: rounded peaks drawn as one smooth ridge, a little darker along the top, dissolving into mist below
+      const ridge = (tops, base) => {
+        const pts = tops.map(([x, y]) => [x, y]);
+        let d = `M${f(pts[0][0])} ${f(base)} L${f(pts[0][0])} ${f(pts[0][1])}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+          d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+        }
+        return d + ` L${f(pts[pts.length - 1][0])} ${f(base)} Z`;
+      };
+      const back = [[-10, 96], [36, 80], [78, 66], [118, 82], [168, 74], [214, 88], [262, 70], [306, 60], [348, 78], [400, 86]];
+      const front = [[-10, 104], [52, 98], [104, 90], [150, 102], [196, 98], [246, 104], [292, 94], [340, 100], [400, 104]];
+      art += `<path d="${ridge(back, 136)}" fill="#aebdd0" fill-opacity="0.42" filter="url(#scene1)"/>`;
+      art += `<path d="${ridge(back.map(([x, y]) => [x, y + 3]), 104)}" fill="#8fa3bd" fill-opacity="0.18" filter="url(#scene2)"/>`;
+      art += `<path d="${ridge(front, 140)}" fill="#97a9bf" fill-opacity="0.34" filter="url(#scene0)"/>`;
+      art += `<rect x="-20" y="106" width="${W + 40}" height="50" fill="#fbf8f2" filter="url(#mist)"/>`;
+      // water: a few long, broken horizontal strokes
+      for (let i = 0; i < 7; i++) {
+        const y = 150 + i * 13 + rnd() * 5, x0 = rnd() * 120, len = 120 + rnd() * 200;
+        art += leafStroke(x0, y, len, 1.3 + rnd() * 1.2, (rnd() - 0.5) * 1.2, pick(["#a9b8cc", "#b8c6d6", "#9fb1c6"]), 0.35 + rnd() * 0.2);
+      }
+      // lotus leaves to the left, a few, small, pale
+      [[46, 186, 22], [92, 204, 15], [24, 214, 12]].forEach(([x, y, r]) => {
+        art += blob(x, y, r, r * 0.36, -4 + rnd() * 8, "#a7bfae", 0.55, "scene0", 0.35);
+        art += `<path d="M${x} ${y} L${f(x - r * 0.6)} ${f(y - r * 0.1)} M${x} ${y} L${f(x + r * 0.55)} ${f(y - r * 0.12)} M${x} ${y} L${f(x + r * 0.1)} ${f(y + r * 0.3)}" stroke="#4a5280" stroke-opacity="0.25" stroke-width="0.6" fill="none"/>`;
+      });
+      // reeds in the lower right corner: a handful of thin ink strokes
+      for (let i = 0; i < 7; i++) {
+        const x = W - 30 - rnd() * 60, y = H - 70 - rnd() * 20, len = 50 + rnd() * 60;
+        art += leafStroke(x, y, len, 1.2 + rnd() * 0.8, -90 - 18 + rnd() * 30, pick(["#5e7466", "#4a5280", "#7d9182"]), 0.45 + rnd() * 0.2);
+      }
+      if (many && tab === "growing") {
+        const across = 4, cell = W / across;
+        let i = 0, r = 0;
+        while (i < list.length) {
+          const n = r % 2 ? across - 1 : across;
+          list.slice(i, i + n).forEach((p, k) => spots.push({ p, x: (r % 2 ? cell : cell / 2) + k * cell + ((i + k) * 37 % 13) - 6, y: 300 + r * 62, w: 104 }));
+          i += n; r++;
+        }
+      } else if (tab === "bloomed") {
+        GARDEN.forEach((p, k) => spots.push({ p, x: W / 2 + (k - 1) * 130, y: 330, w: 126, chip: true, plain: true }));
+      } else {
+        rows.forEach((row, r) => row.forEach((p, k) => spots.push({ p, x: W / 2 + (k - (row.length - 1) / 2) * 130, y: 310 + r * 190, w: 118, chip: true, plain: true })));
+      }
+    } else if (scene === "pond") {
+      art += `<rect width="${W}" height="${H}" fill="#fbf8f2"/>`;
+      // Sky: a warm pink wash, uneven at the bottom, paper left showing; a few ochre leaves blowing
+      art += `<path d="M-10 -10 H${W + 10} V84 C${W * 0.82} 70 ${W * 0.62} 98 ${W * 0.4} 80 C${W * 0.22} 66 ${W * 0.1} 92 -10 78 Z" fill="#f3c5c0" fill-opacity="0.8" filter="url(#scene0)"/>`;
+      for (let i = 0; i < 6; i++) art += blob(24 + rnd() * 130, 14 + rnd() * 46, 7 + rnd() * 6, 11 + rnd() * 7, rnd() * 80 - 40, "#dda35f", 0.75, "scene1", 0.6);
+      // Trees: masses built from many teal dabs, some crisp, some soft, with white gaps
+      const trees = [[60, 78, 70], [170, 70, 60], [285, 62, 80], [365, 84, 50]];
+      for (const [tx, ty, tr] of trees) {
+        art += blob(tx, ty + 10, tr * 0.8, tr * 0.5, 0, "#a8d0c5", 0.45, "mist", 0.3);
+        for (let i = 0; i < 9; i++) art += blob(tx + (rnd() - 0.5) * tr * 1.2, ty + (rnd() - 0.5) * tr * 0.55, 8 + rnd() * 16, 6 + rnd() * 12, rnd() * 60 - 30, pick(["#7fbab0", "#8ec7ba", "#6ea9aa", "#a3d1c4", "#5f9ea6"]), 0.6 + rnd() * 0.3);
+      }
+      // Distant trees in cobalt, with a few vertical trunk gaps
+      for (let i = 0; i < 12; i++) art += blob(140 + rnd() * 260, 112 + rnd() * 16, 8 + rnd() * 12, 9 + rnd() * 9, rnd() * 20 - 10, pick(["#4f6fc2", "#5c7bcb", "#4462b5"]), 0.65 + rnd() * 0.2);
+      // A strip of light on the far bank
+      art += `<path d="M-10 130 C${W * 0.3} 124 ${W * 0.7} 138 ${W + 10} 128 L${W + 10} 146 L-10 146 Z" fill="#fbf8f2" filter="url(#scene1)"/>`;
+      // The pond: deep blue under lighter blue, lily pads as flattened irregular dabs, smaller further back
+      art += `<path d="M-10 142 C${W * 0.35} 136 ${W * 0.65} 148 ${W + 10} 140 L${W + 10} 262 C${W * 0.6} 270 ${W * 0.3} 256 -10 266 Z" fill="#3f569d" fill-opacity="0.88" filter="url(#scene0)"/>`;
+      art += blob(W * 0.35, 166, 190, 22, 2, "#8193c8", 0.45, "mist", 0.2);
+      for (let row = 0; row < 6; row++) {
+        const y = 154 + row * 19, sc = 0.55 + row * 0.15;
+        for (let i = 0; i < 8; i++) art += blob(rnd() * W, y + rnd() * 8, 12 * sc + rnd() * 7, 3.6 * sc + rnd() * 1.6, rnd() * 6 - 3, pick(["#c9d27e", "#d5da93", "#dde2ea", "#b5c66b", "#e6e8ee"]), 0.8 + rnd() * 0.15, `scene${row % 3}`, 0.35);
+      }
+      // The near bank: a pale ground with tall leaf strokes in sage, teal and blue-grey; white paper between
+      art += `<path d="M-10 252 C${W * 0.3} 242 ${W * 0.6} 260 ${W + 10} 248 L${W + 10} ${H + 10} L-10 ${H + 10} Z" fill="#f6f4ee"/>`;
+      for (let i = 0; i < 110; i++) {
+        const x = rnd() * W, y = 262 + rnd() * (H - 250);
+        art += leafStroke(x, y, 16 + rnd() * 22, 3 + rnd() * 3.5, -90 + (rnd() - 0.5) * 50, pick(["#a9c3b3", "#93b2b5", "#b9c7dc", "#c9d8c6", "#7fa59a", "#a7b8d6"]), 0.5 + rnd() * 0.3);
+      }
+      for (let i = 0; i < 9; i++) art += spike(rnd() * W, 300 + rnd() * (H - 330), 16 + rnd() * 10, pick(["#c9738f", "#b95f82", "#d98aa6"]));
+      for (let i = 0; i < 7; i++) art += blob(rnd() * W, 280 + rnd() * (H - 320), 4 + rnd() * 2, 2.6 + rnd(), 0, "#f0b93f", 0.9, "scene2", 0.5);
+      if (many && tab === "growing") {
+        const across = 4, cell = W / across;
+        let i = 0, r = 0;
+        while (i < list.length) {
+          const n = r % 2 ? across - 1 : across;
+          list.slice(i, i + n).forEach((p, k) => spots.push({ p, x: (r % 2 ? cell : cell / 2) + k * cell + ((i + k) * 37 % 13) - 6, y: 300 + r * 62, w: 104 }));
+          i += n; r++;
+        }
+      } else {
+        rows.forEach((row, r) => row.forEach((p, k) => spots.push({ p, x: W / 2 + (k - (row.length - 1) / 2) * 130, y: 300 + r * 190, w: 118, chip: true })));
+      }
+    } else {
+      art += `<rect width="${W}" height="${H}" fill="#fbf8f2"/>`;
+      // Mist and light at the top: soft, wet-into-wet washes
+      art += blob(W * 0.5, 40, 260, 120, 0, "#eef0d2", 0.9, "mist", 0.25);
+      art += blob(W * 0.18, 90, 120, 90, 10, "#b9cc9c", 0.55, "mist", 0.4);
+      art += blob(W * 0.86, 110, 110, 110, -10, "#a7bf92", 0.55, "mist", 0.4);
+      // Foliage masses either side, crisper and darker lower down
+      for (let i = 0; i < 40; i++) {
+        const left = i % 2 === 0, y = 40 + rnd() * 200, x = left ? rnd() * 130 : W - rnd() * 130;
+        art += blob(x, y, 14 + rnd() * 22, 10 + rnd() * 16, rnd() * 70 - 35, pick(["#a9c08f", "#93b383", "#bccb9a", "#86a884", "#c9c79a", "#9db8a0"]), 0.45 + rnd() * 0.3, `scene${i % 3}`, 0.6);
+      }
+      // The path: flagstones from wide at the front to narrow at the back, curving
+      const cx = (t) => W / 2 + Math.sin(t * 3.1 + 0.4) * 30, hw = (t) => 96 * (1 - t) + 9;
+      const yT = (t) => H - 30 - t * (H - 30 - 170);
+      const L = [], R = [];
+      for (let i = 0; i <= 24; i++) { const t = i / 24; L.push([cx(t) - hw(t), yT(t)]); R.push([cx(t) + hw(t), yT(t)]); }
+      art += `<path d="M${L.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${R.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z" fill="#f1e7d3" filter="url(#scene1)"/>`;
+      for (let i = 0; i < 34; i++) {
+        const t = Math.pow(rnd(), 1.2) * 0.96, sc = 1 - t * 0.85;
+        art += blob(cx(t) + (rnd() - 0.5) * hw(t) * 1.3, yT(t), 18 * sc + rnd() * 8 * sc, 6 * sc + rnd() * 3 * sc, rnd() * 12 - 6, pick(["#e3d1ad", "#d8c29c", "#ead9bb", "#cdb48c"]), 0.85, `scene${i % 3}`, 0.5);
+      }
+      // Beds either side of the path: foliage and warm earth, then flecks of blossom
+      for (let i = 0; i < 140; i++) {
+        const t = rnd(), side = rnd() < 0.5 ? -1 : 1, sc = 1 - t * 0.7;
+        const x = cx(t) + side * (hw(t) + 22 + rnd() * 120 * sc), y = yT(t) + (rnd() - 0.5) * 34;
+        art += blob(x, y, (9 + rnd() * 15) * sc, (7 + rnd() * 11) * sc, rnd() * 70 - 35, pick(["#b3c897", "#9fbb8b", "#c7d1a0", "#d8b385", "#94b496", "#c9a77c"]), 0.45 + rnd() * 0.3, `scene${i % 3}`, 0.65);
+      }
+      for (let i = 0; i < 80; i++) {
+        const t = rnd(), side = rnd() < 0.5 ? -1 : 1, sc = 1 - t * 0.7;
+        art += blob(cx(t) + side * (hw(t) + 20 + rnd() * 120 * sc), yT(t) + (rnd() - 0.5) * 30, (2.6 + rnd() * 2.4) * sc, (2.2 + rnd() * 1.8) * sc, rnd() * 90, pick(["#f2a7b5", "#ef9a5a", "#fbf8f2", "#c2b3ea", "#f6d27a", "#e9778f"]), 0.85, "scene2", 0.6);
+      }
+      // The flowers stand right at the edge of the path, against the pale stone; back ones small
+      const n = list.length;
+      list.forEach((p, i) => {
+        const side = i % 2 ? 1 : -1;
+        const t = 0.8 - (i / Math.max(1, n - 1)) * 0.76;
+        const sc = 1.05 - t * 0.55;
+        spots.push({ p, x: cx(t) + side * hw(t) * 0.78, y: yT(t) + 4, w: 118 * sc, chip: !(many && tab === "growing") });
+      });
+    }
+
+    // Draw back to front, so nearer flowers overlap farther ones
+    spots.sort((a, b) => a.y - b.y);
+    let html = `<svg class="land" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${art}</svg><div class="bed">`;
+    let cardFor = null, lowest = 0;
+    spots.forEach((s, z) => {
+      html += `<div class="p ${s.p.resting ? "dim" : ""}" style="left:${s.x}px;top:${s.y}px;z-index:${z + 1}">${plantSvg(s.p, { width: s.w, garden: true, label: s.p.title })}</div>`;
+      if (s.chip) html += `<div class="chip ${s.plain ? "plain" : ""}" style="left:${s.x}px;top:${s.y + 4}px"><b>${s.p.title}</b><small>${s.p.note}</small></div>`;
+      if (s.p.id === "m-run") cardFor = s;
+      lowest = Math.max(lowest, s.y);
+    });
+    if (many && tab === "growing") {
+      html += `<p class="bed-note" style="top:${Math.min(H - 150, lowest + 14)}px;z-index:40">Tap a flower to see its name</p>`;
+      if (cardFor) {
+        const left = Math.max(12, Math.min(W - 196 - 12, cardFor.x - 98));
+        html += `<div class="namecard" style="left:${left}px;top:${cardFor.y - 196}px;--arrow:${cardFor.x - left}px;z-index:50"><b>${cardFor.p.title}</b><small>${cardFor.p.note}</small><span>Open this idea</span></div>`;
+      }
+    }
+    g.insertAdjacentHTML("beforeend", html + "</div>");
+  }
+
+  // ---------- the landscape behind ----------
+  const ground = document.getElementById("ground");
+  const W = 390, H = ground.clientHeight;
+  // Deterministic randomness, like the app's fixed tufts and grain
+  let seed = 7;
+  const next = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  // GardenView.hill(): a soft hill across the width whose top sits around `top`
+  const hill = (top, swing, phase, h = H + 40) => `M0 ${top + swing * 0.4} C${W * phase} ${top - swing} ${W * (phase + 0.35)} ${top + swing} ${W} ${top - swing * 0.2} L${W} ${h} L0 ${h} Z`;
+  // The sun at 9:41 in the morning, on its arc (SkyClock): x along 0.1…0.9 of the width, y between high 42 and low 118
+  const progress = (9 + 41 / 60 - 6) / 12.5;
+  const sx = W * (0.1 + 0.8 * progress), sy = 118 - (118 - 42) * Math.sin(Math.PI * progress), d = 74;
+  const tufts = (style) => {
+    let out = "";
+    seed = 7;
+    const count = Math.floor((W * H) / 16000);
+    for (let i = 0; i < count; i++) {
+      const x = next() * W, y = 190 + next() * Math.max(0, H - 190);
+      for (const dx of [-4, 0, 4]) out += `<path d="M${(x + dx * 0.5).toFixed(1)} ${y.toFixed(1)} Q${(x + dx * 0.2).toFixed(1)} ${(y - 4).toFixed(1)} ${(x + dx).toFixed(1)} ${(y - 7).toFixed(1)}" ${style}/>`;
+    }
+    return out;
+  };
+
+  let land = "";
+  if (scene === "today") {
+    let grain = "";
+    seed = 11;
+    for (let i = 0, n = Math.floor((W * H) / 70); i < n; i++) {
+      const r = 0.4 + next() * 0.5;
+      grain += `<circle cx="${(next() * W).toFixed(1)}" cy="${(next() * H).toFixed(1)}" r="${r.toFixed(2)}"/>`;
+    }
+    land = `
+      <rect width="${W}" height="${H}" fill="var(--hill-front)"/>
+      <rect width="${W}" height="150" fill="var(--peri-soft)"/>
+      <circle cx="${sx + d * 0.08}" cy="${sy + d * 0.08}" r="${d / 2}" fill="none" stroke="var(--peri)" stroke-width="2.5"/>
+      <circle cx="${sx}" cy="${sy}" r="${d / 2}" fill="var(--blush-deep)" fill-opacity="0.9"/>
+      <rect x="${W * 0.22 - 32}" y="35" width="64" height="18" rx="9" fill="var(--card)" fill-opacity="0.7"/>
+      <path d="${hill(70, 22, 0.2)}" fill="var(--hill-back)"/>
+      <path d="${hill(112, 18, 0.65)}" fill="var(--hill-mid)"/>
+      <path d="${hill(160, 16, 0.35)}" fill="var(--hill-front)"/>
+      ${tufts(`fill="none" stroke="var(--leaf2)" stroke-width="1.4" stroke-linecap="round"`)}
+      <g fill="#1e2a5a" fill-opacity="0.06">${grain}</g>`;
+  } else if (scene === "field") {
+    const groundStyle = q.get("ground") || "beds";
+    const dusk = groundStyle === "dusk";
+    if (dusk) document.querySelector(".phone").classList.add("dusk");
+    // Where each plant meets the ground, grouped into rows
+    const gr = ground.getBoundingClientRect();
+    const feet = [...ground.querySelectorAll(".art svg, .bed .p svg")].map((el) => {
+      const b = el.getBoundingClientRect();
+      return { x: b.left + b.width / 2 - gr.left, y: b.bottom - gr.top - b.height * 0.05 };
+    }).sort((a, b) => a.y - b.y);
+    const rowsY = [];
+    for (const f of feet) {
+      const last = rowsY[rowsY.length - 1];
+      if (last && Math.abs(last.y - f.y) < 22) { last.xs.push(f.x); last.y = (last.y + f.y) / 2; } else rowsY.push({ y: f.y, xs: [f.x] });
+    }
+    const span = (r) => [Math.max(14, Math.min(...r.xs) - 62), Math.min(W - 14, Math.max(...r.xs) + 62)];
+    // The landscape as a strip at the top
+    const sd = 52, fx = W * 0.72, fy = 46;
+    const sky = dusk ? "#3b467e" : "var(--peri-soft)";
+    const hills = dusk ? ["#46578a", "#3d4c7c", "#34416f"] : ["var(--hill-back)", "var(--hill-mid)", "var(--hill-front)"];
+    const fieldFill = dusk ? "#2c3668" : "#fbf8f2";
+    const edge = `M0 132 C${W * 0.3} 118 ${W * 0.62} 146 ${W} 126 L${W} ${H + 40} L0 ${H + 40} Z`;
+    let stars = "";
+    if (dusk) [[0.1, 20], [0.24, 52], [0.4, 18], [0.55, 40], [0.86, 24], [0.93, 58], [0.33, 78]].forEach(([x, y]) => { stars += `<circle cx="${W * x}" cy="${y}" r="1.3" fill="#f5efe4" fill-opacity="0.85"/>`; });
+    const sun = dusk
+      ? `<circle cx="${fx}" cy="${fy}" r="17" fill="#f2c45a"/><circle cx="${fx + 7}" cy="${fy - 4}" r="15" fill="${sky}"/>`
+      : `<circle cx="${fx + sd * 0.08}" cy="${fy + sd * 0.08}" r="${sd / 2}" fill="none" stroke="var(--peri)" stroke-width="2"/><circle cx="${fx}" cy="${fy}" r="${sd / 2}" fill="var(--blush-deep)" fill-opacity="0.9"/>`;
+    let under = "";
+    rowsY.forEach((r, i) => {
+      const [x0, x1] = span(r), y = r.y;
+      if (groundStyle === "beds") {
+        // A long raised bed of soil, printed twice like riso: a darker edge peeking out below
+        under += `<rect x="${x0 + 3}" y="${y - 5}" width="${x1 - x0}" height="16" rx="8" fill="#d6c6a8"/>`;
+        under += `<rect x="${x0}" y="${y - 8}" width="${x1 - x0}" height="16" rx="8" fill="#e8dcc5"/>`;
+      } else if (groundStyle === "lines") {
+        under += `<path d="M${x0} ${y + 1} C${x0 + (x1 - x0) * 0.3} ${y - 2} ${x0 + (x1 - x0) * 0.7} ${y + 3} ${x1} ${y}" fill="none" stroke="#5e8f62" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" filter="url(#ink)"/>`;
+      } else if (groundStyle === "meadow") {
+        under += `<path d="M${x0 - 20} ${y + 2} C${x0 + 40} ${y - 16} ${x1 - 60} ${y - 10} ${x1 + 20} ${y - 2} L${x1 + 10} ${y + 12} C${x1 - 80} ${y + 16} ${x0 + 60} ${y + 18} ${x0 - 20} ${y + 10} Z" fill="#cfdfc4" fill-opacity="0.75" filter="url(#scene${i % 3})"/>`;
+      } else if (dusk) {
+        under += `<ellipse cx="${(x0 + x1) / 2}" cy="${y + 2}" rx="${(x1 - x0) / 2}" ry="8" fill="#38437a"/>`;
+      }
+    });
+    land = `
+      <rect width="${W}" height="${H}" fill="${sky}"/>
+      ${stars}${sun}
+      <rect x="${W * 0.2 - 28}" y="26" width="56" height="15" rx="7.5" fill="${dusk ? "#56619a" : "var(--card)"}" fill-opacity="0.75"/>
+      <path d="${hill(64, 16, 0.2)}" fill="${hills[0]}"/>
+      <path d="${hill(90, 14, 0.65)}" fill="${hills[1]}"/>
+      <path d="${hill(110, 12, 0.35)}" fill="${hills[2]}"/>
+      <path d="${edge}" fill="${fieldFill}"/>
+      ${under}`;
+  } else if (scene === "ink") {
+    // The same sky, sun, cloud and hills, as watercolour washes; the grass as a few pencil marks
+    land = `
+      <rect width="${W}" height="${H}" fill="var(--card)"/>
+      <path d="M-14 -14 H${W + 14} V150 C${W * 0.7} 140 ${W * 0.45} 162 ${W * 0.2} 148 C${W * 0.1} 142 0 152 -14 146 Z" fill="#dfe4fa" fill-opacity="0.9" filter="url(#scene0)"/>
+      <circle cx="${sx + d * 0.08}" cy="${sy + d * 0.08}" r="${d / 2}" fill="none" stroke="#aab6ee" stroke-opacity="0.5" stroke-width="2" filter="url(#scene1)"/>
+      <circle cx="${sx}" cy="${sy}" r="${d / 2 - 2}" fill="#efa8c0" fill-opacity="0.55" filter="url(#scene2)"/>
+      <ellipse cx="${W * 0.22}" cy="44" rx="34" ry="9" fill="#fbf8f2" fill-opacity="0.8" filter="url(#scene1)"/>
+      <path d="${hill(70, 22, 0.2)}" fill="#bfd0bb" fill-opacity="0.75" filter="url(#scene1)"/>
+      <path d="${hill(112, 18, 0.65)}" fill="#cad8c5" fill-opacity="0.85" filter="url(#scene2)"/>
+      <path d="${hill(160, 16, 0.35)}" fill="#d5dfcf" fill-opacity="0.95" filter="url(#scene0)"/>
+      ${tufts(`fill="none" stroke="#8aa67c" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round" filter="url(#pencil)"`)}`;
+  }
+  if (land) ground.insertAdjacentHTML("afterbegin", `<svg class="land" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${land}</svg>`);
+</script>
+</body>
+</html>

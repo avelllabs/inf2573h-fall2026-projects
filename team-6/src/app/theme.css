@@ -1,0 +1,703 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* GRID design system (see docs/design-system.md).
+   Colour: one blue for primary actions, links, focus and selection; everything else is neutral.
+   Shape: controls (buttons, inputs, nav items, segmented) 10px; cards and sheets 14px; pills only for
+   tags/chips and avatars. Depth: hairline borders and surface steps, never drop shadows, except
+   overlays (dialogs, sheets, toasts, popovers), which use --shadow-float. Borders that are the only
+   edge of a control meet 3:1 (WCAG 1.4.11): --field-line. */
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', var(--font-figtree),
+    system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-field-line: var(--field-line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-ink: var(--ink);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+  --color-card: var(--card);
+  --color-insight-line: var(--insight-line);
+  --color-card-line: var(--card-line);
+  --color-chip: var(--chip);
+  --color-chip-line: var(--chip-line);
+  --color-well: var(--well);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-ai-ink: var(--ai-ink);
+  --color-ai-mark: var(--ai-mark);
+  --color-ai-line: var(--ai-line);
+  /* Needs you: one amber, not fifteen hex values. Text uses --warn (5:1 on white); dots, rings
+     and fills use --warn-mark. */
+  --color-warn: var(--warn);
+  --color-warn-mark: var(--warn-mark);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+  /*
+   * Type scale: nine sizes, used everywhere in the app (the marketing site keeps its own display
+   * sizes). Line height is left to the element, so swapping a size never moves a layout.
+   *   caption 12 · small 13 · ui 14 · body 15 · title 17 · section 20 · page 28 · page-lg 36 ·
+   *   display 48 · hero 64
+   */
+  --text-caption: 12px;
+  --text-small: 13px;
+  --text-ui: 14px;
+  --text-body: 15px;
+  --text-title: 17px;
+  --text-section: 20px;
+  --text-page: 28px;
+  --text-page-lg: 36px;
+  --text-display: 48px;
+  --text-hero: 64px;
+  --radius-card: 14px;
+  --radius-field: 10px;
+  --radius-control: 10px;
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root {
+  /* A quiet, neutral canvas. Hierarchy comes from white and pastel tiles sitting on it, not from a glow. */
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --line: #e4e7ee;
+  --line-strong: #b4bdcc;
+  /* The only edge of inputs and selects: 3.6:1 on white. */
+  --field-line: #7d889b;
+  --fg: #0b1526;
+  --muted: #475467;
+  --faint: #5b6577;
+  --accent: #1552d0;
+  --accent-strong: #0f3fa6;
+  --accent-soft: #e3ecfd;
+  --accent-fg: #ffffff;
+  --brand: #1552d0;
+  /* AI is purple, primary is blue: Grid Insights sits between them. */
+  --insight-bg: linear-gradient(135deg, #5a30cc 0%, #7550e0 60%, #9274ea 100%);
+  --insight-ink: #4a35c9;
+  --brand-fg: #ffffff;
+  --ink: #0b2a5b;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --success: #1b7f4b;
+  /* Grid Insights only: a light blue glass surface, so AI suggestions read as one family. */
+  --insight: rgb(227 236 253 / 0.62);
+  --insight-line: rgb(205 214 245 / 0.8);
+  /* AI surface gradient: mostly white, with a blue wash top-left and a purple wash bottom-right. */
+  /* The AI wash leans violet, so it never reads as action blue. */
+  --ai-1: #ebe3ff;
+  --ai-2: #f7f4ff;
+  /* Kept in the blue family: a gradient here marks AI content, it isn't decoration. */
+  --ai-3: #efe7ff;
+  --warn: #8a5c00;
+  --warn-mark: #c98a00;
+  --warn-soft: #fdf3dc;
+  --warn-line: #e8c06a;
+  --ai-angle: 150deg;
+  /* Provenance: violet ink marks what Grid drafted (labels, citations, highlights). Blue stays for
+     actions, so "Grid wrote this" never reads as "click this". 6.9:1 on white. */
+  --ai-ink: #5a3fc0;
+  --ai-mark: rgb(124 92 255 / 0.14);
+  --ai-line: rgb(124 92 255 / 0.34);
+  /* Cards are solid white with a hairline edge; separation comes from the grey canvas, not borders. */
+  --card: #ffffff;
+  /* Without shadows the edge has to be visible: a hairline one step darker than before. */
+  --card-line: #eceff4;
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-line: rgb(255 255 255 / 0.95);
+  --chip: #ffffff;
+  --chip-line: #cfd7e4;
+  --well: rgb(20 40 80 / 0.07);
+  /* Cards are flat. Only things that float above the page (overlays) cast a shadow. */
+  --shadow-card: 0 1px 2px rgb(11 21 38 / 0.03), 0 8px 24px -20px rgb(11 21 38 / 0.18);
+  --shadow-float: 0 12px 40px -16px rgb(11 21 38 / 0.28), 0 0 0 1px rgb(11 21 38 / 0.04);
+  color-scheme: light;
+}
+.dark {
+  --bg: #0b1220;
+  --surface: #0b1220;
+  --surface-2: #17213a;
+  --line: #243049;
+  --line-strong: #3b4a68;
+  --field-line: #64759a;
+  --fg: #f5f7fb;
+  --muted: #aab4c7;
+  --faint: #98a3b8;
+  --accent: #7fa8ff;
+  --accent-strong: #a3c0ff;
+  --accent-soft: #1b2a4d;
+  --accent-fg: #0b1220;
+  --brand: #1f5ae0;
+  --insight-bg: linear-gradient(135deg, #5a34c6 0%, #7552d6 60%, #8f72e0 100%);
+  --insight-ink: #4a35c9;
+  --brand-fg: #ffffff;
+  --ink: #0b2a5b;
+  --danger: #ff8a80;
+  --danger-soft: #3a1f1d;
+  --success: #6fd49a;
+  --insight: rgb(27 42 77 / 0.55);
+  --insight-line: rgb(74 101 160 / 0.5);
+  --ai-ink: #b9a8ff;
+  --ai-mark: rgb(150 125 255 / 0.22);
+  --ai-line: rgb(150 125 255 / 0.42);
+  --ai-1: #1e1f45;
+  --ai-2: #0f1828;
+  --ai-3: #1c1d42;
+  --warn: #e3b341;
+  --warn-mark: #d29a1c;
+  --warn-soft: #2e2410;
+  --warn-line: #5a4519;
+  /* Cards sit a step above the page in the dark, so their edges stay visible. */
+  --card: #121c30;
+  --card-line: #222e47;
+  --glass: rgb(255 255 255 / 0.05);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --chip: #18223a;
+  --chip-line: #33425f;
+  --well: rgb(255 255 255 / 0.06);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 10px 30px -18px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 16px 48px -20px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+
+/* Tints: faces, chips, icon tiles. --t is text/icon, --tb is background. All >= 4.5:1. */
+.tint-indigo {
+  --t: #3b3f8c;
+  --tb: #f1f1fb;
+}
+.tint-green {
+  --t: #1b6b3f;
+  --tb: #edfaf2;
+}
+.tint-blue {
+  --t: #1e5a8a;
+  --tb: #ecf3fb;
+}
+.tint-pink {
+  --t: #9a2a4a;
+  --tb: #fcf0f4;
+}
+.tint-orange {
+  --t: #8a4a16;
+  --tb: #fdf5ea;
+}
+.tint-purple {
+  --t: #5f3f8f;
+  --tb: #f6f2fb;
+}
+.tint-teal {
+  --t: #1f6161;
+  --tb: #ecf7f6;
+}
+.tint-yellow {
+  --t: #6e5200;
+  --tb: #fdf7e3;
+}
+.dark .tint-indigo {
+  --t: #b6b6ee;
+  --tb: #262640;
+}
+.dark .tint-green {
+  --t: #8fdcac;
+  --tb: #1a3326;
+}
+.dark .tint-blue {
+  --t: #9cc3e2;
+  --tb: #1c2a38;
+}
+.dark .tint-pink {
+  --t: #e3a3b4;
+  --tb: #38222a;
+}
+.dark .tint-orange {
+  --t: #e8b58a;
+  --tb: #38281a;
+}
+.dark .tint-purple {
+  --t: #c2aee0;
+  --tb: #2c2438;
+}
+.dark .tint-teal {
+  --t: #9ad0cd;
+  --tb: #1c2e2d;
+}
+.dark .tint-yellow {
+  --t: #dcc27a;
+  --tb: #352d18;
+}
+/* Orbit = recency of the thread between you. Never a rating of a person. */
+.orbit-recent {
+  --o: #1552d0;
+  --ob: #e3ecfd;
+}
+.orbit-season {
+  --o: #1f6161;
+  --ob: #e0f1ef;
+}
+.orbit-drifting {
+  --o: #6e5200;
+  --ob: #fbf1cf;
+}
+.orbit-new {
+  --o: #475467;
+  --ob: #eef2f8;
+}
+.dark .orbit-recent {
+  --o: #7fa8ff;
+  --ob: #1b2a4d;
+}
+.dark .orbit-season {
+  --o: #9ad0cd;
+  --ob: #1c2e2d;
+}
+.dark .orbit-drifting {
+  --o: #dcc27a;
+  --ob: #352d18;
+}
+.dark .orbit-new {
+  --o: #aab4c7;
+  --ob: #151e30;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply text-fg font-sans text-[16px] leading-relaxed;
+    background-color: var(--bg);
+  }
+  h1,
+  h2 {
+    @apply font-display font-semibold tracking-[-0.025em] text-fg;
+    text-wrap: balance;
+  }
+  h1 {
+    @apply leading-[1.02];
+  }
+  h3,
+  h4 {
+    @apply font-sans font-bold tracking-[-0.01em] text-fg;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* One focus style everywhere: a 2px blue ring offset from the element, following its own shape. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--fg);
+  }
+  input,
+  textarea {
+    caret-color: var(--accent);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  /* A plain scrim behind dialogs: dims the page without frosting it. */
+  dialog::backdrop {
+    background: rgb(8 10 18 / 0.48);
+  }
+  input[type='date'],
+  input[type='datetime-local'] {
+    @apply appearance-none;
+  }
+  /* Selects draw their own chevron so it never clips, and leave room for it on the right. */
+  select.field {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.75rem !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+@utility card {
+  @apply rounded-card shadow-card;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+}
+@utility card-insight {
+  @apply rounded-card;
+  /* The AI surface: soft blue to purple to white. Only AI features use it. */
+  background: linear-gradient(
+    var(--ai-angle),
+    var(--ai-1) 0%,
+    var(--ai-2) 42%,
+    var(--ai-2) 62%,
+    var(--ai-3) 100%
+  );
+  border: 1px solid var(--insight-line);
+}
+/* Tiles: borderless pastel surfaces for stats and summaries. They sit beside white cards so the
+   row reads as a clear hierarchy without any lines. */
+@utility tile {
+  @apply rounded-card;
+  background: var(--tile, var(--surface-2));
+  color: var(--fg);
+}
+@utility tile-rain {
+  --tile: #e9f0fd;
+}
+@utility tile-lavender {
+  --tile: #efeafb;
+}
+@utility tile-mint {
+  --tile: #e6f5ee;
+}
+@utility tile-sand {
+  --tile: #fbf3e3;
+}
+.dark .tile-rain {
+  --tile: #152543;
+}
+.dark .tile-lavender {
+  --tile: #241f3f;
+}
+.dark .tile-mint {
+  --tile: #14302a;
+}
+.dark .tile-sand {
+  --tile: #322b1a;
+}
+/* Soft colour blocks (optional accents). */
+@utility block-rain {
+  background: #e8f0fe;
+  color: var(--fg);
+}
+@utility block-lavender {
+  background: #ece8fb;
+  color: var(--fg);
+}
+@utility block-honeydew {
+  background: #eaf6e4;
+  color: var(--fg);
+}
+@utility block-peach {
+  background: #fdebd6;
+  color: var(--fg);
+}
+/* A solid control that sits on glass: chips, choice tiles. */
+@utility chip-surface {
+  background: var(--chip);
+  border-color: var(--chip-line);
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes insight-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  & > * {
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+  &:hover > * {
+    animation-play-state: paused;
+  }
+}
+@utility rise {
+  animation: rise 0.32s var(--ease-out-expo) both;
+}
+@utility float {
+  animation: float 6s ease-in-out infinite;
+}
+/* Every screen: top-level blocks rise in one after another, and list rows follow. */
+@utility stagger {
+  & > * {
+    animation: rise 0.32s var(--ease-out-expo) both;
+  }
+  & > *:nth-child(2) {
+    animation-delay: 30ms;
+  }
+  & > *:nth-child(3) {
+    animation-delay: 60ms;
+  }
+  & > *:nth-child(4) {
+    animation-delay: 90ms;
+  }
+  & > *:nth-child(5) {
+    animation-delay: 120ms;
+  }
+  & > *:nth-child(n + 6) {
+    animation-delay: 140ms;
+  }
+  & :is(ul, ol, dl).card > *,
+  & .card > :is(ul, ol) > li,
+  & [role='tabpanel'] > * {
+    animation: rise 0.3s var(--ease-out-expo) both;
+    animation-delay: 80ms;
+  }
+  & :is(ul, ol, dl).card > *:nth-child(2),
+  & .card > :is(ul, ol) > li:nth-child(2) {
+    animation-delay: 100ms;
+  }
+  & :is(ul, ol, dl).card > *:nth-child(3),
+  & .card > :is(ul, ol) > li:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  & :is(ul, ol, dl).card > *:nth-child(4),
+  & .card > :is(ul, ol) > li:nth-child(4) {
+    animation-delay: 140ms;
+  }
+  & :is(ul, ol, dl).card > *:nth-child(n + 5),
+  & .card > :is(ul, ol) > li:nth-child(n + 5) {
+    animation-delay: 160ms;
+  }
+}
+@utility card-feature {
+  @apply rounded-card text-white;
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgb(255 255 255 / 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, #1552d0 0%, #1a4fc0 55%, #0f3fa6 100%);
+}
+@utility display-num {
+  @apply font-display font-semibold tabular-nums tracking-[-0.03em];
+}
+/* Inputs, textareas, selects: 44px tall, 10px radius, a 3:1 edge, and a blue edge plus soft ring on
+   focus. 16px text on phones so iOS doesn't zoom; 15px from sm up. */
+@utility field {
+  @apply min-h-11 w-full rounded-field border border-field-line bg-surface px-3.5 py-2.5 text-[16px] text-fg placeholder:text-faint transition-[border-color,box-shadow] duration-150 sm:text-body hover:border-fg focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent/20 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-2 disabled:text-faint aria-[invalid=true]:border-danger aria-[invalid=true]:ring-[3px] aria-[invalid=true]:ring-danger/20;
+}
+@utility pressable {
+  @apply transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.98];
+}
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility interactive {
+  /* Clickable surfaces respond with their edge and fill, not by lifting off the page. */
+  @apply transition-[background-color,border-color] duration-150 hover:border-line-strong hover:bg-surface-2/40;
+}
+/* A small label above a group. Sentence case: all-caps labels shout and read slower. */
+@utility eyebrow {
+  @apply text-small font-semibold text-muted;
+}
+
+/* Landing sections lift in when reached from the nav. */
+@keyframes section-land {
+  0% {
+    opacity: 0.55;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.section-land {
+  animation: section-land 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Website motion ---------- */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(7%, 5%, 0) scale(1.1);
+  }
+}
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-8%, -4%, 0) scale(0.94);
+  }
+}
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes halo {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+/* The brand's own grid: a fine dot lattice used behind the hero and the closing call. */
+@utility dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--dot, var(--line-strong)) var(--dot-r, 1px),
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+/* A light sweep across a primary call to action on hover. */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 10px 24px -12px color-mix(in srgb, var(--brand) 80%, transparent);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.32) 48%,
+      transparent 66%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+/* Frosted glass: the floating nav, the menu and the bezel around product frames. */
+@utility glass {
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+  backdrop-filter: blur(22px) saturate(1.8);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 1px 2px rgb(11 21 38 / 0.06),
+    0 14px 36px -14px rgb(11 21 38 / 0.28);
+  :where(.dark) & {
+    background: color-mix(in srgb, #0b1220 58%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.09),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06),
+      0 18px 40px -16px rgb(0 0 0 / 0.7);
+  }
+}
+/* A glass bezel that holds a product frame, like a device edge. */
+@utility bezel {
+  padding: 7px;
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 70%, transparent),
+    color-mix(in srgb, var(--surface) 35%, transparent)
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 0 0 1px rgb(255 255 255 / 0.4),
+    0 2px 4px rgb(11 21 38 / 0.04);
+  & > .card {
+    border-radius: 16px;
+  }
+  :where(.dark) & {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06),
+      0 30px 70px -30px rgb(0 0 0 / 0.8);
+  }
+}

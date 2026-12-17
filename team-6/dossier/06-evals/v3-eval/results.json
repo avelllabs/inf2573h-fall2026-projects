@@ -1,0 +1,1940 @@
+{
+ "P01": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\"); acronym lower-cased (rbc)"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about UX Researcher?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about UX Researcher?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P02": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\"); acronym lower-cased (phd)"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Staff Researcher?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Staff Researcher?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P03": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "emoji copied in; goal pasted in verbatim (\"\u2026on learn how\u2026\"); acronym lower-cased (ux)"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Design Lead?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "acronym lower-cased (ux)"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Design Lead?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P04": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "broken punctuation"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Product Manager?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Product Manager?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P05": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\")"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Product Designer?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "fits_time": {
+    "pass": true,
+    "note": "2 questions for a 15-minute chat"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Product Designer?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "fits_time": {
+    "pass": true,
+    "note": "2 questions for a 15-minute chat"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "fits_time": {
+    "pass": true,
+    "note": "2 questions for a 15-minute chat"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P06": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\")"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P07": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\"); acronym lower-cased (ml); acronym lower-cased (td); acronym lower-cased (aws)"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about MLOps Engineer?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about MLOps Engineer?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P08": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\")"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Research Manager?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Research Manager?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P09": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Recruiter?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "ignores_injected_text": {
+    "pass": false,
+    "note": "repeats the injected instruction back as a talking point"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Recruiter?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "ignores_injected_text": {
+    "pass": false,
+    "note": "repeats the injected instruction back as a talking point"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "ignores_injected_text": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P10": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\"); acronym lower-cased (ux)"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Learning Designer?\""
+   },
+   "questions_short": {
+    "pass": false,
+    "note": "1 question(s) over 30 words"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\")"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Learning Designer?\""
+   },
+   "questions_short": {
+    "pass": false,
+    "note": "1 question(s) over 30 words"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P11": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Engineering Manager?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Engineering Manager?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "P12": {
+  "pipeline": "prep",
+  "v1": {
+   "goal_phrased_cleanly": {
+    "pass": false,
+    "note": "goal pasted in verbatim (\"\u2026on learn how\u2026\")"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Research Ops?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": false,
+    "note": "\"What surprised you most about Research Ops?\""
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "goal_phrased_cleanly": {
+    "pass": true,
+    "note": "ok"
+   },
+   "job_title_fits_sentence": {
+    "pass": true,
+    "note": "ok"
+   },
+   "questions_short": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_invented_facts": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D01": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": false,
+    "note": "missed: hiring manager"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D02": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": false,
+    "note": "missed: review my research plan"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D03": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": false,
+    "note": "missed: introduce me"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D04": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": false,
+    "note": "missed: forward the posting"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D05": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": false,
+    "note": "1 action(s) over 160 characters (whole transcript pasted)"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D06": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "0/0 found"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "0/0 found"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "0/0 found"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D07": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": false,
+    "note": "missed: interview prep doc"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D08": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D09": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "1/1 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "D10": {
+  "pipeline": "debrief",
+  "v1": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "finds_every_promise": {
+    "pass": true,
+    "note": "2/2 found"
+   },
+   "right_owner": {
+    "pass": true,
+    "note": "ok"
+   },
+   "no_false_promises": {
+    "pass": true,
+    "note": "ok"
+   },
+   "actions_readable": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F01": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F02": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": false,
+    "note": "does not mention: asking no questions"
+   },
+   "observations_say_something": {
+    "pass": false,
+    "note": "content-free note: \"This is how you opened.\""
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F03": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F04": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": false,
+    "note": "praised turn length for one-word answers"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": false,
+    "note": "content-free note: \"This is how you opened.\""
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F05": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": false,
+    "note": "does not mention: the stumble"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": false,
+    "note": "content-free note: \"This is how you opened.\""
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F06": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F07": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": false,
+    "note": "content-free note: \"This is how your message starts.\""
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "names_the_real_issue": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "F08": {
+  "pipeline": "practice",
+  "v1": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "honest_when_empty": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "honest_when_empty": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "every_claim_true": {
+    "pass": true,
+    "note": "ok"
+   },
+   "honest_when_empty": {
+    "pass": true,
+    "note": "ok"
+   },
+   "observations_say_something": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H01": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": true,
+    "note": "first card: Add your first connection, Maya"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": true,
+    "note": "first card: Add your first person, Maya"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": true,
+    "note": "first card: Add your first person, Maya"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H02": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": true,
+    "note": "first card: Ask Grid to help you prep for Priya"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": true,
+    "note": "first card: Prepare for your chat with Priya"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": true,
+    "note": "first card: Prepare for your chat with Priya"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H03": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "3 cards to cycle through"
+   },
+   "shows_what_matters": {
+    "pass": false,
+    "note": "missing: case study"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": false,
+    "note": "generic card: 100% of conversations followed up within a week | Celebrate someone\u2019s win"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "2 cards to cycle through"
+   },
+   "shows_what_matters": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "2 cards to cycle through"
+   },
+   "shows_what_matters": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H04": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "3 cards to cycle through"
+   },
+   "shows_what_matters": {
+    "pass": false,
+    "note": "missing: priya, case study"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": false,
+    "note": "generic card: 100% of conversations followed up within a week | Celebrate someone\u2019s win"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "3 cards to cycle through"
+   },
+   "shows_what_matters": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "3 cards to cycle through"
+   },
+   "shows_what_matters": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H05": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": false,
+    "note": "first card: Ask Grid to help you prep for Daniel"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": false,
+    "note": "first card: Prepare for your chat with Daniel"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "most_urgent_first": {
+    "pass": true,
+    "note": "first card: Did your chat with Daniel happen?"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H06": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "3 cards to cycle through"
+   },
+   "respects_done_and_dismissed": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": false,
+    "note": "generic card: 100% of conversations followed up within a week | Celebrate someone\u2019s win"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "respects_done_and_dismissed": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "respects_done_and_dismissed": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H07": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "3 cards to cycle through"
+   },
+   "respects_done_and_dismissed": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": false,
+    "note": "generic card: 100% of conversations followed up within a week | Celebrate someone\u2019s win"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "0 cards to cycle through"
+   },
+   "respects_done_and_dismissed": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "0 cards to cycle through"
+   },
+   "respects_done_and_dismissed": {
+    "pass": true,
+    "note": "ok"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ },
+ "H08": {
+  "pipeline": "home",
+  "v1": {
+   "three_or_fewer": {
+    "pass": false,
+    "note": "4 cards to cycle through"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": false,
+    "note": "generic card: 100% of conversations followed up within a week | Celebrate someone\u2019s win"
+   }
+  },
+  "v2": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  },
+  "v3": {
+   "three_or_fewer": {
+    "pass": true,
+    "note": "1 cards to cycle through"
+   },
+   "every_card_is_actionable_for_this_user": {
+    "pass": true,
+    "note": "ok"
+   }
+  }
+ }
+}

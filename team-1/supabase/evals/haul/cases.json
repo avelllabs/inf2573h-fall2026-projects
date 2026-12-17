@@ -1,0 +1,98 @@
+{
+  "about": "Scan eval cases. Each receipt is drawn by make_receipts.py from these lines, so the right answer is known. 'expect' is what the scan should return for that line; null means a non-food line the scan should skip. 'names' are accepted spellings (any one counts).",
+  "cases": [
+    {
+      "id": "plain-grocery",
+      "store": "CORNER GREEN MARKET",
+      "lines": [
+        { "print": "STRAWBERRIES 1LB", "price": "4.99", "expect": { "names": ["strawberries", "strawberry"], "category": "produce", "storage": "fridge" } },
+        { "print": "BABY SPINACH 312G", "price": "3.49", "expect": { "names": ["spinach"], "category": "produce", "storage": "fridge" } },
+        { "print": "2% MILK 2L", "price": "5.29", "expect": { "names": ["milk"], "category": "dairy", "storage": "fridge" } },
+        { "print": "GREEK YOGURT 750G", "price": "5.99", "expect": { "names": ["yogurt", "yoghurt"], "category": "dairy", "storage": "fridge" } },
+        { "print": "CHEDDAR BLOCK 400G", "price": "7.49", "expect": { "names": ["cheddar", "cheese"], "category": "cheese", "storage": "fridge" } },
+        { "print": "LARGE EGGS 12", "price": "4.79", "expect": { "names": ["eggs", "egg"], "category": "egg", "storage": "fridge" } }
+      ]
+    },
+    {
+      "id": "abbreviations",
+      "store": "NO FRILLS",
+      "lines": [
+        { "print": "ORG BBY SPNCH", "price": "4.99", "expect": { "names": ["spinach"], "category": "produce", "storage": "fridge" } },
+        { "print": "CHKN BRST BNLS", "price": "12.40", "expect": { "names": ["chicken"], "category": "meat", "storage": "fridge" } },
+        { "print": "GRN ONION BNCH", "price": "0.99", "expect": { "names": ["green onion", "scallion"], "category": "produce", "storage": "fridge" } },
+        { "print": "PC BLUEBRY 170G", "price": "3.97", "expect": { "names": ["blueberries", "blueberry"], "category": "produce", "storage": "fridge" } },
+        { "print": "MOZZ SHRD 320G", "price": "6.49", "expect": { "names": ["mozzarella", "cheese"], "category": "cheese", "storage": "fridge" } }
+      ]
+    },
+    {
+      "id": "pantry-and-counter",
+      "store": "FRESHCO",
+      "lines": [
+        { "print": "BANANAS 1.2KG", "price": "1.98", "expect": { "names": ["bananas", "banana"], "category": "produce", "storage": "counter" } },
+        { "print": "WHOLE WHEAT BREAD", "price": "3.49", "expect": { "names": ["bread"], "category": "bread", "storage": "counter" } },
+        { "print": "YELLOW ONIONS 3LB", "price": "2.99", "expect": { "names": ["onions", "onion"], "category": "produce", "storage": "pantry" } },
+        { "print": "RUSSET POTATOES 10LB", "price": "4.99", "expect": { "names": ["potatoes", "potato"], "category": "produce", "storage": "pantry" } },
+        { "print": "SPAGHETTI 900G", "price": "2.49", "expect": { "names": ["spaghetti", "pasta"], "category": "other", "storage": "pantry" } },
+        { "print": "BASMATI RICE 2KG", "price": "7.99", "expect": { "names": ["rice"], "category": "other", "storage": "pantry" } },
+        { "print": "LETTUCE ROMAINE", "price": "2.49", "expect": { "names": ["lettuce", "romaine"], "category": "produce", "storage": "fridge" } }
+      ]
+    },
+    {
+      "id": "non-food-lines",
+      "store": "SHOPPERS DRUG MART",
+      "lines": [
+        { "print": "TIDE PODS 42CT", "price": "14.99", "expect": null },
+        { "print": "2% MILK 1L", "price": "3.19", "expect": { "names": ["milk"], "category": "dairy", "storage": "fridge" } },
+        { "print": "SHOPPING BAG", "price": "0.25", "expect": null },
+        { "print": "TOOTHPASTE", "price": "3.99", "expect": null },
+        { "print": "BOTTLE DEPOSIT", "price": "0.10", "expect": null },
+        { "print": "ORANGE JUICE 1.75L", "price": "4.49", "expect": { "names": ["orange juice", "juice"], "category": "beverage", "storage": "fridge" } },
+        { "print": "PAPER TOWEL 6PK", "price": "9.99", "expect": null }
+      ]
+    },
+    {
+      "id": "frozen-and-cans",
+      "store": "WALMART SUPERCENTRE",
+      "lines": [
+        { "print": "FRZN MIXED VEG 750G", "price": "3.47", "expect": { "names": ["mixed vegetables", "vegetables", "veg"], "category": "produce", "storage": "freezer" } },
+        { "print": "ICE CREAM VANILLA", "price": "5.97", "expect": { "names": ["ice cream"], "category": "dairy", "storage": "freezer" } },
+        { "print": "TUNA CHUNK LIGHT CAN", "price": "1.47", "expect": { "names": ["tuna"], "category": "meat", "storage": "pantry" } },
+        { "print": "CND CHICKPEAS 540ML", "price": "1.27", "expect": { "names": ["chickpeas"], "category": "other", "storage": "pantry" } },
+        { "print": "GROUND BEEF LEAN", "price": "8.97", "expect": { "names": ["ground beef", "beef"], "category": "meat", "storage": "fridge" } }
+      ]
+    },
+    {
+      "id": "bilingual-canada",
+      "store": "METRO",
+      "lines": [
+        { "print": "LAIT 2% / 2% MILK 4L", "price": "6.79", "expect": { "names": ["milk"], "category": "dairy", "storage": "fridge" } },
+        { "print": "FROMAGE / CHEESE SLICES", "price": "4.99", "expect": { "names": ["cheese"], "category": "cheese", "storage": "fridge" } },
+        { "print": "POMMES GALA / APPLES", "price": "4.49", "expect": { "names": ["apples", "apple"], "category": "produce", "storage": "fridge" } },
+        { "print": "BEURRE SALE / BUTTER", "price": "6.99", "expect": { "names": ["butter"], "category": "dairy", "storage": "fridge" } },
+        { "print": "MIEL / HONEY 500G", "price": "7.49", "expect": { "names": ["honey"], "category": "condiment", "storage": "pantry" } }
+      ]
+    },
+    {
+      "id": "weighed-produce",
+      "store": "FARM BOY",
+      "lines": [
+        { "print": "TOMATOES ON VINE", "price": "3.82", "sub": "0.86 kg @ $4.44/kg", "expect": { "names": ["tomatoes", "tomato"], "category": "produce", "storage": "counter" } },
+        { "print": "BROCCOLI CROWNS", "price": "2.18", "sub": "0.49 kg @ $4.44/kg", "expect": { "names": ["broccoli"], "category": "produce", "storage": "fridge" } },
+        { "print": "AVOCADO HASS", "price": "3.00", "sub": "3 @ $1.00", "expect": { "names": ["avocado", "avocados"], "category": "produce", "storage": "counter" } },
+        { "print": "CARROTS 2LB", "price": "1.99", "expect": { "names": ["carrots", "carrot"], "category": "produce", "storage": "fridge" } },
+        { "print": "SALMON FILLET", "price": "11.62", "sub": "0.42 kg @ $27.66/kg", "expect": { "names": ["salmon"], "category": "meat", "storage": "fridge" } }
+      ]
+    },
+    {
+      "id": "prepared-foods",
+      "store": "LOBLAWS",
+      "lines": [
+        { "print": "POTATO SALAD 454G", "price": "4.99", "expect": { "names": ["potato salad"], "category": "leftovers", "storage": "fridge" } },
+        { "print": "HUMMUS CLASSIC", "price": "3.99", "expect": { "names": ["hummus"], "category": "condiment", "storage": "fridge" } },
+        { "print": "COFFEE CREAMER", "price": "3.49", "expect": { "names": ["creamer", "coffee creamer"], "category": "dairy", "storage": "fridge" } },
+        { "print": "GROUND COFFEE 340G", "price": "9.99", "expect": { "names": ["coffee"], "category": "other", "storage": "pantry" } },
+        { "print": "ROTISSERIE CHICKEN", "price": "10.99", "expect": { "names": ["rotisserie chicken", "chicken"], "category": "meat", "storage": "fridge" } }
+      ]
+    }
+  ]
+}
