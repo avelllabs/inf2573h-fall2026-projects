@@ -6,6 +6,47 @@ University of Toronto's Faculty of Information (Fall 2026), taught by Majid Behb
 Each team built one AI product over twelve weeks, around one rule: people must be able to see,
 question and override what the system proposes.
 
+**Read about the course:** [Student AI builders put the human in AI-powered systems](https://ischool.utoronto.ca/news/student-ai-builders-put-the-human-in-ai-powered-systems/)
+(Faculty of Information news)
+
+## About the course
+
+AI has made building cheap. You can describe a product in plain language and have a first version
+running in an afternoon. What hasn't got cheaper is judgment: knowing what is worth building, and
+deciding where a person should stay in control. That is what this course set out to teach.
+
+The whole course comes back to one tension: **what the AI can do versus what the person should
+decide.** We treated it as a design problem to solve case by case. For each product the question was
+where human judgment should live, and how to build something that respects that choice.
+
+### How it worked
+
+- **Build first, then sharpen.** Teams had a rough working version in Week 1, before the strategy or
+  research was "right." Every week after that applied a new lens to something already running:
+  strategy, user research, system mapping, experiments, evaluations, risk, and the service around it.
+- **Evidence over opinion.** Teams tested ideas with real people, ran experiments and AI evaluations,
+  and kept a record of what they learned. That record is the `dossier/` in each project folder.
+- **Studio critique.** Industry guests and critics reviewed the work in progress, at the midpoint
+  demo and on Final Demo Day.
+- **Readings across four areas:** product thinking (Cagan, Torres, Savoia), systems thinking
+  (Meadows), design theory and human factors (Verbeek, Bainbridge), and AI design and evaluation
+  (Amershi, Shneiderman, Crawford).
+
+### What students set out to learn
+
+By the end of the course, students could:
+
+1. Reframe a UX problem as a system of people and machines working together
+2. Design human-AI workflows with clear limits on what the AI may do, points where a person can step
+   in, and fallbacks when it fails
+3. Plan and run experiments to compare design options
+4. Identify and reduce risks: reliability, bias, opacity, misuse and failure
+5. Justify design choices with evidence: system maps, experiment logs and critique
+6. Ship a working product that shows responsible collaboration between people and AI
+
+The projects below are the result. Read them for the decisions as much as for the code: each README
+says where the person decides, and each dossier shows how the team got there.
+
 ## Projects
 
 Six teams presented on Final Demo Day (December 3, 2026). Each project lives in its own folder with
